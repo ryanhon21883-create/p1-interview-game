@@ -79,6 +79,99 @@
     .choice-btn:active:not(:disabled) { transform: scale(0.97); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Switchable Kid-Friendly Colour Themes */
+    html[data-theme="princess"] {
+      --background: #fff5f8;
+      --border: #f5d0de;
+      --primary: #db2777;
+      --secondary: #fce7f3;
+      --secondary-foreground: #831843;
+    }
+    html[data-theme="mermaid"] {
+      --background: #f0fdfa;
+      --border: #bfeae2;
+      --primary: #0d9488;
+      --secondary: #ccfbf1;
+      --secondary-foreground: #115e59;
+    }
+    html[data-theme="sunshine"] {
+      --background: #fffbeb;
+      --border: #f6dfa8;
+      --primary: #d97706;
+      --secondary: #fef3c7;
+      --secondary-foreground: #78350f;
+    }
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="princess"] {
+        --background: #1b1118;
+        --card: #271824;
+        --border: #47283f;
+        --primary: #ec4899;
+        --secondary: #3b1c33;
+        --secondary-foreground: #fbcfe8;
+      }
+      html[data-theme="mermaid"] {
+        --background: #0d1a1a;
+        --card: #142626;
+        --border: #234242;
+        --primary: #14b8a6;
+        --secondary: #183636;
+        --secondary-foreground: #99f6e4;
+      }
+      html[data-theme="sunshine"] {
+        --background: #1a160e;
+        --card: #262014;
+        --border: #443922;
+        --primary: #f59e0b;
+        --secondary: #3b2f15;
+        --secondary-foreground: #fde68a;
+      }
+    }
+
+    @keyframes petCheer {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-16px) scale(1.14); }
+      65% { transform: translateY(-4px) scale(0.96); }
+    }
+    @keyframes petFlip {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-22px) rotate(180deg) scale(1.2); }
+      100% { transform: translateY(0) rotate(360deg) scale(1); }
+    }
+    @keyframes petOops {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-14deg); }
+      75% { transform: rotate(12deg); }
+    }
+    @keyframes eggWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-16deg) scale(1.08); }
+      40% { transform: rotate(16deg) scale(1.1); }
+      60% { transform: rotate(-10deg) scale(1.06); }
+      80% { transform: rotate(10deg) scale(1.04); }
+    }
+    @keyframes bubbleDrift {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      33% { transform: translateY(-10px) translateX(5px); }
+      66% { transform: translateY(6px) translateX(-5px); }
+    }
+    @keyframes bubblePopOut {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.38); opacity: 0.7; }
+      100% { transform: scale(0.1); opacity: 0; }
+    }
+    @keyframes slotSpin {
+      0% { transform: translateY(-14px) scale(0.9); opacity: 0.35; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .anim-pet-cheer { animation: petCheer 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-pet-flip { animation: petFlip 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-pet-oops { animation: petOops 0.45s ease-in-out both; }
+    .anim-egg-wobble { animation: eggWobble 0.5s ease-in-out both; }
+    .anim-bubble { animation: bubbleDrift 3.4s ease-in-out infinite; }
+    .anim-bubble-pop { animation: bubblePopOut 0.32s ease-out forwards; }
+    .anim-slot { animation: slotSpin 0.26s ease-out both; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
@@ -88,26 +181,34 @@
     <!-- Top Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-2xl shrink-0 shadow-sm">
-          👑
-        </div>
+        <button onclick="selectMode('petRoom')" title="探望我的小寵物" class="relative w-12 h-12 rounded-2xl bg-[var(--secondary)] border-2 border-[var(--primary)] flex items-center justify-center text-2xl shrink-0 shadow-sm cursor-pointer hover:scale-105 transition">
+          <span id="header-pet-avatar">🦄</span>
+        </button>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight truncate">小一面試大冒險 · 播道超級題庫版</h1>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">Evangel College P1 Prep · 800+ 題庫・慢速清晰 Phonics・全英文數學</p>
+          <h1 id="header-title" class="text-base sm:text-xl font-extrabold tracking-tight leading-tight truncate">小一面試大冒險 · 播道超級題庫版</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">純淨英式 Phonics・寵物養成・奇趣蛋・香港硬幣小商店</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
-        <button onclick="openStickerModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button onclick="selectMode('petRoom')" title="寵物零食" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-bold hover:opacity-90 transition cursor-pointer">
+          <span>🍓</span>
+          <span id="total-treats-display" class="tabular-nums">0</span>
+        </button>
+        <button id="header-egg-btn" onclick="openMysteryEggModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer anim-float">
+          <span>🥚</span>
+          <span id="header-egg-count" class="tabular-nums">1</span>
+        </button>
+        <button onclick="openStickerModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
           <span>⭐</span>
           <span id="total-stars-display" class="tabular-nums">0</span>
-          <span class="hidden sm:inline text-[var(--muted-foreground)]">| 貼紙簿</span>
+          <span class="hidden sm:inline text-[var(--muted-foreground)]">| 貼紙樂園</span>
         </button>
         <button id="btn-sound-toggle" onclick="toggleSound()" title="開關音效與語音" class="px-2.5 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-sm hover:opacity-90 transition cursor-pointer">
           🔊
         </button>
-        <button onclick="openParentModal()" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-medium hover:opacity-90 transition cursor-pointer">
-          ⚙️ 家長與語速
+        <button onclick="openParentModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-medium hover:opacity-90 transition cursor-pointer">
+          ⚙️ 家長
         </button>
       </div>
     </header>
@@ -117,20 +218,29 @@
       <button onclick="selectMode('home')" id="tab-home" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
         🏠 主頁
       </button>
+      <button onclick="selectMode('petRoom')" id="tab-petRoom" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
+        🐾 寵物小屋
+      </button>
       <button onclick="selectMode('phonicsLab')" id="tab-phonicsLab" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
-        🎵 Phonics 慢讀課堂
+        🎵 Phonics & 搞怪機
+      </button>
+      <button onclick="selectMode('bubblePop')" id="tab-bubblePop" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
+        🫧 泡泡拼讀
+      </button>
+      <button onclick="selectMode('coinShop')" id="tab-coinShop" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
+        🛒 硬幣商店
       </button>
       <button onclick="selectMode('english')" id="tab-english" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
-        📖 English 閱讀
+        📖 English
       </button>
       <button onclick="selectMode('math')" id="tab-math" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
         🔢 Math (EN)
       </button>
       <button onclick="selectMode('chinese')" id="tab-chinese" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
-        🀄 中文與常識
+        🀄 中文故事
       </button>
       <button onclick="selectMode('interview')" id="tab-interview" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
-        👑 播道模擬面試
+        👑 模擬面試
       </button>
     </nav>
 
@@ -138,24 +248,52 @@
     <main id="app-main" class="space-y-4"></main>
   </div>
 
-  <!-- Sticker Collection Modal -->
+  <!-- Sticker Collection & Interactive Playground Modal -->
   <div id="modal-stickers" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-xl anim-pop max-h-[88vh] overflow-y-auto">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-xl anim-pop max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <h2 class="text-lg font-bold">🎀 我的貼紙收集冊</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">每獲得 5 顆星星，就解鎖一張新貼紙（共 24 張）！</p>
+          <h2 class="text-lg font-bold">🎀 我的貼紙收集冊 & 夢幻樂園</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">儲星星或孵奇趣蛋解鎖貼紙，還可以把貼紙貼進夢幻場景裡！</p>
         </div>
         <button onclick="closeStickerModal()" class="w-8 h-8 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="sticker-tab-book" onclick="switchStickerTab('book')" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">📒 貼紙簿</button>
+        <button id="sticker-tab-scene" onclick="switchStickerTab('scene')" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer bg-[var(--secondary)] text-[var(--secondary-foreground)]">🎨 夢幻貼紙樂園</button>
       </div>
       <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3 flex items-center justify-between text-xs sm:text-sm">
         <span>已收集星星：<strong id="modal-star-count" class="text-[var(--primary)]">0</strong> ⭐</span>
         <span id="next-sticker-hint" class="text-[var(--muted-foreground)]"></span>
       </div>
-      <div id="sticker-grid" class="grid grid-cols-4 gap-2.5"></div>
+      <div id="sticker-book-view">
+        <div id="sticker-grid" class="grid grid-cols-4 gap-2.5"></div>
+      </div>
+      <div id="sticker-scene-view" class="hidden space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div id="scene-bg-picker" class="flex items-center gap-1.5 flex-wrap"></div>
+          <button onclick="clearStickerScene()" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer">🗑️ 清空場景</button>
+        </div>
+        <div id="sticker-scene-canvas" class="relative w-full h-56 sm:h-64 rounded-2xl border-2 border-[var(--border)] overflow-hidden select-none"></div>
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">👇 點擊已解鎖的貼紙加入場景（點場景裡的貼紙可讓它跳跳或移走）：</div>
+          <div id="sticker-palette" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+      </div>
       <div class="flex justify-end">
         <button onclick="closeStickerModal()" class="px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold cursor-pointer">繼續挑戰！</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Tap-to-Crack Mystery Egg Modal -->
+  <div id="modal-egg" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl anim-pop">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-extrabold">🎁 神秘奇趣蛋</span>
+        <button onclick="closeMysteryEggModal()" class="w-8 h-8 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="egg-stage-content" class="py-2 space-y-4"></div>
     </div>
   </div>
 
@@ -250,9 +388,10 @@
             <div class="text-xs text-[var(--muted-foreground)]">題庫已擴充 10 倍，可選 10–20 題盡情練習</div>
           </div>
           <select id="setting-round-size" onchange="updateSettings()" class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">
-            <option value="8">8 題</option>
+            <option value="5">5 題（輕鬆速玩）</option>
+            <option value="8">8 題（5 歲專注黃金長度 · 推薦）</option>
             <option value="10">10 題</option>
-            <option value="15">15 題（推薦）</option>
+            <option value="15">15 題</option>
             <option value="20">20 題（播道馬拉松）</option>
           </select>
         </div>
@@ -266,6 +405,19 @@
             <input id="setting-autoread" type="checkbox" onchange="updateSettings()" class="w-4 h-4 accent-[var(--primary)]" />
             <span class="text-xs">開啟</span>
           </label>
+        </div>
+      </div>
+
+      <!-- Real-World Parent Reward Goal -->
+      <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5 text-sm">
+        <div class="font-bold">🎁 家長實體獎勵目標（讓女兒更有動力！）</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="setting-child-name" type="text" onchange="updateSettings()" placeholder="小朋友暱稱 (例: Chloe)" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm" />
+          <input id="setting-reward-text" type="text" onchange="updateSettings()" placeholder="獎勵 (例: 週末去食雪糕 🍦)" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm sm:col-span-2" />
+        </div>
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)]">達成所需星星數：</span>
+          <input id="setting-reward-target" type="number" min="5" max="500" step="5" onchange="updateSettings()" class="w-24 px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-bold text-center" />
         </div>
       </div>
 
@@ -967,19 +1119,94 @@
       { emoji: '📖', name: '閱讀小博士' }, { emoji: '🏅', name: '數學小金牌' }, { emoji: '🎓', name: '播道準小一' }, { emoji: '🏆', name: '面試大冠軍' }
     ];
 
+    // ==================== PET BUDDIES, DRESS-UP, THEMES & SCENES ====================
+    const PET_TYPES = [
+      { id: 'unicorn', emoji: '🦄', defaultName: '獨角獸波波', desc: '愛吃士多啤梨的彩虹小獨角獸' },
+      { id: 'bunny', emoji: '🐰', defaultName: '跳跳小兔', desc: '最愛拼讀與跳高的軟綿綿兔仔' },
+      { id: 'kitten', emoji: '🐱', defaultName: '蜜桃小貓', desc: '聰明愛撒嬌的小貓咪' },
+      { id: 'panda', emoji: '🐼', defaultName: '圓圓熊貓', desc: '最喜歡數硬幣的可愛熊貓' }
+    ];
+
+    const PET_ACCESSORIES = [
+      { id: 'none', emoji: '', name: '原本可愛', cost: 0 },
+      { id: 'bow', emoji: '🎀', name: '粉紅蝴蝶結', cost: 3 },
+      { id: 'crown', emoji: '👑', name: '閃亮小皇冠', cost: 5 },
+      { id: 'flower', emoji: '🌸', name: '櫻花頭飾', cost: 4 },
+      { id: 'glasses', emoji: '🕶️', name: '酷酷墨鏡', cost: 5 },
+      { id: 'hat', emoji: '🎩', name: '魔術師高帽', cost: 6 },
+      { id: 'star', emoji: '🌟', name: '魔法星星光環', cost: 7 },
+      { id: 'butterfly', emoji: '🦋', name: '仙子蝴蝶伴飛', cost: 8 },
+      { id: 'heart', emoji: '💖', name: '愛心守護光', cost: 6 }
+    ];
+
+    const PET_FOODS = [
+      { emoji: '🍓', name: '甜美士多啤梨', cost: 2, xp: 5, say: '好甜呀！咬咬咬～我更有力氣陪你闖關啦！' },
+      { emoji: '🧁', name: '彩虹紙杯蛋糕', cost: 3, xp: 8, say: '哇！最愛紙杯蛋糕！多謝你呀～💖' },
+      { emoji: '🍦', name: '魔法雪糕筒', cost: 4, xp: 12, say: '冰涼涼好好味！我好像變聰明了！✨' }
+    ];
+
+    const APP_THEMES = [
+      { id: 'unicorn', label: '🦄 獨角獸紫', swatch: '#6d28d9' },
+      { id: 'princess', label: '🌸 櫻花粉紅', swatch: '#db2777' },
+      { id: 'mermaid', label: '🧜‍♀️ 人魚薄荷', swatch: '#0d9488' },
+      { id: 'sunshine', label: '🌻 陽光向日葵', swatch: '#d97706' }
+    ];
+
+    const STICKER_SCENES = [
+      { id: 'castle', name: '🏰 夢幻城堡', bg: 'linear-gradient(180deg, #c4b5fd 0%, #fbcfe8 55%, #86efac 55%, #4ade80 100%)', props: '🏰 🌈 ☁️' },
+      { id: 'park', name: '🌸 櫻花公園', bg: 'linear-gradient(180deg, #bae6fd 0%, #fce7f3 60%, #a7f3d0 60%, #34d399 100%)', props: '🌸 🌳 ☀️' },
+      { id: 'ocean', name: '🌊 海底世界', bg: 'linear-gradient(180deg, #38bdf8 0%, #0284c7 65%, #fde68a 65%, #f59e0b 100%)', props: '🫧 🪸 🐚' },
+      { id: 'space', name: '🚀 太空樂園', bg: 'linear-gradient(180deg, #1e1b4b 0%, #312e81 65%, #4c1d95 100%)', props: '🪐 ✨ 🌙' }
+    ];
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
     // ==================== STATE ====================
     const STORAGE_KEY = 'hk_p1_evangel_mega_v3';
     const DEFAULT_STATE = {
       stars: 0,
+      treats: 4,
+      pendingEggs: 1,
+      unlockedStickers: [],
       soundOn: true,
+      profile: {
+        childName: '小公主',
+        theme: 'unicorn'
+      },
+      pet: {
+        type: 'unicorn',
+        name: '獨角獸波波',
+        xp: 0,
+        accessory: 'none',
+        unlockedAccessories: ['none']
+      },
+      daily: {
+        date: '',
+        stops: { s1: false, s2: false, s3: false },
+        eggClaimed: false
+      },
+      streak: {
+        days: 0,
+        lastDate: '',
+        history: []
+      },
+      stickerScene: {
+        bg: 'castle',
+        placed: []
+      },
       settings: {
         phonicsSpeed: 0.62,
         zhMode: 'parent',
         zhVoiceName: 'auto',
         enVoiceName: 'auto',
         difficulty: 'evangel',
-        roundSize: 15,
-        autoRead: true
+        roundSize: 8,
+        autoRead: true,
+        parentRewardText: '週末去食雪糕／揀一本新繪本 🍦📖',
+        parentRewardTarget: 30
       },
       stats: {
         english: { correct: 0, total: 0 },
@@ -994,19 +1221,100 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
         const p = JSON.parse(raw);
-        return {
+        const merged = {
           ...structuredClone(DEFAULT_STATE),
           ...p,
+          profile: { ...DEFAULT_STATE.profile, ...(p.profile || {}) },
+          pet: {
+            ...DEFAULT_STATE.pet,
+            ...(p.pet || {}),
+            unlockedAccessories: Array.isArray(p.pet?.unlockedAccessories) ? p.pet.unlockedAccessories : ['none']
+          },
+          daily: {
+            ...DEFAULT_STATE.daily,
+            ...(p.daily || {}),
+            stops: { ...DEFAULT_STATE.daily.stops, ...(p.daily?.stops || {}) }
+          },
+          streak: {
+            ...DEFAULT_STATE.streak,
+            ...(p.streak || {}),
+            history: Array.isArray(p.streak?.history) ? p.streak.history : []
+          },
+          stickerScene: {
+            ...DEFAULT_STATE.stickerScene,
+            ...(p.stickerScene || {}),
+            placed: Array.isArray(p.stickerScene?.placed) ? p.stickerScene.placed : []
+          },
           settings: { ...DEFAULT_STATE.settings, ...(p.settings || {}) },
           stats: {
             english: { ...DEFAULT_STATE.stats.english, ...(p.stats?.english || {}) },
             math: { ...DEFAULT_STATE.stats.math, ...(p.stats?.math || {}) },
             chinese: { ...DEFAULT_STATE.stats.chinese, ...(p.stats?.chinese || {}) }
           },
-          customWords: Array.isArray(p.customWords) ? p.customWords : []
+          customWords: Array.isArray(p.customWords) ? p.customWords : [],
+          unlockedStickers: Array.isArray(p.unlockedStickers) ? p.unlockedStickers : []
         };
+        // Backward compatibility: unlock stickers already earned via stars
+        const starEarnedCount = Math.min(STICKERS.length, Math.floor((merged.stars || 0) / 5));
+        for (let i = 0; i < starEarnedCount; i++) {
+          if (!merged.unlockedStickers.includes(i)) merged.unlockedStickers.push(i);
+        }
+        return merged;
       } catch {
         return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function ensureDailyFresh() {
+      const today = getTodayStr();
+      if (state.daily.date !== today) {
+        state.daily = { date: today, stops: { s1: false, s2: false, s3: false }, eggClaimed: false };
+      }
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.profile.theme || 'unicorn');
+    }
+
+    function getPetInfo() {
+      return PET_TYPES.find(p => p.id === state.pet.type) || PET_TYPES[0];
+    }
+
+    function getPetAccInfo() {
+      return PET_ACCESSORIES.find(a => a.id === state.pet.accessory) || PET_ACCESSORIES[0];
+    }
+
+    function getPetLevelInfo() {
+      const xp = state.pet.xp || 0;
+      if (xp >= 80) return { level: 4, title: '🌈 播道超級小精靈', nextXp: 120, pct: 100 };
+      if (xp >= 40) return { level: 3, title: '👑 閃亮小明星', nextXp: 80, pct: Math.round(((xp - 40) / 40) * 100) };
+      if (xp >= 15) return { level: 2, title: '🌟 快樂小夥伴', nextXp: 40, pct: Math.round(((xp - 15) / 25) * 100) };
+      return { level: 1, title: '🐣 魔法小寶寶', nextXp: 15, pct: Math.round((xp / 15) * 100) };
+    }
+
+    function renderPetBadgeHTML(sizeClass = 'text-5xl', idAttr = '') {
+      const pet = getPetInfo();
+      const acc = getPetAccInfo();
+      return `
+        <span ${idAttr ? `id="${idAttr}"` : ''} class="relative inline-flex items-center justify-center select-none ${sizeClass} leading-none">
+          <span>${pet.emoji}</span>
+          ${acc.emoji ? `<span class="absolute -top-3 -right-2 text-[0.48em] drop-shadow-sm">${acc.emoji}</span>` : ''}
+        </span>
+      `;
+    }
+
+    function markStreakToday() {
+      const today = getTodayStr();
+      if (!state.streak.history.includes(today)) {
+        state.streak.history.push(today);
+        if (state.streak.history.length > 14) state.streak.history = state.streak.history.slice(-14);
+      }
+      if (state.streak.lastDate !== today) {
+        const yest = new Date();
+        yest.setDate(yest.getDate() - 1);
+        const yStr = `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, '0')}-${String(yest.getDate()).padStart(2, '0')}`;
+        state.streak.days = (state.streak.lastDate === yStr) ? (state.streak.days + 1) : 1;
+        state.streak.lastDate = today;
       }
     }
 
@@ -1055,9 +1363,97 @@
     }
 
     function playCorrectSound() { playTone([523.25, 659.25, 783.99], 0.18, 'triangle', 0.12); }
-    function playWrongSound() { playTone([270, 225], 0.13, 'sine', 0.09); }
+    function playWrongSound() { playBoingSound(); }
     function playTapSound() { playTone([620], 0.06, 'sine', 0.06); }
     function playFanfare() { playTone([523.25, 659.25, 783.99, 1046.5], 0.24, 'triangle', 0.13); }
+
+    // Playful cartoon SFX (pure Web Audio API — zero external audio files!)
+    function playBoingSound() {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.11);
+      osc.frequency.exponentialRampToValueAtTime(175, now + 0.25);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.3);
+    }
+
+    function playBubblePopSound() {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(380, now);
+      osc.frequency.exponentialRampToValueAtTime(1120, now + 0.08);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.12);
+    }
+
+    function playChompSound() {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [0, 0.16].forEach(offset => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(420, now + offset);
+        osc.frequency.exponentialRampToValueAtTime(150, now + offset + 0.09);
+        gain.gain.setValueAtTime(0.14, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.11);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + offset); osc.stop(now + offset + 0.12);
+      });
+      setTimeout(() => playTone([659.25, 880], 0.14, 'sine', 0.1), 320);
+    }
+
+    function playCashRegisterSound() {
+      if (!state.soundOn) return;
+      playTone([1046.5, 1318.5, 1568, 2093], 0.22, 'triangle', 0.11);
+    }
+
+    function playEggTapSound(stage) {
+      if (!state.soundOn) return;
+      const pitch = [340, 460, 620][Math.min(2, stage)] || 420;
+      playTone([pitch, pitch * 1.25], 0.1, 'triangle', 0.13);
+    }
+
+    function playPartyHornSound() {
+      if (!state.soundOn) return;
+      playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.2, 'sawtooth', 0.07);
+    }
+
+    function playMonsterGiggleSound() {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [0, 0.11, 0.22, 0.34].forEach((off, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const base = i % 2 === 0 ? 480 : 610;
+        osc.frequency.setValueAtTime(base, now + off);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.35, now + off + 0.07);
+        gain.gain.setValueAtTime(0.11, now + off);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + off + 0.09);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + off); osc.stop(now + off + 0.1);
+      });
+    }
 
     function scoreVoiceNaturalness(voice, targetLang) {
       const name = (voice.name || '').toLowerCase();
@@ -2032,24 +2428,19 @@
 
       if (t === 'sequence') {
         const seq = ZH_SEQUENCING[Math.floor(Math.random() * ZH_SEQUENCING.length)];
-        const ans = seq.s[seq.idx];
         return {
           subject: 'chinese',
-          badge: '面試必考 · 四格故事排序',
-          promptTitle: seq.t,
-          visualHtml: `
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-xl mx-auto py-2 text-xs font-semibold">
-              ${[1, 2, 3, 4].map((num, i) => `
-                <div class="p-2.5 rounded-xl border ${i === seq.idx ? 'border-2 border-dashed border-[var(--primary)] bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--background)]'}">
-                  <div class="text-[var(--primary)] font-extrabold">第 ${num} 步</div>
-                  <div class="mt-1">${i === seq.idx ? '❓ 選這一步' : seq.s[i]}</div>
-                </div>
-              `).join('')}
-            </div>
-          `,
-          options: shuffle(seq.s).map(s => ({ label: s, value: s, compactText: true })),
-          answer: ans,
-          speechText: seq.t,
+          badge: '📖 互動四格故事排排隊',
+          promptTitle: `${seq.t.replace(/哪一步.*/, '')} 請按正確順序點擊 1 → 2 → 3 → 4！`,
+          subHint: '按照事情發生的先後次序，逐個點擊下面的故事卡片！',
+          isOrderPuzzle: true,
+          orderedSteps: [...seq.s],
+          shuffledSteps: shuffle([...seq.s]),
+          pickedSteps: [],
+          visualHtml: '',
+          options: [],
+          answer: seq.s.join('|'),
+          speechText: '請按正確順序，逐個點擊四張故事卡片！',
           speechLang: 'zh',
           explain: seq.x
         };
@@ -2200,8 +2591,43 @@
     }
 
     // ==================== RENDERING ====================
+    let phonicsSubTab = 'families'; // 'families' | 'sillyMachine'
+    let sillyState = { onset: 0, vowel: 0, coda: 0, lastResult: null };
+    let bubbleGame = null;
+    let coinShopGame = null;
+    let dailyStopActive = null; // null | 's1' | 's2' | 's3'
+    let eggModalState = { taps: 0, reward: null };
+    let stickerModalTab = 'book';
+
     function updateHeaderUI() {
+      ensureDailyFresh();
+      applyTheme();
       document.getElementById('total-stars-display').textContent = state.stars;
+      const treatsEl = document.getElementById('total-treats-display');
+      if (treatsEl) treatsEl.textContent = state.treats || 0;
+      const petAvatar = document.getElementById('header-pet-avatar');
+      if (petAvatar) {
+        const pet = getPetInfo();
+        const acc = getPetAccInfo();
+        petAvatar.innerHTML = `${pet.emoji}${acc.emoji ? `<span class="absolute -top-1.5 -right-1.5 text-sm">${acc.emoji}</span>` : ''}`;
+      }
+      const titleEl = document.getElementById('header-title');
+      if (titleEl) {
+        const nm = (state.profile.childName || '小公主').trim();
+        titleEl.textContent = `${nm} 的小一面試大冒險 ✨`;
+      }
+      const eggBtn = document.getElementById('header-egg-btn');
+      const eggCnt = document.getElementById('header-egg-count');
+      if (eggBtn && eggCnt) {
+        if ((state.pendingEggs || 0) > 0) {
+          eggBtn.classList.remove('hidden');
+          eggBtn.classList.add('flex');
+          eggCnt.textContent = state.pendingEggs;
+        } else {
+          eggBtn.classList.add('hidden');
+          eggBtn.classList.remove('flex');
+        }
+      }
       document.getElementById('btn-sound-toggle').textContent = state.soundOn ? '🔊' : '🔇';
       document.querySelectorAll('.mode-tab').forEach(btn => {
         const active = btn.id === `tab-${currentMode}`;
@@ -2211,32 +2637,140 @@
       });
     }
 
-    function selectMode(mode, subMode = 'mix') {
+    function selectMode(mode, subMode = 'mix', dailyStop = null) {
       currentMode = mode;
+      dailyStopActive = dailyStop;
       stopAllSpeech();
       if (mode === 'home') { session = null; renderHome(); }
+      else if (mode === 'petRoom') { session = null; renderPetRoom(); }
       else if (mode === 'phonicsLab') { session = null; renderPhonicsLab(); }
-      else startSession(mode, subMode);
+      else if (mode === 'bubblePop') { session = null; startBubblePopGame(); }
+      else if (mode === 'coinShop') { session = null; startCoinShopGame(); }
+      else startSession(mode, subMode, dailyStop);
       updateHeaderUI();
     }
 
     function renderHome() {
-      const unlockedCount = Math.min(STICKERS.length, Math.floor(state.stars / 5));
+      ensureDailyFresh();
+      const unlockedCount = state.unlockedStickers.length;
+      const pet = getPetInfo();
+      const lvl = getPetLevelInfo();
+      const nm = state.profile.childName || '小公主';
+      const rewardTarget = Math.max(5, Number(state.settings.parentRewardTarget) || 30);
+      const rewardPct = Math.min(100, Math.round((state.stars / rewardTarget) * 100));
+      const rewardLeft = Math.max(0, rewardTarget - state.stars);
+      const stopsDone = [state.daily.stops.s1, state.daily.stops.s2, state.daily.stops.s3].filter(Boolean).length;
       const speedLabel = state.settings.phonicsSpeed <= 0.55 ? '🐢 超慢速' : (state.settings.phonicsSpeed <= 0.66 ? '🐰 清晰慢速' : '🦊 標準');
-      const zhLabel = state.settings.zhMode === 'parent' ? '👩🏻 家長親口讀中文' : (state.settings.zhMode === 'zh-HK' ? '🇭🇰 廣東話語音' : '🗣️ 普通話語音');
+      const zhLabel = state.settings.zhMode === 'parent' ? '👩🏻 爸媽讀中文' : (state.settings.zhMode === 'zh-HK' ? '🇭🇰 廣東話' : '🗣️ 國語');
+
+      const streakStamps = Array.from({ length: 7 }, (_, i) => {
+        const filled = i < Math.min(7, state.streak.days || 0);
+        return `<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-sm sm:text-base font-bold border ${filled ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'}">${filled ? '🌈' : (i + 1)}</div>`;
+      }).join('');
 
       document.getElementById('app-main').innerHTML = `
-        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-5 sm:p-6 text-center space-y-3 shadow-sm anim-pop">
-          <div class="text-5xl anim-float">🎓🦄🌈</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold">播道書院 Evangel College 超級題庫版！</h2>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl mx-auto leading-relaxed">
-            題庫全面擴充 <strong>10 倍以上（800+ 題目組合）</strong>！內含 ${PHONICS_FAMILIES.length} 組 Phonics 英式真人純淨發音拼讀、全英文數學（香港硬幣＋時鐘＋天平邏輯）、100 雙語詞彙、20 套四格故事排序與播道品德情景題。
-          </p>
-          <div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
-            <span class="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">⭐ ${state.stars} 星星</span>
-            <span class="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">🎀 ${unlockedCount} / ${STICKERS.length} 貼紙</span>
-            <button onclick="openParentModal()" class="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Phonics ${speedLabel} · ${zhLabel}</button>
+        <!-- Hero Pet Buddy + Daily Greeting -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-6 shadow-sm anim-pop space-y-4">
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <button onclick="petQuickTickleHome()" class="relative shrink-0 w-24 h-24 rounded-3xl bg-[var(--secondary)] border-2 border-[var(--primary)] flex items-center justify-center cursor-pointer hover:scale-105 transition shadow-sm">
+              ${renderPetBadgeHTML('text-6xl anim-float', 'home-pet-icon')}
+            </button>
+            <div class="flex-1 text-center sm:text-left space-y-1.5 min-w-0">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">
+                <span>${lvl.title}</span>
+                <span>·</span>
+                <span>🔥 連續打卡 ${state.streak.days || 0} 天</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold">哈囉 ${nm}！${state.pet.name} 等你一齊玩！</h2>
+              <p id="home-pet-speech" class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                「點我摸摸頭，或者完成今日 3 站尋寶任務，就可以打開 🥚 神秘奇趣蛋喔！」
+              </p>
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
+                <button onclick="selectMode('petRoom')" class="px-3.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">🍓 餵食／幫 ${state.pet.name} 扮靚</button>
+                ${(state.pendingEggs || 0) > 0 ? `<button onclick="openMysteryEggModal()" class="px-3.5 py-1.5 rounded-xl bg-[var(--warning)] text-white text-xs font-extrabold cursor-pointer anim-pulse-tile">🥚 立即敲開奇趣蛋 (${state.pendingEggs})！</button>` : ''}
+                <button onclick="openStickerModal('scene')" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-bold cursor-pointer">🎨 貼紙樂園 (${unlockedCount}/${STICKERS.length})</button>
+              </div>
+            </div>
           </div>
+
+          <!-- 3-Stop Daily Treasure Map -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">🗺️ 今日 3 分鐘尋寶之旅 <span class="text-xs font-semibold text-[var(--primary)]">(${stopsDone}/3 站完成)</span></div>
+              <span class="text-xs text-[var(--muted-foreground)]">完成 3 站送 🥚 神秘奇趣蛋！</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button onclick="selectMode('bubblePop', 'mix', 's1')" class="choice-btn p-3 rounded-2xl border-2 text-left flex items-center gap-3 cursor-pointer ${state.daily.stops.s1 ? 'border-[var(--success)] bg-[var(--card)]' : 'border-[var(--primary)] bg-[var(--card)]'}">
+                <span class="text-3xl">${state.daily.stops.s1 ? '✅' : '🫧'}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-[var(--primary)]">第 1 站 · 1 分鐘</div>
+                  <div class="font-extrabold text-sm truncate">泡泡 Phonics 拼讀</div>
+                </div>
+              </button>
+              <button onclick="selectMode('coinShop', 'mix', 's2')" class="choice-btn p-3 rounded-2xl border-2 text-left flex items-center gap-3 cursor-pointer ${state.daily.stops.s2 ? 'border-[var(--success)] bg-[var(--card)]' : 'border-[var(--border)] bg-[var(--card)]'}">
+                <span class="text-3xl">${state.daily.stops.s2 ? '✅' : '🛒'}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-[var(--primary)]">第 2 站 · 1 分鐘</div>
+                  <div class="font-extrabold text-sm truncate">香港硬幣小商店</div>
+                </div>
+              </button>
+              <button onclick="selectMode('chinese', 'sequence', 's3')" class="choice-btn p-3 rounded-2xl border-2 text-left flex items-center gap-3 cursor-pointer ${state.daily.stops.s3 ? 'border-[var(--success)] bg-[var(--card)]' : 'border-[var(--border)] bg-[var(--card)]'}">
+                <span class="text-3xl">${state.daily.stops.s3 ? '✅' : '📖'}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-[var(--primary)]">第 3 站 · 1 分鐘</div>
+                  <div class="font-extrabold text-sm truncate">四格故事排排隊</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 7-Day Rainbow Stamp Card + Parent Real-World Reward Goal -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span>🌈 7 天彩虹打卡印章</span>
+                <span class="text-[var(--primary)]">${state.streak.days || 0} 天連續</span>
+              </div>
+              <div class="flex items-center justify-between gap-1">${streakStamps}</div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs font-bold">
+                <span>🎁 爸媽獎勵：${state.settings.parentRewardText || '週末小驚喜 🍦'}</span>
+                <button onclick="openParentModal()" class="text-[var(--primary)] underline cursor-pointer shrink-0">修改</button>
+              </div>
+              <div class="w-full h-3 rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div class="h-full rounded-full bg-[var(--primary)] transition-all duration-500" style="width:${rewardPct}%"></div>
+              </div>
+              <div class="text-[11px] text-[var(--muted-foreground)] flex justify-between">
+                <span>目前 ⭐ ${state.stars} / ${rewardTarget}</span>
+                <span class="font-bold ${rewardLeft === 0 ? 'text-[var(--success)]' : ''}">${rewardLeft === 0 ? '🎉 達標啦！快找爸媽兌換獎勵！' : `還差 ${rewardLeft} 粒星就達標！`}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-[var(--muted-foreground)]">
+            <button onclick="openParentModal()" class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Phonics ${speedLabel} · ${zhLabel}</button>
+            <span>· 全部 29 個純淨英式真人發音已內置</span>
+          </div>
+        </section>
+
+        <!-- Tactile Fun Mini-Games Strip -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button onclick="phonicsSubTab='sillyMachine'; selectMode('phonicsLab')" class="choice-btn bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] rounded-3xl p-4 text-left space-y-1.5 shadow-sm cursor-pointer">
+            <div class="flex items-center justify-between"><span class="text-3xl">👾</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">超爆笑！</span></div>
+            <div class="font-extrabold text-base">搞怪拼字機</div>
+            <div class="text-xs text-[var(--muted-foreground)]">亂轉字母拼出真字或外星人搞笑字，邊笑邊練 Phonics！</div>
+          </button>
+          <button onclick="selectMode('bubblePop')" class="choice-btn bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] rounded-3xl p-4 text-left space-y-1.5 shadow-sm cursor-pointer">
+            <div class="flex items-center justify-between"><span class="text-3xl">🫧</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">點爆泡泡</span></div>
+            <div class="font-extrabold text-base">泡泡 Phonics 大作戰</div>
+            <div class="text-xs text-[var(--muted-foreground)]">聽純淨英式發音，點爆飛舞的正確英文泡泡！</div>
+          </button>
+          <button onclick="selectMode('coinShop')" class="choice-btn bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] rounded-3xl p-4 text-left space-y-1.5 shadow-sm cursor-pointer">
+            <div class="flex items-center justify-between"><span class="text-3xl">🛒</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">實戰俾錢</span></div>
+            <div class="font-extrabold text-base">香港硬幣小商店</div>
+            <div class="text-xs text-[var(--muted-foreground)]">自己揀香港硬幣放到托盤，叮一聲付款買蛋糕玩具！</div>
+          </button>
         </section>
 
         <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -2325,18 +2859,218 @@
       `;
     }
 
-    // ==================== SLOW & CLEAR PHONICS TEACHING LAB ====================
+    // ==================== SLOW & CLEAR PHONICS TEACHING LAB + SILLY WORD MACHINE ====================
+    const SILLY_ONSETS = ['b','c','d','f','g','h','j','l','m','n','p','r','s','t','v','w','sh','ch','th'];
+    const SILLY_VOWELS = ['a','e','i','o','u'];
+    const SILLY_CODAS  = ['t','n','p','g','d','m','b','x','sh','ck','th'];
+    const EXTRA_REAL_WORDS = {
+      dad: { emoji: '👨', zh: '爸爸' }, mum: { emoji: '👩', zh: '媽媽' }, jam: { emoji: '🍓', zh: '果醬' },
+      sad: { emoji: '😢', zh: '傷心' }, mad: { emoji: '😠', zh: '生氣' }, bad: { emoji: '👎', zh: '不好' },
+      pad: { emoji: '📝', zh: '記事簿' }, ham: { emoji: '🍖', zh: '火腿' }, ram: { emoji: '🐏', zh: '公羊' },
+      cab: { emoji: '🚕', zh: '的士' }, lab: { emoji: '🧪', zh: '實驗室' }, web: { emoji: '🕸️', zh: '蜘蛛網' },
+      leg: { emoji: '🦵', zh: '腿' }, peg: { emoji: '📌', zh: '衣夾' }, beg: { emoji: '🙏', zh: '請求' },
+      fed: { emoji: '🍽️', zh: '餵飽' }, led: { emoji: '🚶', zh: '帶領' }, wed: { emoji: '💍', zh: '結婚' },
+      bib: { emoji: '👶', zh: '口水肩' }, rib: { emoji: '🍖', zh: '肋骨' }, kid: { emoji: '🧒', zh: '小朋友' },
+      lid: { emoji: '🫖', zh: '蓋子' }, hid: { emoji: '🙈', zh: '躲起來' }, rim: { emoji: '🏀', zh: '邊緣' },
+      dim: { emoji: '💡', zh: '昏暗' }, hip: { emoji: '💃', zh: '臀部' }, tip: { emoji: '✏️', zh: '尖端' },
+      sip: { emoji: '🥤', zh: '小口喝' }, rip: { emoji: '📄', zh: '撕開' }, dip: { emoji: '🥣', zh: '沾醬' },
+      bit: { emoji: '🧩', zh: '一點點' }, lit: { emoji: '🕯️', zh: '點亮' }, cob: { emoji: '🌽', zh: '玉米芯' },
+      sob: { emoji: '😭', zh: '哭泣' }, rob: { emoji: '🦝', zh: '搶走' }, job: { emoji: '💼', zh: '工作' },
+      nod: { emoji: '😊', zh: '點頭' }, pod: { emoji: '🫛', zh: '豆莢' }, rod: { emoji: '🎣', zh: '釣竿' },
+      fog: { emoji: '🌫️', zh: '大霧' }, jog: { emoji: '🏃', zh: '慢跑' }, hog: { emoji: '🐗', zh: '野豬' },
+      mom: { emoji: '👩', zh: '媽媽' }, cot: { emoji: '🛏️', zh: '嬰兒床' }, got: { emoji: '🎁', zh: '得到' },
+      lot: { emoji: '🌈', zh: '很多' }, not: { emoji: '🙅', zh: '不是' }, rot: { emoji: '🍂', zh: '腐爛' },
+      tub: { emoji: '🛁', zh: '浴缸' }, cub: { emoji: '🐻', zh: '小熊崽' }, rub: { emoji: '🫧', zh: '搓擦' },
+      sub: { emoji: '🚇', zh: '潛艇' }, bud: { emoji: '🌷', zh: '花蕾' }, mud: { emoji: '🟤', zh: '泥巴' },
+      gum: { emoji: '🫧', zh: '香口膠' }, hum: { emoji: '🎵', zh: '哼歌' }, sum: { emoji: '➕', zh: '總和' },
+      yum: { emoji: '😋', zh: '好好味' }, fun: { emoji: '🎉', zh: '好玩' }, gun: { emoji: '🔫', zh: '水槍' },
+      hut: { emoji: '🛖', zh: '小屋' }, gut: { emoji: '💪', zh: '勇氣' }, tux: { emoji: '🤵', zh: '禮服' },
+      shed: { emoji: '🏚️', zh: '小屋' }, shin: { emoji: '🦵', zh: '小腿' }, shut: { emoji: '🚪', zh: '關上' },
+      shot: { emoji: '🏀', zh: '投籃' }, cash: { emoji: '💵', zh: '現金' }, dash: { emoji: '💨', zh: '衝刺' },
+      mash: { emoji: '🥔', zh: '壓泥' }, rash: { emoji: '🩹', zh: '紅疹' }, wash: { emoji: '🧼', zh: '洗淨' },
+      rush: { emoji: '🏃', zh: '匆忙' }, hush: { emoji: '🤫', zh: '安靜' }, mush: { emoji: '🥣', zh: '糊狀' },
+      chap: { emoji: '👦', zh: '小伙子' }, chop: { emoji: '🪓', zh: '切開' }, chug: { emoji: '🚂', zh: '火車聲' },
+      thud: { emoji: '💥', zh: '碰一聲' }, that: { emoji: '👉', zh: '那個' }, this: { emoji: '👇', zh: '這個' },
+      them: { emoji: '👫', zh: '他們' }, then: { emoji: '⏭️', zh: '然後' }, back: { emoji: '🔙', zh: '後面' },
+      pack: { emoji: '🎒', zh: '收拾' }, sack: { emoji: '💰', zh: '布袋' }, tack: { emoji: '📌', zh: '圖釘' },
+      deck: { emoji: '🃏', zh: '甲板' }, neck: { emoji: '🦒', zh: '脖子' }, peck: { emoji: '🐦', zh: '啄食' },
+      kick: { emoji: '⚽', zh: '踢球' }, lick: { emoji: '🍦', zh: '舔一舔' }, pick: { emoji: '🌸', zh: '挑選' },
+      sick: { emoji: '🤒', zh: '生病' }, tick: { emoji: '✅', zh: '剔號' }, dock: { emoji: '⛵', zh: '碼頭' },
+      rock: { emoji: '🪨', zh: '石頭' }, mock: { emoji: '😜', zh: '模仿' }, buck: { emoji: '🦌', zh: '雄鹿' },
+      luck: { emoji: '🍀', zh: '幸運' }, puck: { emoji: '🏒', zh: '冰球' }, tuck: { emoji: '🛏️', zh: '蓋好被' },
+      shock: { emoji: '😲', zh: '驚訝' }, shack: { emoji: '🛖', zh: '木屋' }, chick: { emoji: '🐥', zh: '小雞' },
+      check: { emoji: '✅', zh: '檢查' }, thick: { emoji: '📚', zh: '厚的' }, math: { emoji: '🔢', zh: '數學' },
+      with: { emoji: '🤝', zh: '一起' }
+    };
+
+    function lookupRealPhonicsWord(word) {
+      const found = ALL_PHONICS_WORDS.find(w => w.word === word);
+      if (found) return { emoji: found.emoji, zh: found.zh, word };
+      if (EXTRA_REAL_WORDS[word]) return { ...EXTRA_REAL_WORDS[word], word };
+      return null;
+    }
+
+    function switchPhonicsSubTab(tab) {
+      stopAllSpeech();
+      phonicsSubTab = tab;
+      renderPhonicsLab();
+    }
+
+    function spinSillyPart(part) {
+      playTapSound();
+      if (part === 'onset') sillyState.onset = (sillyState.onset + 1) % SILLY_ONSETS.length;
+      if (part === 'vowel') sillyState.vowel = (sillyState.vowel + 1) % SILLY_VOWELS.length;
+      if (part === 'coda') sillyState.coda = (sillyState.coda + 1) % SILLY_CODAS.length;
+      sillyState.lastResult = null;
+      renderPhonicsLab();
+      const ch = part === 'onset' ? SILLY_ONSETS[sillyState.onset] : (part === 'vowel' ? SILLY_VOWELS[sillyState.vowel] : SILLY_CODAS[sillyState.coda]);
+      speakPhoneme(ch);
+    }
+
+    function spinAllSilly() {
+      playBubblePopSound();
+      sillyState.onset = randInt(0, SILLY_ONSETS.length - 1);
+      sillyState.vowel = randInt(0, SILLY_VOWELS.length - 1);
+      sillyState.coda = randInt(0, SILLY_CODAS.length - 1);
+      sillyState.lastResult = null;
+      renderPhonicsLab();
+      setTimeout(() => blendSillyWord(), 160);
+    }
+
+    function blendSillyWord() {
+      const c1 = SILLY_ONSETS[sillyState.onset];
+      const c2 = SILLY_VOWELS[sillyState.vowel];
+      const c3 = SILLY_CODAS[sillyState.coda];
+      const word = c1 + c2 + c3;
+      const real = lookupRealPhonicsWord(word);
+      const pSpeed = Number(state.settings.phonicsSpeed) || 0.62;
+      const steps = [
+        { phoneme: c1, pauseMs: 340, onStart: () => pulseTile(0) },
+        { phoneme: c2, pauseMs: 340, onStart: () => pulseTile(1) },
+        { phoneme: c3, pauseMs: 420, onStart: () => pulseTile(2) }
+      ];
+      if (real) {
+        steps.push({
+          text: word,
+          rate: pSpeed,
+          pauseMs: 120,
+          onStart: () => {
+            sillyState.lastResult = { isReal: true, word, emoji: real.emoji, zh: real.zh };
+            state.treats = (state.treats || 0) + 1;
+            state.pet.xp = (state.pet.xp || 0) + 1;
+            saveState();
+            launchConfetti(14);
+            updateSillyResultBox();
+          }
+        });
+      } else {
+        steps.push({
+          text: '',
+          pauseMs: 80,
+          onStart: () => {
+            playMonsterGiggleSound();
+            sillyState.lastResult = { isReal: false, word };
+            updateSillyResultBox();
+          }
+        });
+      }
+      speakSequenceEN(steps);
+    }
+
+    function updateSillyResultBox() {
+      const box = document.getElementById('silly-result-box');
+      if (!box || !sillyState.lastResult) return;
+      const r = sillyState.lastResult;
+      if (r.isReal) {
+        box.innerHTML = `
+          <div class="rounded-2xl p-4 border-2 border-[var(--success)] bg-[var(--card)] anim-burst space-y-1">
+            <div class="text-5xl">${r.emoji}</div>
+            <div class="text-xl font-extrabold text-[var(--success)]">🎉 真實英文字！${r.word} (${r.zh})</div>
+            <div class="text-xs text-[var(--muted-foreground)]">答對拼出真字！獎勵 🍓 +1 寵物零食！</div>
+          </div>`;
+      } else {
+        const sillyLines = [
+          `「${r.word}」？！哈哈！這是外星人星球的怪獸名字嗎？👾`,
+          `「${r.word}」？！${state.pet.name} 聽到笑到肚痛啦！😂`,
+          `「${r.word}」是搞笑外星字！你能大聲讀一次嗎？👽`
+        ];
+        box.innerHTML = `
+          <div class="rounded-2xl p-4 border-2 border-[var(--primary)] bg-[var(--secondary)] anim-pop space-y-1">
+            <div class="text-5xl anim-egg-wobble">👾😂</div>
+            <div class="text-lg font-extrabold text-[var(--primary)]">外星人搞笑字：「${r.word}」！</div>
+            <div class="text-xs text-[var(--secondary-foreground)]">${sillyLines[Math.floor(Math.random() * sillyLines.length)]}</div>
+          </div>`;
+      }
+    }
+
     function renderPhonicsLab() {
+      if (phonicsSubTab === 'sillyMachine') {
+        const c1 = SILLY_ONSETS[sillyState.onset];
+        const c2 = SILLY_VOWELS[sillyState.vowel];
+        const c3 = SILLY_CODAS[sillyState.coda];
+        document.getElementById('app-main').innerHTML = `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-6 space-y-5 shadow-sm anim-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button onclick="switchPhonicsSubTab('families')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer bg-[var(--secondary)] text-[var(--secondary-foreground)]">📚 字族拼讀課堂</button>
+                <button onclick="switchPhonicsSubTab('sillyMachine')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">👾 搞怪拼字機</button>
+              </div>
+              <button onclick="selectMode('bubblePop')" class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-bold cursor-pointer">🫧 去玩泡泡拼讀</button>
+            </div>
+
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-3xl p-5 sm:p-6 text-center space-y-5">
+              <div class="space-y-1">
+                <h2 class="text-xl sm:text-2xl font-extrabold">👾 搞怪 Phonics 拼字機！</h2>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">點擊任何字母輪盤轉動，或者按「🎰 隨機亂轉」— 看看會拼出真字還是爆笑外星字！</p>
+              </div>
+
+              <div class="flex items-center justify-center gap-3 sm:gap-4">
+                ${[
+                  { idx: 0, part: 'onset', val: c1, label: '開頭音', color: 'border-[var(--primary)]' },
+                  { idx: 1, part: 'vowel', val: c2, label: '短母音', color: 'border-[var(--error)] text-[var(--error)]' },
+                  { idx: 2, part: 'coda', val: c3, label: '結尾音', color: 'border-[var(--primary)]' }
+                ].map(slot => `
+                  <button id="tile-${slot.idx}" onclick="spinSillyPart('${slot.part}')" class="choice-btn w-24 sm:w-28 py-4 rounded-3xl bg-[var(--card)] border-4 ${slot.color} shadow-md flex flex-col items-center justify-center gap-1 cursor-pointer anim-slot">
+                    <span class="text-[11px] font-bold text-[var(--muted-foreground)]">${slot.label} ↻</span>
+                    <span class="text-4xl sm:text-5xl font-extrabold leading-none">${slot.val}</span>
+                    <span class="text-xs font-bold text-[var(--muted-foreground)]">${(PHONEME_GUIDE[slot.val] || {}).ipa || ''}</span>
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="spinAllSilly()" class="px-6 py-3.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-base font-extrabold shadow-md cursor-pointer hover:opacity-95 transition">
+                  🎰 隨機亂轉 Spin!
+                </button>
+                <button onclick="blendSillyWord()" class="px-6 py-3.5 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border-2 border-[var(--primary)] text-base font-extrabold cursor-pointer">
+                  🔊 聽英式拼讀：${c1} · ${c2} · ${c3}
+                </button>
+              </div>
+
+              <div id="silly-result-box" class="max-w-md mx-auto"></div>
+            </div>
+          </section>`;
+        updateSillyResultBox();
+        return;
+      }
+
       const fam = PHONICS_FAMILIES[phonicsFamilyIdx];
       const w = fam.words[phonicsWordIdx];
       const sp = Number(state.settings.phonicsSpeed) || 0.62;
 
       document.getElementById('app-main').innerHTML = `
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-6 space-y-4 shadow-sm anim-pop">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-[var(--border)]">
+            <div class="flex items-center gap-2">
+              <button onclick="switchPhonicsSubTab('families')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">📚 字族拼讀課堂</button>
+              <button onclick="switchPhonicsSubTab('sillyMachine')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer bg-[var(--secondary)] text-[var(--secondary-foreground)]">👾 搞怪拼字機</button>
+            </div>
+            <button onclick="selectMode('bubblePop')" class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-bold cursor-pointer">🫧 泡泡拼讀遊戲</button>
+          </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-lg sm:text-xl font-extrabold">🎵 Phonics 慢速清晰拼讀課堂 (${ALL_PHONICS_WORDS.length} 個單字)</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">① 逐個點字母聽慢速發音 → ② 按「慢速逐音拼讀」→ ③ 跟讀完整英文句子</p>
+              <h2 class="text-lg sm:text-xl font-extrabold">🎵 Phonics 英式純淨發音課堂 (${ALL_PHONICS_WORDS.length} 個單字)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">① 逐個點字母聽純淨英式發音 → ② 按「慢速逐音拼讀」→ ③ 跟讀完整英文句子</p>
             </div>
             <!-- Instant Speed Toggle Bar -->
             <div class="flex items-center gap-1 bg-[var(--background)] border border-[var(--border)] rounded-xl p-1 text-xs">
@@ -2480,19 +3214,612 @@
       speakSequenceEN(steps);
     }
 
+    // ==================== PET ROOM & INTERACTIVE BUDDY ====================
+    function petQuickTickleHome() {
+      playBubblePopSound();
+      const icon = document.getElementById('home-pet-icon');
+      const speech = document.getElementById('home-pet-speech');
+      if (icon) {
+        icon.classList.remove('anim-pet-cheer');
+        void icon.offsetWidth;
+        icon.classList.add('anim-pet-cheer');
+      }
+      launchConfetti(8);
+      const lines = [
+        `「嘻嘻！好癢呀！${state.profile.childName || '小公主'}最溫柔啦～💖」`,
+        `「加油！答對題目可以拿 🍓 草莓請我吃喔！」`,
+        `「我們去玩 👾 搞怪拼字機 或 🫧 泡泡拼讀好不好？」`,
+        `「你是最棒的播道準小一！我們一齊衝吧！🌟」`
+      ];
+      if (speech) speech.textContent = lines[Math.floor(Math.random() * lines.length)];
+    }
+
+    function choosePetType(typeId) {
+      playCorrectSound();
+      const p = PET_TYPES.find(x => x.id === typeId);
+      if (!p) return;
+      state.pet.type = p.id;
+      state.pet.name = p.defaultName;
+      saveState();
+      renderPetRoom();
+    }
+
+    function savePetProfileInputs() {
+      const cname = document.getElementById('pet-child-name-input')?.value.trim();
+      const pname = document.getElementById('pet-name-input')?.value.trim();
+      if (cname) state.profile.childName = cname;
+      if (pname) state.pet.name = pname;
+      saveState();
+      renderPetRoom();
+    }
+
+    function selectAppTheme(themeId) {
+      playTapSound();
+      state.profile.theme = themeId;
+      saveState();
+      renderPetRoom();
+    }
+
+    function feedPet(foodIdx) {
+      const food = PET_FOODS[foodIdx];
+      if (!food) return;
+      if ((state.treats || 0) < food.cost) {
+        playBoingSound();
+        const msg = document.getElementById('pet-room-speech');
+        if (msg) msg.textContent = `還差 ${food.cost - (state.treats || 0)} 顆 🍓 零食！去玩幾題遊戲馬上就賺到啦！`;
+        return;
+      }
+      state.treats -= food.cost;
+      const oldLvl = getPetLevelInfo().level;
+      state.pet.xp = (state.pet.xp || 0) + food.xp;
+      const newLvl = getPetLevelInfo().level;
+      saveState();
+      playChompSound();
+      launchConfetti(newLvl > oldLvl ? 30 : 12);
+      renderPetRoom();
+      const icon = document.getElementById('pet-room-avatar');
+      if (icon) { icon.classList.add(newLvl > oldLvl ? 'anim-pet-flip' : 'anim-pet-cheer'); }
+      const msg = document.getElementById('pet-room-speech');
+      if (msg) msg.textContent = newLvl > oldLvl ? `🎉 升級啦！${state.pet.name} 進化成為 ${getPetLevelInfo().title}！` : `「${food.say}」`;
+    }
+
+    function togglePetAccessory(accId) {
+      const acc = PET_ACCESSORIES.find(a => a.id === accId);
+      if (!acc) return;
+      const owned = state.pet.unlockedAccessories.includes(accId);
+      if (owned) {
+        playTapSound();
+        state.pet.accessory = accId;
+        saveState();
+        renderPetRoom();
+        return;
+      }
+      if ((state.treats || 0) < acc.cost) {
+        playBoingSound();
+        const msg = document.getElementById('pet-room-speech');
+        if (msg) msg.textContent = `需要 ${acc.cost} 顆 🍓 零食才能換「${acc.name}」（或者敲 🥚 奇趣蛋免費抽到喔！）`;
+        return;
+      }
+      state.treats -= acc.cost;
+      state.pet.unlockedAccessories.push(accId);
+      state.pet.accessory = accId;
+      saveState();
+      playFanfare();
+      launchConfetti(18);
+      renderPetRoom();
+    }
+
+    function ticklePetInRoom() {
+      playBubblePopSound();
+      launchConfetti(8);
+      const icon = document.getElementById('pet-room-avatar');
+      if (icon) { icon.classList.remove('anim-pet-flip'); void icon.offsetWidth; icon.classList.add('anim-pet-flip'); }
+      const msg = document.getElementById('pet-room-speech');
+      if (msg) msg.textContent = `「哈哈哈哈！${state.profile.childName || '小公主'}最喜歡和我玩啦～轉一個圈給你看！🌟」`;
+    }
+
+    function renderPetRoom() {
+      const lvl = getPetLevelInfo();
+      document.getElementById('app-main').innerHTML = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-5 sm:p-6 space-y-5 shadow-sm anim-pop">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-extrabold">🐾 ${state.pet.name} 的魔法小屋</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">用答題賺到的 🍓 零食餵食、換靚靚頭飾，陪牠一起升級！</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-sm font-extrabold">🍓 零食：${state.treats || 0}</span>
+              ${(state.pendingEggs || 0) > 0 ? `<button onclick="openMysteryEggModal()" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold cursor-pointer">🥚 開奇趣蛋 (${state.pendingEggs})</button>` : ''}
+            </div>
+          </div>
+
+          <!-- Pet Stage -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-3xl p-6 text-center space-y-3">
+            <button onclick="ticklePetInRoom()" class="inline-flex items-center justify-center w-32 h-32 rounded-full bg-[var(--secondary)] border-4 border-[var(--primary)] shadow-md cursor-pointer hover:scale-105 transition">
+              ${renderPetBadgeHTML('text-7xl anim-float', 'pet-room-avatar')}
+            </button>
+            <div class="space-y-1 max-w-md mx-auto">
+              <div class="font-extrabold text-lg">${state.pet.name} · <span class="text-[var(--primary)]">Lv.${lvl.level} ${lvl.title}</span></div>
+              <div class="w-full h-3 rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div class="h-full rounded-full bg-[var(--primary)] transition-all duration-500" style="width:${lvl.pct}%"></div>
+              </div>
+              <p id="pet-room-speech" class="text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] pt-1">
+                「點我可以翻筋斗喔！肚子有點餓，請我吃 🍓 吧～」
+              </p>
+            </div>
+          </div>
+
+          <!-- Feed Treats -->
+          <div class="space-y-2">
+            <h3 class="font-extrabold text-sm">🍓 餵美味零食（增加成長值 XP）</h3>
+            <div class="grid grid-cols-3 gap-2.5">
+              ${PET_FOODS.map((f, i) => `
+                <button onclick="feedPet(${i})" class="choice-btn p-3 rounded-2xl bg-[var(--background)] border-2 border-[var(--border)] hover:border-[var(--primary)] text-center space-y-1 cursor-pointer">
+                  <div class="text-3xl">${f.emoji}</div>
+                  <div class="text-xs font-bold">${f.name}</div>
+                  <div class="text-[11px] font-extrabold text-[var(--primary)]">🍓 ${f.cost} · +${f.xp} XP</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Dress-Up Accessories -->
+          <div class="space-y-2">
+            <h3 class="font-extrabold text-sm">👑 魔法扮靚衣櫥</h3>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              ${PET_ACCESSORIES.map(a => {
+                const owned = state.pet.unlockedAccessories.includes(a.id);
+                const equipped = state.pet.accessory === a.id;
+                return `
+                  <button onclick="togglePetAccessory('${a.id}')" class="choice-btn p-2.5 rounded-2xl border-2 text-center space-y-0.5 cursor-pointer ${equipped ? 'border-[var(--primary)] bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--background)]'}">
+                    <div class="text-2xl">${a.emoji || '✨'}</div>
+                    <div class="text-[11px] font-bold truncate">${a.name}</div>
+                    <div class="text-[10px] font-extrabold ${owned ? 'text-[var(--success)]' : 'text-[var(--primary)]'}">${equipped ? '已戴上' : (owned ? '點擊換上' : `🍓 ${a.cost}`)}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Switch Pet, Name & Theme -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="font-extrabold text-sm">🎨 個性化專屬設定（揀寵物、改名字、換主題色）</div>
+            <div class="grid grid-cols-4 gap-2">
+              ${PET_TYPES.map(p => `
+                <button onclick="choosePetType('${p.id}')" class="p-2 rounded-xl border-2 text-center cursor-pointer ${state.pet.type === p.id ? 'border-[var(--primary)] bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--card)]'}">
+                  <div class="text-2xl">${p.emoji}</div>
+                  <div class="text-[11px] font-bold truncate">${p.defaultName}</div>
+                </button>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-bold shrink-0">寶貝名字：</label>
+                <input id="pet-child-name-input" type="text" value="${state.profile.childName || '小公主'}" onchange="savePetProfileInputs()" class="flex-1 px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold" />
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-bold shrink-0">寵物名字：</label>
+                <input id="pet-name-input" type="text" value="${state.pet.name}" onchange="savePetProfileInputs()" class="flex-1 px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold">主題顏色：</span>
+              ${APP_THEMES.map(t => `
+                <button onclick="selectAppTheme('${t.id}')" class="px-3 py-1.5 rounded-xl border-2 text-xs font-bold cursor-pointer flex items-center gap-1.5 ${state.profile.theme === t.id ? 'border-[var(--primary)] bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--card)]'}">
+                  <span class="w-3 h-3 rounded-full inline-block" style="background:${t.swatch}"></span>
+                  <span>${t.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // ==================== MINI-GAME 1: BUBBLE POP PHONICS ====================
+    function startBubblePopGame() {
+      const totalRounds = dailyStopActive ? 4 : 6;
+      const pool = state.settings.difficulty === 'evangel' ? ALL_PHONICS_WORDS : PURE_CVC_WORDS;
+      const targets = pickRandom(pool, totalRounds);
+      bubbleGame = {
+        targets,
+        index: 0,
+        score: 0,
+        combo: 0,
+        answered: false,
+        options: [],
+        poppedWrong: new Set()
+      };
+      prepareBubbleRound();
+    }
+
+    function prepareBubbleRound() {
+      if (!bubbleGame) return;
+      if (bubbleGame.index >= bubbleGame.targets.length) {
+        finishMiniGame('🫧 泡泡 Phonics 大作戰', bubbleGame.score, bubbleGame.targets.length, 'bubblePop');
+        return;
+      }
+      const target = bubbleGame.targets[bubbleGame.index];
+      const pool = (state.settings.difficulty === 'evangel' ? ALL_PHONICS_WORDS : PURE_CVC_WORDS).filter(w => w.word !== target.word);
+      bubbleGame.options = shuffle([target, ...pickRandom(pool, 4)]);
+      bubbleGame.answered = false;
+      bubbleGame.poppedWrong = new Set();
+      renderBubblePop();
+      setTimeout(() => playBubbleTargetAudio(), 220);
+    }
+
+    function playBubbleTargetAudio() {
+      if (!bubbleGame || bubbleGame.index >= bubbleGame.targets.length) return;
+      const t = bubbleGame.targets[bubbleGame.index];
+      speakSequenceEN([
+        ...t.chunks.map(c => ({ phoneme: c, pauseMs: 320 })),
+        { text: t.word, pauseMs: 180 }
+      ]);
+    }
+
+    function popPhonicsBubble(idx) {
+      if (!bubbleGame || bubbleGame.answered) return;
+      const target = bubbleGame.targets[bubbleGame.index];
+      const picked = bubbleGame.options[idx];
+      const el = document.getElementById(`bubble-${idx}`);
+      if (picked.word === target.word) {
+        bubbleGame.answered = true;
+        bubbleGame.score += 1;
+        bubbleGame.combo += 1;
+        state.stars += 1;
+        state.treats = (state.treats || 0) + (bubbleGame.combo >= 3 ? 2 : 1);
+        state.pet.xp = (state.pet.xp || 0) + 1;
+        state.stats.english.total += 1;
+        state.stats.english.correct += 1;
+        saveState();
+        playBubblePopSound();
+        if (bubbleGame.combo >= 3) playPartyHornSound();
+        else playCorrectSound();
+        launchConfetti(bubbleGame.combo >= 3 ? 24 : 14);
+        if (el) el.classList.add('anim-bubble-pop');
+        const msg = document.getElementById('bubble-feedback');
+        if (msg) {
+          msg.className = 'rounded-2xl p-3.5 text-sm sm:text-base font-extrabold border-2 border-[var(--success)] bg-[var(--card)] anim-pop';
+          msg.innerHTML = `🫧 POP! 答對啦！${target.chunks.join(' · ')} → <strong>${target.word}</strong> ${target.emoji} (${target.zh})${bubbleGame.combo >= 3 ? ` · 🔥 ${bubbleGame.combo} 連勝！獎勵 🍓+2！` : ''}`;
+        }
+        setTimeout(() => {
+          bubbleGame.index += 1;
+          prepareBubbleRound();
+        }, 1250);
+      } else {
+        bubbleGame.combo = 0;
+        bubbleGame.poppedWrong.add(idx);
+        playBoingSound();
+        if (el) { el.classList.add('anim-shake'); el.style.opacity = '0.35'; el.disabled = true; }
+        const msg = document.getElementById('bubble-feedback');
+        if (msg) {
+          msg.className = 'rounded-2xl p-3 text-xs sm:text-sm font-bold border border-[var(--warning)] bg-[var(--card)] anim-pop';
+          msg.innerHTML = `💪 哎呀，那是「${picked.word}」！點 🔊 再聽一次發音吧！`;
+        }
+      }
+    }
+
+    function renderBubblePop() {
+      const t = bubbleGame.targets[bubbleGame.index];
+      const total = bubbleGame.targets.length;
+      const colors = [
+        'from-pink-200/90 to-rose-300/90 border-pink-400 text-rose-950',
+        'from-sky-200/90 to-cyan-300/90 border-sky-400 text-sky-950',
+        'from-violet-200/90 to-purple-300/90 border-violet-400 text-purple-950',
+        'from-amber-200/90 to-yellow-300/90 border-amber-400 text-amber-950',
+        'from-emerald-200/90 to-teal-300/90 border-emerald-400 text-emerald-950'
+      ];
+      document.getElementById('app-main').innerHTML = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-6 space-y-4 shadow-sm anim-pop">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">🫧 泡泡 Phonics 大作戰 · 第 ${bubbleGame.index + 1} / ${total} 題</span>
+            <span class="text-[var(--primary)]">${bubbleGame.combo >= 2 ? `🔥 ${bubbleGame.combo} 連勝！` : `⭐ 本回 +${bubbleGame.score}`}</span>
+          </div>
+
+          <div class="rounded-3xl p-5 sm:p-6 text-center space-y-4 border-2 border-[var(--border)]" style="background: linear-gradient(180deg, rgba(186,230,253,0.45) 0%, rgba(252,231,243,0.45) 100%);">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <div class="text-6xl anim-float select-none">${t.emoji}</div>
+              <div class="space-y-1.5">
+                <h2 class="text-lg sm:text-xl font-extrabold">聽聲音，點爆正確的英文泡泡！</h2>
+                <button onclick="playBubbleTargetAudio()" class="px-5 py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-extrabold shadow-sm cursor-pointer hover:opacity-95 transition">
+                  🔊 再聽一次純淨拼讀
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 py-3">
+              ${bubbleGame.options.map((opt, idx) => `
+                <button id="bubble-${idx}" onclick="popPhonicsBubble(${idx})" style="animation-delay:${idx * 0.35}s" class="anim-bubble choice-btn w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br ${colors[idx % colors.length]} border-4 shadow-lg flex flex-col items-center justify-center cursor-pointer select-none">
+                  <span class="text-2xl sm:text-3xl font-extrabold tracking-wide">${opt.word}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div id="bubble-feedback" class="text-xs font-semibold text-[var(--muted-foreground)]">👆 輕輕點擊泡泡把它點爆！</div>
+          </div>
+        </section>`;
+    }
+
+    // ==================== MINI-GAME 2: HK COIN SHOPKEEPER ====================
+    const SHOP_ITEMS = [
+      { emoji: '🧁', name: '士多啤梨蛋糕', en: 'Cupcake', price: 7 },
+      { emoji: '🍦', name: '彩虹雪糕', en: 'Ice Cream', price: 8 },
+      { emoji: '🧸', name: '抱抱小熊', en: 'Teddy Bear', price: 13 },
+      { emoji: '🍎', name: '紅蘋果', en: 'Red Apple', price: 4 },
+      { emoji: '🎈', name: '星星氣球', en: 'Star Balloon', price: 3 },
+      { emoji: '📚', name: '故事繪本', en: 'Storybook', price: 16 },
+      { emoji: '🖍️', name: '彩虹蠟筆', en: 'Crayons', price: 11 },
+      { emoji: '🥪', name: '三文治', en: 'Sandwich', price: 9 },
+      { emoji: '🥛', name: '新鮮牛奶', en: 'Fresh Milk', price: 6 },
+      { emoji: '🍓', name: '士多啤梨盒', en: 'Strawberries', price: 12 },
+      { emoji: '🎀', name: '粉紅蝴蝶結', en: 'Pink Bow', price: 5 },
+      { emoji: '🍩', name: '甜甜圈', en: 'Donut', price: 14 },
+      { emoji: '✏️', name: '可愛鉛筆', en: 'Cute Pencil', price: 2.5 },
+      { emoji: '🍭', name: '波板糖', en: 'Lollipop', price: 3.5 }
+    ];
+
+    function startCoinShopGame() {
+      const count = dailyStopActive ? 3 : 5;
+      const pool = state.settings.difficulty === 'evangel' ? SHOP_ITEMS : SHOP_ITEMS.filter(x => Number.isInteger(x.price));
+      coinShopGame = {
+        items: pickRandom(pool, count),
+        index: 0,
+        tray: [],
+        score: 0,
+        paid: false
+      };
+      renderCoinShop();
+    }
+
+    function addCoinToTray(val) {
+      if (!coinShopGame || coinShopGame.paid) return;
+      if (coinShopGame.tray.length >= 10) return;
+      playTapSound();
+      coinShopGame.tray.push(val);
+      renderCoinShop();
+    }
+
+    function removeCoinFromTray(idx) {
+      if (!coinShopGame || coinShopGame.paid) return;
+      playTapSound();
+      coinShopGame.tray.splice(idx, 1);
+      renderCoinShop();
+    }
+
+    function formatHKD(val) {
+      const r = Math.round(val * 10) / 10;
+      return Number.isInteger(r) ? `$${r}` : `$${r.toFixed(1)}`;
+    }
+
+    function submitCoinPayment() {
+      if (!coinShopGame || coinShopGame.paid) return;
+      const item = coinShopGame.items[coinShopGame.index];
+      const sum = Math.round(coinShopGame.tray.reduce((a, b) => a + b, 0) * 10) / 10;
+      const fb = document.getElementById('shop-feedback');
+      if (Math.abs(sum - item.price) < 0.01) {
+        coinShopGame.paid = true;
+        coinShopGame.score += 1;
+        state.stars += 1;
+        state.treats = (state.treats || 0) + 1;
+        state.pet.xp = (state.pet.xp || 0) + 1;
+        state.stats.math.total += 1;
+        state.stats.math.correct += 1;
+        saveState();
+        playCashRegisterSound();
+        launchConfetti(18);
+        if (fb) {
+          fb.className = 'rounded-2xl p-3.5 text-sm sm:text-base font-extrabold border-2 border-[var(--success)] bg-[var(--card)] anim-burst';
+          fb.innerHTML = `🛎️ 叮！啱啱好 ${formatHKD(item.price)}！多謝惠顧 ${item.emoji} ${item.name}！獲得 ⭐+1 🍓+1！`;
+        }
+        setTimeout(() => {
+          coinShopGame.index += 1;
+          coinShopGame.tray = [];
+          coinShopGame.paid = false;
+          if (coinShopGame.index >= coinShopGame.items.length) {
+            finishMiniGame('🛒 香港硬幣小商店', coinShopGame.score, coinShopGame.items.length, 'coinShop');
+          } else {
+            renderCoinShop();
+          }
+        }, 1350);
+      } else {
+        playBoingSound();
+        const diff = Math.round(Math.abs(item.price - sum) * 10) / 10;
+        if (fb) {
+          fb.className = 'rounded-2xl p-3 text-xs sm:text-sm font-bold border-2 border-[var(--warning)] bg-[var(--card)] anim-shake';
+          fb.innerHTML = sum < item.price
+            ? `💪 托盤現在有 <strong>${formatHKD(sum)}</strong>，還差 <strong>${formatHKD(diff)}</strong> 喔！再放幾個硬幣吧！`
+            : `😄 放多了 <strong>${formatHKD(diff)}</strong> 喔！點擊托盤裡的硬幣就可以拿出來！`;
+        }
+      }
+    }
+
+    function renderCoinShop() {
+      const item = coinShopGame.items[coinShopGame.index];
+      const total = coinShopGame.items.length;
+      const sum = Math.round(coinShopGame.tray.reduce((a, b) => a + b, 0) * 10) / 10;
+      const coinVals = [0.5, 1, 2, 5, 10];
+      document.getElementById('app-main').innerHTML = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-6 space-y-4 shadow-sm anim-pop">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">🛒 香港硬幣小商店 · 第 ${coinShopGame.index + 1} / ${total} 位客人</span>
+            <span class="text-[var(--primary)]">⭐ 本回 +${coinShopGame.score}</span>
+          </div>
+
+          <!-- Shop Counter -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-3xl p-5 text-center space-y-4">
+            <div class="flex items-center justify-center gap-4">
+              <div class="text-6xl sm:text-7xl anim-float select-none">${item.emoji}</div>
+              <div class="text-left space-y-1">
+                <div class="text-xs font-bold text-[var(--muted-foreground)]">${state.pet.name} 想買：</div>
+                <div class="text-xl sm:text-2xl font-extrabold">${item.name} (${item.en})</div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-lg font-extrabold">
+                  🏷️ 價錢：${formatHKD(item.price)}
+                </div>
+              </div>
+            </div>
+
+            <!-- Cash Tray -->
+            <div class="bg-[var(--card)] border-2 border-dashed border-[var(--primary)] rounded-2xl p-3.5 min-h-[104px] space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-[var(--muted-foreground)]">🪙 付款托盤（點硬幣可拿走）</span>
+                <span class="text-base font-extrabold text-[var(--primary)] tabular-nums">目前已放：${formatHKD(sum)}</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2 min-h-[60px]">
+                ${coinShopGame.tray.length
+                  ? coinShopGame.tray.map((c, idx) => `<button onclick="removeCoinFromTray(${idx})" class="cursor-pointer hover:scale-110 transition anim-pop">${renderHKCoinSVG(c, 56)}</button>`).join('')
+                  : `<span class="text-xs text-[var(--muted-foreground)]">👇 點擊下面的香港硬幣放進托盤！</span>`
+                }
+              </div>
+            </div>
+
+            <!-- Wallet Coin Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              ${coinVals.map(v => `
+                <button onclick="addCoinToTray(${v})" class="choice-btn p-2 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] hover:border-[var(--primary)] shadow-sm flex flex-col items-center cursor-pointer">
+                  ${renderHKCoinSVG(v, 58)}
+                  <span class="text-xs font-extrabold mt-1">${v === 0.5 ? '50¢' : '$' + v}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <button onclick="submitCoinPayment()" class="px-7 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-base font-extrabold shadow-md cursor-pointer hover:opacity-95 transition">
+                🛎️ 叮！付款 Pay!
+              </button>
+              <button onclick="coinShopGame.tray=[]; renderCoinShop();" class="px-4 py-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer">
+                🔄 清空托盤
+              </button>
+            </div>
+
+            <div id="shop-feedback" class="text-xs font-semibold text-[var(--muted-foreground)]">湊齊剛好的金額，按「叮！付款」吧！</div>
+          </div>
+        </section>`;
+    }
+
+    function finishMiniGame(title, score, total, replayMode) {
+      playFanfare();
+      launchConfetti(36);
+      let dailyBonusMsg = '';
+      if (dailyStopActive) {
+        ensureDailyFresh();
+        state.daily.stops[dailyStopActive] = true;
+        const allThree = state.daily.stops.s1 && state.daily.stops.s2 && state.daily.stops.s3;
+        if (allThree && !state.daily.eggClaimed) {
+          state.daily.eggClaimed = true;
+          state.pendingEggs = (state.pendingEggs || 0) + 1;
+          markStreakToday();
+          dailyBonusMsg = '🎉 恭喜完成今日 3 站尋寶之旅！獲得 🌈 彩虹印章＋🥚 神秘奇趣蛋！';
+        } else {
+          dailyBonusMsg = '✅ 今日尋寶進度已保存！快去挑戰下一站吧！';
+        }
+        dailyStopActive = null;
+      } else {
+        state.pendingEggs = (state.pendingEggs || 0) + 1;
+        markStreakToday();
+      }
+      saveState();
+      document.getElementById('app-main').innerHTML = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-sm anim-pop">
+          <div class="text-6xl anim-burst">${renderPetBadgeHTML('text-6xl')}</div>
+          <div class="space-y-1">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">太棒了！完成「${title}」！</h2>
+            <p class="text-sm text-[var(--primary)] font-bold">${dailyBonusMsg || '你贏得了一顆 🥚 神秘奇趣蛋！快點敲開它吧！'}</p>
+          </div>
+          <div class="inline-flex items-center gap-4 px-5 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-base font-extrabold">
+            <span>⭐ +${score} 星星</span>
+            <span>·</span>
+            <span>🍓 零食已入袋！</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            ${(state.pendingEggs || 0) > 0 ? `<button onclick="openMysteryEggModal()" class="px-6 py-3 rounded-2xl bg-[var(--warning)] text-white text-base font-extrabold shadow-md cursor-pointer anim-pulse-tile">🥚 立即敲開神秘奇趣蛋！</button>` : ''}
+            <button onclick="selectMode('${replayMode}')" class="px-5 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm sm:text-base font-bold cursor-pointer">🔄 再玩一次</button>
+            <button onclick="selectMode('home')" class="px-5 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-sm sm:text-base font-semibold cursor-pointer">🏠 回主頁</button>
+          </div>
+        </section>`;
+    }
+
     // ==================== QUIZ SESSION FLOW ====================
-    function startSession(mode, subMode = 'mix') {
+    function startSession(mode, subMode = 'mix', dailyStop = null) {
+      const overrideCount = dailyStop === 's3' ? 2 : (dailyStop ? 4 : null);
+      let qs = buildRoundQuestions(mode, subMode);
+      if (overrideCount && qs.length > overrideCount) qs = qs.slice(0, overrideCount);
       session = {
         mode,
         subMode,
-        questions: buildRoundQuestions(mode, subMode),
+        dailyStop,
+        questions: qs,
         index: 0,
         earnedStars: 0,
         firstTryCorrect: 0,
+        combo: 0,
         answered: false,
         hadWrongTry: false
       };
       renderQuestion();
+    }
+
+    function pickStoryOrderStep(shuffledIdx) {
+      if (!session || session.answered) return;
+      const q = session.questions[session.index];
+      if (!q || !q.isOrderPuzzle) return;
+      const stepText = q.shuffledSteps[shuffledIdx];
+      const expected = q.orderedSteps[q.pickedSteps.length];
+      const feedback = document.getElementById('feedback-box');
+      const petEl = document.getElementById('quiz-pet-buddy');
+      const petSay = document.getElementById('quiz-pet-say');
+
+      if (stepText === expected) {
+        playTapSound();
+        q.pickedSteps.push(stepText);
+        if (q.pickedSteps.length === q.orderedSteps.length) {
+          completeCorrectQuestion(q, null);
+        } else {
+          if (petEl) { petEl.classList.remove('anim-pet-cheer'); void petEl.offsetWidth; petEl.classList.add('anim-pet-cheer'); }
+          if (petSay) petSay.textContent = `好叻！第 ${q.pickedSteps.length} 步啱晒！接下來發生咩事呢？`;
+          renderStoryPuzzleGrid(q);
+        }
+      } else {
+        session.hadWrongTry = true;
+        session.combo = 0;
+        playBoingSound();
+        const btn = document.getElementById(`story-card-${shuffledIdx}`);
+        if (btn) { btn.classList.remove('anim-shake'); void btn.offsetWidth; btn.classList.add('anim-shake'); }
+        if (petEl) { petEl.classList.remove('anim-pet-oops'); void petEl.offsetWidth; petEl.classList.add('anim-pet-oops'); }
+        if (petSay) petSay.textContent = `咦？再想一想，第 ${q.pickedSteps.length + 1} 步應該先做哪一件呢？`;
+        if (feedback) {
+          feedback.className = 'rounded-2xl p-3 text-sm font-semibold anim-pop border';
+          feedback.style.borderColor = 'var(--warning)';
+          feedback.style.backgroundColor = 'color-mix(in srgb, var(--warning) 14%, var(--card))';
+          feedback.innerHTML = `💪 差一點點！現在要找「第 ${q.pickedSteps.length + 1} 步」喔！`;
+          feedback.classList.remove('hidden');
+        }
+      }
+    }
+
+    function renderStoryPuzzleGrid(q) {
+      const wrap = document.getElementById('story-puzzle-wrap');
+      if (!wrap) return;
+      wrap.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-2xl mx-auto text-xs font-bold">
+          ${[0, 1, 2, 3].map(i => {
+            const done = i < q.pickedSteps.length;
+            const current = i === q.pickedSteps.length;
+            return `
+              <div class="p-2.5 rounded-2xl border-2 min-h-[78px] flex flex-col justify-center ${done ? 'border-[var(--success)] bg-[var(--card)] anim-pop' : (current ? 'border-dashed border-[var(--primary)] bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--background)] opacity-75')}">
+                <div class="${done ? 'text-[var(--success)]' : 'text-[var(--primary)]'} font-extrabold">${done ? '✅ ' : ''}第 ${i + 1} 步</div>
+                <div class="mt-1">${done ? q.pickedSteps[i] : (current ? '👇 點選這一步' : '等待排隊...')}</div>
+              </div>`;
+          }).join('')}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-2xl mx-auto pt-3">
+          ${q.shuffledSteps.map((s, idx) => {
+            const used = q.pickedSteps.includes(s);
+            return `
+              <button id="story-card-${idx}" onclick="pickStoryOrderStep(${idx})" ${used ? 'disabled' : ''} class="choice-btn p-3.5 rounded-2xl border-2 text-sm sm:text-base font-bold cursor-pointer ${used ? 'border-[var(--success)] bg-[var(--secondary)] opacity-45' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] shadow-sm'}">
+                ${s}
+              </button>`;
+          }).join('')}
+        </div>`;
     }
 
     function renderQuestion() {
@@ -2504,18 +3831,29 @@
       const pct = Math.round((session.index / total) * 100);
       const isParentZhMode = q.speechLang === 'zh' && state.settings.zhMode === 'parent';
       const hasVisualOptions = q.options.some(o => o.isVisual);
+      const nm = state.profile.childName || '小公主';
 
       document.getElementById('app-main').innerHTML = `
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
             <div class="flex items-center gap-1.5">
               <span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">${q.badge}</span>
-              ${isParentZhMode ? `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">👩🏻 爸媽讀題模式</span>` : ''}
+              ${isParentZhMode ? `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">👩🏻 爸媽讀題</span>` : ''}
+              ${session.combo >= 2 ? `<span class="px-2.5 py-0.5 rounded-full bg-[var(--warning)] text-white font-extrabold anim-pop">🔥 ${session.combo} 連勝！</span>` : ''}
             </div>
-            <span class="text-[var(--muted-foreground)] tabular-nums">第 ${session.index + 1} / ${total} 題 · 本回 ⭐ ${session.earnedStars}</span>
+            <span class="text-[var(--muted-foreground)] tabular-nums">第 ${session.index + 1} / ${total} 題 · ⭐ ${session.earnedStars}</span>
           </div>
           <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
             <div class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+          <!-- Live Pet Buddy Companion Strip -->
+          <div class="flex items-center gap-2.5 pt-0.5">
+            <div class="shrink-0 w-10 h-10 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] flex items-center justify-center">
+              ${renderPetBadgeHTML('text-2xl', 'quiz-pet-buddy')}
+            </div>
+            <div id="quiz-pet-say" class="text-xs font-semibold text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-1.5 flex-1 truncate">
+              ${session.combo >= 3 ? `哇！${nm} 連對 ${session.combo} 題，太強啦！🔥` : `${state.pet.name} 正在幫 ${nm} 加油打氣！💪`}
+            </div>
           </div>
         </div>
 
@@ -2528,30 +3866,32 @@
           </div>
           ${q.subHint ? `<p class="text-xs sm:text-sm text-[var(--muted-foreground)] -mt-2">${q.subHint}</p>` : ''}
 
-          <div class="py-1">${q.visualHtml}</div>
-
-          <div id="options-grid" class="grid ${hasVisualOptions ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'} gap-3 pt-2 max-w-2xl mx-auto">
-            ${q.options.map((opt, idx) => `
-              <button
-                id="opt-${idx}"
-                onclick="handleAnswer(${idx})"
-                class="choice-btn ${opt.isVisual ? 'py-3' : 'min-h-[62px] sm:min-h-[68px] py-3'} px-4 rounded-2xl bg-[var(--background)] border-2 border-[var(--border)] hover:border-[var(--primary)] font-bold ${opt.isEmoji ? 'text-4xl' : (opt.compactText ? 'text-sm sm:text-base leading-snug' : 'text-lg sm:text-2xl')} flex items-center justify-center text-center cursor-pointer shadow-sm"
-              >
-                ${opt.label}
-              </button>
-            `).join('')}
-          </div>
+          ${q.isOrderPuzzle ? `<div id="story-puzzle-wrap" class="py-1"></div>` : `
+            <div class="py-1">${q.visualHtml}</div>
+            <div id="options-grid" class="grid ${hasVisualOptions ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'} gap-3 pt-2 max-w-2xl mx-auto">
+              ${q.options.map((opt, idx) => `
+                <button
+                  id="opt-${idx}"
+                  onclick="handleAnswer(${idx})"
+                  class="choice-btn ${opt.isVisual ? 'py-3' : 'min-h-[62px] sm:min-h-[68px] py-3'} px-4 rounded-2xl bg-[var(--background)] border-2 border-[var(--border)] hover:border-[var(--primary)] font-bold ${opt.isEmoji ? 'text-4xl' : (opt.compactText ? 'text-sm sm:text-base leading-snug' : 'text-lg sm:text-2xl')} flex items-center justify-center text-center cursor-pointer shadow-sm"
+                >
+                  ${opt.label}
+                </button>
+              `).join('')}
+            </div>
+          `}
 
           <div id="feedback-box" class="hidden rounded-2xl p-3.5 text-sm sm:text-base font-bold"></div>
 
           <div id="next-wrap" class="hidden pt-1">
             <button onclick="nextQuestion()" class="px-8 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-base font-extrabold shadow-sm hover:opacity-95 transition cursor-pointer">
-              ${session.index + 1 < total ? (q.speechLang === 'en' ? 'Next Question ➡️' : '下一題 ➡️') : '看成績與拿貼紙 🎉'}
+              ${session.index + 1 < total ? (q.speechLang === 'en' ? 'Next Question ➡️' : '下一題 ➡️') : '看成績與開驚喜 🎉'}
             </button>
           </div>
         </section>
       `;
 
+      if (q.isOrderPuzzle) renderStoryPuzzleGrid(q);
       if (state.settings.autoRead) {
         setTimeout(() => readCurrentQuestion(false), 180);
       }
@@ -2567,6 +3907,90 @@
       }
     }
 
+    function completeCorrectQuestion(q, btn) {
+      session.answered = true;
+      stopAllSpeech();
+
+      if (!session.hadWrongTry) {
+        session.combo += 1;
+        state.stats[q.subject].correct += 1;
+        session.firstTryCorrect += 1;
+      } else {
+        session.combo = 1;
+      }
+      state.stats[q.subject].total += 1;
+
+      const isSuperCombo = session.combo >= 3 && session.combo % 3 === 0;
+      if (isSuperCombo) playPartyHornSound();
+      else playCorrectSound();
+      launchConfetti(isSuperCombo ? 28 : 14);
+
+      const bonusTreats = isSuperCombo ? 2 : 1;
+      const prevStarStickers = Math.floor(state.stars / 5);
+      state.stars += 1;
+      state.treats = (state.treats || 0) + bonusTreats;
+      state.pet.xp = (state.pet.xp || 0) + (isSuperCombo ? 2 : 1);
+      session.earnedStars += 1;
+      const newStarStickers = Math.floor(state.stars / 5);
+      let unlockedNow = null;
+      if (newStarStickers > prevStarStickers) {
+        const locked = STICKERS.map((_, i) => i).filter(i => !state.unlockedStickers.includes(i));
+        if (locked.length) {
+          const pick = locked[0];
+          state.unlockedStickers.push(pick);
+          unlockedNow = STICKERS[pick];
+        }
+      }
+      saveState();
+
+      if (q.isOrderPuzzle) renderStoryPuzzleGrid(q);
+      if (btn) {
+        btn.style.borderColor = 'var(--success)';
+        btn.style.backgroundColor = 'color-mix(in srgb, var(--success) 16%, var(--card))';
+        btn.classList.add('anim-burst');
+        document.querySelectorAll('#options-grid button').forEach(b => b.disabled = true);
+      }
+
+      const petEl = document.getElementById('quiz-pet-buddy');
+      const petSay = document.getElementById('quiz-pet-say');
+      if (petEl) {
+        petEl.classList.remove('anim-pet-cheer', 'anim-pet-flip');
+        void petEl.offsetWidth;
+        petEl.classList.add(isSuperCombo ? 'anim-pet-flip' : 'anim-pet-cheer');
+      }
+      const nm = state.profile.childName || '小公主';
+      if (petSay) {
+        petSay.textContent = isSuperCombo
+          ? `🎉 翻筋斗慶祝！${nm} 連續答對 ${session.combo} 題！獎勵 🍓 +${bonusTreats}！`
+          : `太叻啦 ${nm}！${state.pet.name} 收到 🍓 +1 零食啦！`;
+      }
+
+      const praiseEn = ['Awesome!', 'Great job!', 'Brilliant!', 'You are a star!', 'Super smart!'];
+      const praiseZh = [`太棒了 ${nm}！`, '好聰明呀！', '答對了！', '做得非常好！'];
+      const praise = q.speechLang === 'en'
+        ? praiseEn[Math.floor(Math.random() * praiseEn.length)]
+        : praiseZh[Math.floor(Math.random() * praiseZh.length)];
+
+      const stickerMsg = unlockedNow
+        ? `<div class="mt-1.5 text-sm">🎁 解鎖新貼紙：${unlockedNow.emoji} ${unlockedNow.name}！</div>`
+        : '';
+      const comboMsg = isSuperCombo
+        ? `<div class="mt-1 text-xs text-[var(--primary)]">🔥 ${session.combo} 連勝大爆發！額外送 🍓 零食！</div>`
+        : '';
+
+      const feedback = document.getElementById('feedback-box');
+      feedback.className = 'rounded-2xl p-3.5 text-sm sm:text-base font-bold anim-pop border';
+      feedback.style.borderColor = 'var(--success)';
+      feedback.style.backgroundColor = 'color-mix(in srgb, var(--success) 14%, var(--card))';
+      feedback.innerHTML = `<div>🌟 ${praise} ${q.explain}</div>${comboMsg}${stickerMsg}`;
+      feedback.classList.remove('hidden');
+      document.getElementById('next-wrap').classList.remove('hidden');
+
+      if (state.settings.autoRead && q.speechLang === 'en') {
+        setTimeout(() => speakText(praise, 'en', false, 0.78), 160);
+      }
+    }
+
     function handleAnswer(idx) {
       if (!session || session.answered) return;
       const q = session.questions[session.index];
@@ -2575,61 +3999,27 @@
       const feedback = document.getElementById('feedback-box');
 
       if (chosen.value === q.answer) {
-        session.answered = true;
-        stopAllSpeech();
-        playCorrectSound();
-        launchConfetti(14);
-
-        state.stats[q.subject].total += 1;
-        if (!session.hadWrongTry) {
-          state.stats[q.subject].correct += 1;
-          session.firstTryCorrect += 1;
-        }
-        const prevStickers = Math.floor(state.stars / 5);
-        state.stars += 1;
-        session.earnedStars += 1;
-        const newStickers = Math.floor(state.stars / 5);
-        saveState();
-
-        btn.style.borderColor = 'var(--success)';
-        btn.style.backgroundColor = 'color-mix(in srgb, var(--success) 16%, var(--card))';
-        btn.classList.add('anim-burst');
-        document.querySelectorAll('#options-grid button').forEach(b => b.disabled = true);
-
-        const praiseEn = ['Awesome!', 'Great job!', 'Brilliant!', 'You are a star!', 'Well done!'];
-        const praiseZh = ['太棒了！', '好聰明呀！', '答對了！', '做得非常好！'];
-        const praise = q.speechLang === 'en'
-          ? praiseEn[Math.floor(Math.random() * praiseEn.length)]
-          : praiseZh[Math.floor(Math.random() * praiseZh.length)];
-
-        const stickerMsg = (newStickers > prevStickers && newStickers <= STICKERS.length)
-          ? `<div class="mt-1.5 text-sm">🎁 解鎖新貼紙：${STICKERS[newStickers - 1].emoji} ${STICKERS[newStickers - 1].name}！</div>`
-          : '';
-
-        feedback.className = 'rounded-2xl p-3.5 text-sm sm:text-base font-bold anim-pop border';
-        feedback.style.borderColor = 'var(--success)';
-        feedback.style.backgroundColor = 'color-mix(in srgb, var(--success) 14%, var(--card))';
-        feedback.innerHTML = `<div>🌟 ${praise} ${q.explain}</div>${stickerMsg}`;
-        feedback.classList.remove('hidden');
-        document.getElementById('next-wrap').classList.remove('hidden');
-
-        if (state.settings.autoRead && q.speechLang === 'en') {
-          setTimeout(() => speakText(praise, 'en', false, 0.78), 160);
-        }
+        completeCorrectQuestion(q, btn);
       } else {
         session.hadWrongTry = true;
+        session.combo = 0;
         playWrongSound();
         btn.disabled = true;
         btn.style.borderColor = 'var(--warning)';
         btn.style.opacity = '0.52';
         btn.classList.add('anim-shake');
 
+        const petEl = document.getElementById('quiz-pet-buddy');
+        const petSay = document.getElementById('quiz-pet-say');
+        if (petEl) { petEl.classList.remove('anim-pet-oops'); void petEl.offsetWidth; petEl.classList.add('anim-pet-oops'); }
+        if (petSay) petSay.textContent = `啵～沒關係！${state.pet.name} 陪你慢慢想，試試別的答案！`;
+
         feedback.className = 'rounded-2xl p-3 text-sm font-semibold anim-pop border';
         feedback.style.borderColor = 'var(--warning)';
         feedback.style.backgroundColor = 'color-mix(in srgb, var(--warning) 14%, var(--card))';
         feedback.innerHTML = q.speechLang === 'en'
-          ? '💪 Almost there! Think carefully and try another answer!'
-          : '💪 差一點點喔！再仔細想一想，試試別的答案吧！';
+          ? '💪 Boing! Almost there! Think carefully and try another answer!'
+          : '💪 啵～差一點點喔！再仔細想一想，試試別的答案吧！';
         feedback.classList.remove('hidden');
       }
     }
@@ -2647,60 +4037,228 @@
       playFanfare();
       launchConfetti(36);
       const total = session.questions.length;
-      const unlockedCount = Math.min(STICKERS.length, Math.floor(state.stars / 5));
-      const latestSticker = unlockedCount > 0 ? STICKERS[unlockedCount - 1] : null;
+      let bonusLine = '你贏得了一顆 🥚 神秘奇趣蛋！快點敲開看看裡面是什麼！';
+      if (session.dailyStop) {
+        ensureDailyFresh();
+        state.daily.stops[session.dailyStop] = true;
+        const allThree = state.daily.stops.s1 && state.daily.stops.s2 && state.daily.stops.s3;
+        if (allThree && !state.daily.eggClaimed) {
+          state.daily.eggClaimed = true;
+          state.pendingEggs = (state.pendingEggs || 0) + 1;
+          markStreakToday();
+          bonusLine = '🎉 完成今日全部 3 站尋寶！贏得 🌈 彩虹打卡＋🥚 神秘奇趣蛋！';
+        } else {
+          bonusLine = '✅ 今日尋寶進度已儲存！回主頁繼續下一站吧！';
+        }
+      } else {
+        state.pendingEggs = (state.pendingEggs || 0) + 1;
+        markStreakToday();
+      }
+      saveState();
+
+      const unlockedCount = state.unlockedStickers.length;
       document.getElementById('app-main').innerHTML = `
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-sm anim-pop">
-          <div class="text-6xl anim-burst">🏆🎓🌟</div>
+          <div class="text-6xl anim-burst">${renderPetBadgeHTML('text-6xl')}</div>
           <div class="space-y-1">
-            <h2 class="text-2xl sm:text-3xl font-extrabold">太厲害了！完成本回合挑戰！</h2>
-            <p class="text-sm text-[var(--muted-foreground)]">題庫還有超多全新題目等你探索！</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">太厲害了 ${state.profile.childName || '小公主'}！完成挑戰！</h2>
+            <p class="text-sm font-bold text-[var(--primary)]">${bonusLine}</p>
           </div>
-          <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
-            <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3.5">
-              <div class="text-xs text-[var(--muted-foreground)]">本回獲得星星</div>
-              <div class="text-2xl font-extrabold mt-1">⭐ +${session.earnedStars}</div>
+          <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto">
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3">
+              <div class="text-xs text-[var(--muted-foreground)]">本回星星</div>
+              <div class="text-xl font-extrabold mt-1">⭐ +${session.earnedStars}</div>
             </div>
-            <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3.5">
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3">
               <div class="text-xs text-[var(--muted-foreground)]">一次答對</div>
-              <div class="text-2xl font-extrabold mt-1 tabular-nums">${session.firstTryCorrect} / ${total}</div>
+              <div class="text-xl font-extrabold mt-1 tabular-nums">${session.firstTryCorrect}/${total}</div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3">
+              <div class="text-xs text-[var(--muted-foreground)]">貼紙收集</div>
+              <div class="text-xl font-extrabold mt-1 tabular-nums">🎀 ${unlockedCount}/${STICKERS.length}</div>
             </div>
           </div>
-          ${latestSticker ? `
-            <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] text-sm">
-              <span class="text-3xl">${latestSticker.emoji}</span>
-              <div class="text-left">
-                <div class="font-bold">已收集 ${unlockedCount} / ${STICKERS.length} 張貼紙</div>
-                <div class="text-xs text-[var(--muted-foreground)]">最新貼紙：${latestSticker.name}</div>
-              </div>
-            </div>
-          ` : ''}
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-            <button onclick="selectMode('${session.mode}','${session.subMode}')" class="px-6 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm sm:text-base font-bold cursor-pointer">🔄 再玩全新一回合</button>
-            <button onclick="openStickerModal()" class="px-5 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-sm sm:text-base font-semibold cursor-pointer">🎀 看貼紙簿</button>
+            ${(state.pendingEggs || 0) > 0 ? `<button onclick="openMysteryEggModal()" class="px-6 py-3 rounded-2xl bg-[var(--warning)] text-white text-sm sm:text-base font-extrabold shadow-md cursor-pointer anim-pulse-tile">🥚 立即敲開神秘奇趣蛋！</button>` : ''}
+            <button onclick="selectMode('${session.mode}','${session.subMode}')" class="px-6 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm sm:text-base font-bold cursor-pointer">🔄 再玩一回合</button>
+            <button onclick="selectMode('petRoom')" class="px-5 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-sm sm:text-base font-semibold cursor-pointer">🍓 去餵 ${state.pet.name}</button>
             <button onclick="selectMode('home')" class="px-5 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-sm sm:text-base font-semibold cursor-pointer">🏠 回主頁</button>
           </div>
         </section>
       `;
     }
 
-    // ==================== MODALS & SETTINGS ====================
-    function openStickerModal() {
-      const unlockedCount = Math.min(STICKERS.length, Math.floor(state.stars / 5));
+    // ==================== MYSTERY EGG TAP-TO-CRACK MODAL ====================
+    function openMysteryEggModal() {
+      if ((state.pendingEggs || 0) <= 0) return;
+      eggModalState = { taps: 0, reward: null };
+      renderMysteryEggStage();
+      document.getElementById('modal-egg').classList.remove('hidden');
+    }
+
+    function closeMysteryEggModal() {
+      document.getElementById('modal-egg').classList.add('hidden');
+      if (currentMode === 'home') renderHome();
+      else if (currentMode === 'petRoom') renderPetRoom();
+    }
+
+    function tapMysteryEgg() {
+      if (eggModalState.reward) return;
+      eggModalState.taps += 1;
+      if (eggModalState.taps < 3) {
+        playEggTapSound(eggModalState.taps - 1);
+        renderMysteryEggStage(true);
+        return;
+      }
+      // Stage 3: CRACK OPEN!
+      state.pendingEggs = Math.max(0, (state.pendingEggs || 1) - 1);
+      const lockedStickers = STICKERS.map((_, i) => i).filter(i => !state.unlockedStickers.includes(i));
+      const lockedAcc = PET_ACCESSORIES.filter(a => a.id !== 'none' && !state.pet.unlockedAccessories.includes(a.id));
+      let reward;
+      if (lockedAcc.length && (Math.random() < 0.42 || !lockedStickers.length)) {
+        const pick = lockedAcc[Math.floor(Math.random() * lockedAcc.length)];
+        state.pet.unlockedAccessories.push(pick.id);
+        state.pet.accessory = pick.id;
+        reward = { emoji: pick.emoji, title: `寵物新頭飾：${pick.name}！`, desc: `已經幫 ${state.pet.name} 戴上啦！快去寵物小屋看看！` };
+      } else if (lockedStickers.length) {
+        const idx = lockedStickers[Math.floor(Math.random() * lockedStickers.length)];
+        state.unlockedStickers.push(idx);
+        const s = STICKERS[idx];
+        reward = { emoji: s.emoji, title: `閃亮新貼紙：${s.name}！`, desc: '可以放進「🎨 夢幻貼紙樂園」裝飾你的城堡喔！' };
+      } else {
+        state.treats = (state.treats || 0) + 6;
+        reward = { emoji: '🍓🧁🍦', title: '超級零食大獎：🍓 +6！', desc: `所有貼紙頭飾都集齊了！快去請 ${state.pet.name} 吃大餐！` };
+      }
+      saveState();
+      playFanfare();
+      launchConfetti(42);
+      eggModalState.reward = reward;
+      renderMysteryEggStage();
+    }
+
+    function renderMysteryEggStage(animateWobble = false) {
+      const box = document.getElementById('egg-stage-content');
+      if (!box) return;
+      if (eggModalState.reward) {
+        const r = eggModalState.reward;
+        box.innerHTML = `
+          <div class="text-7xl anim-burst py-2">${r.emoji}</div>
+          <h3 class="text-2xl font-extrabold text-[var(--primary)]">🎉 哇！孵出來啦！</h3>
+          <div class="text-lg font-extrabold">${r.title}</div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${r.desc}</p>
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            ${(state.pendingEggs || 0) > 0 ? `<button onclick="openMysteryEggModal()" class="px-5 py-2.5 rounded-xl bg-[var(--warning)] text-white text-sm font-extrabold cursor-pointer">🥚 再敲下一顆 (${state.pendingEggs})</button>` : ''}
+            <button onclick="closeMysteryEggModal()" class="px-6 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">太開心了！收下禮物 💖</button>
+          </div>`;
+        return;
+      }
+      const left = 3 - eggModalState.taps;
+      const prompts = ['點我敲敲看！(還差 3 下)', '咔嚓！蛋殼搖晃了！(再點 2 下)', '✨ 快要裂開啦！(最後 1 下！)'];
+      box.innerHTML = `
+        <button onclick="tapMysteryEgg()" class="mx-auto w-36 h-36 rounded-full bg-[var(--secondary)] border-4 border-[var(--primary)] flex items-center justify-center text-8xl shadow-lg cursor-pointer hover:scale-105 transition ${animateWobble ? 'anim-egg-wobble' : 'anim-float'}">
+          ${eggModalState.taps === 2 ? '🐣' : '🥚'}
+        </button>
+        <div class="text-lg font-extrabold">${prompts[eggModalState.taps]}</div>
+        <div class="flex justify-center gap-2">
+          ${[0, 1, 2].map(i => `<span class="w-4 h-4 rounded-full ${i < eggModalState.taps ? 'bg-[var(--primary)]' : 'bg-[var(--secondary)] border border-[var(--border)]'}"></span>`).join('')}
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">連續輕點奇趣蛋 ${left} 下，解鎖神秘貼紙或寵物頭飾！</p>`;
+    }
+
+    // ==================== STICKER BOOK + INTERACTIVE PLAYGROUND ====================
+    function openStickerModal(defaultTab = 'book') {
+      stickerModalTab = defaultTab;
       document.getElementById('modal-star-count').textContent = state.stars;
+      const unlockedCount = state.unlockedStickers.length;
       const rem = 5 - (state.stars % 5);
       document.getElementById('next-sticker-hint').textContent =
-        unlockedCount >= STICKERS.length ? '🎉 24 張貼紙全部收集完成！' : `再拿 ${rem} 顆星星解鎖下一張`;
+        unlockedCount >= STICKERS.length ? '🎉 24 張貼紙全部收集完成！' : `已收集 ${unlockedCount}/${STICKERS.length} · 再拿 ${rem} ⭐ 解鎖新貼紙`;
+      renderStickerModalViews();
+      document.getElementById('modal-stickers').classList.remove('hidden');
+    }
+
+    function switchStickerTab(tab) {
+      playTapSound();
+      stickerModalTab = tab;
+      renderStickerModalViews();
+    }
+
+    function setStickerSceneBg(bgId) {
+      playTapSound();
+      state.stickerScene.bg = bgId;
+      saveState();
+      renderStickerModalViews();
+    }
+
+    function addStickerToScene(stickerIdx) {
+      playBubblePopSound();
+      const s = STICKERS[stickerIdx];
+      if (!s) return;
+      state.stickerScene.placed.push({
+        emoji: s.emoji,
+        x: randInt(12, 86),
+        y: randInt(18, 82)
+      });
+      if (state.stickerScene.placed.length > 24) state.stickerScene.placed.shift();
+      saveState();
+      renderStickerModalViews();
+    }
+
+    function tapPlacedSticker(idx) {
+      playTapSound();
+      state.stickerScene.placed.splice(idx, 1);
+      saveState();
+      renderStickerModalViews();
+    }
+
+    function clearStickerScene() {
+      playBoingSound();
+      state.stickerScene.placed = [];
+      saveState();
+      renderStickerModalViews();
+    }
+
+    function renderStickerModalViews() {
+      const tabBook = document.getElementById('sticker-tab-book');
+      const tabScene = document.getElementById('sticker-tab-scene');
+      const bookView = document.getElementById('sticker-book-view');
+      const sceneView = document.getElementById('sticker-scene-view');
+      const isScene = stickerModalTab === 'scene';
+      tabBook.className = `flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer ${!isScene ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}`;
+      tabScene.className = `flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer ${isScene ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}`;
+      bookView.classList.toggle('hidden', isScene);
+      sceneView.classList.toggle('hidden', !isScene);
+
       document.getElementById('sticker-grid').innerHTML = STICKERS.map((s, i) => {
-        const unlocked = i < unlockedCount;
+        const unlocked = state.unlockedStickers.includes(i);
         return `
           <div class="rounded-2xl border p-2.5 text-center space-y-1 ${unlocked ? 'bg-[var(--background)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)] opacity-55'}">
             <div class="text-3xl sm:text-4xl ${unlocked ? '' : 'grayscale'}">${unlocked ? s.emoji : '🔒'}</div>
-            <div class="text-[11px] font-semibold truncate">${unlocked ? s.name : `需 ${(i + 1) * 5} ⭐`}</div>
-          </div>
-        `;
+            <div class="text-[11px] font-semibold truncate">${unlocked ? s.name : '奇趣蛋／⭐解鎖'}</div>
+          </div>`;
       }).join('');
-      document.getElementById('modal-stickers').classList.remove('hidden');
+
+      if (isScene) {
+        const sc = STICKER_SCENES.find(x => x.id === state.stickerScene.bg) || STICKER_SCENES[0];
+        document.getElementById('scene-bg-picker').innerHTML = STICKER_SCENES.map(b => `
+          <button onclick="setStickerSceneBg('${b.id}')" class="px-2.5 py-1 rounded-lg border text-xs font-bold cursor-pointer ${b.id === sc.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)]'}">${b.name}</button>
+        `).join('');
+        const canvas = document.getElementById('sticker-scene-canvas');
+        canvas.style.background = sc.bg;
+        canvas.innerHTML = `
+          <div class="absolute top-3 left-4 text-2xl opacity-65 pointer-events-none select-none">${sc.props}</div>
+          <div class="absolute bottom-2 right-3 text-4xl pointer-events-none select-none anim-float">${getPetInfo().emoji}</div>
+          ${state.stickerScene.placed.length === 0 ? `<div class="absolute inset-0 flex items-center justify-center text-xs font-bold text-slate-800/75 bg-white/25 pointer-events-none">👇 點下面貼紙裝飾你的${sc.name.slice(2)}！</div>` : ''}
+          ${state.stickerScene.placed.map((p, idx) => `
+            <button onclick="tapPlacedSticker(${idx})" title="點擊移走" style="left:${p.x}%; top:${p.y}%; transform:translate(-50%,-50%);" class="absolute text-4xl cursor-pointer hover:scale-125 transition anim-pop drop-shadow">${p.emoji}</button>
+          `).join('')}
+        `;
+        const palette = document.getElementById('sticker-palette');
+        const unlocked = state.unlockedStickers;
+        palette.innerHTML = unlocked.length
+          ? unlocked.map(i => `<button onclick="addStickerToScene(${i})" class="shrink-0 w-12 h-12 rounded-2xl bg-[var(--background)] border-2 border-[var(--primary)] text-2xl flex items-center justify-center cursor-pointer hover:scale-110 transition">${STICKERS[i].emoji}</button>`).join('')
+          : `<span class="text-xs text-[var(--muted-foreground)]">先去敲開 🥚 奇趣蛋或收集 5 顆 ⭐，就會有貼紙可以佈置樂園喔！</span>`;
+      }
     }
 
     function closeStickerModal() { document.getElementById('modal-stickers').classList.add('hidden'); }
@@ -2749,6 +4307,9 @@
       document.getElementById('setting-difficulty').value = state.settings.difficulty;
       document.getElementById('setting-round-size').value = String(state.settings.roundSize);
       document.getElementById('setting-autoread').checked = state.settings.autoRead;
+      document.getElementById('setting-child-name').value = state.profile.childName || '小公主';
+      document.getElementById('setting-reward-text').value = state.settings.parentRewardText || '';
+      document.getElementById('setting-reward-target').value = String(state.settings.parentRewardTarget || 30);
       populateVoiceDropdown();
       renderCustomWordsList();
       document.getElementById('modal-parent').classList.remove('hidden');
@@ -2768,6 +4329,12 @@
       state.settings.difficulty = document.getElementById('setting-difficulty').value;
       state.settings.roundSize = Number(document.getElementById('setting-round-size').value);
       state.settings.autoRead = document.getElementById('setting-autoread').checked;
+      const cn = document.getElementById('setting-child-name')?.value.trim();
+      if (cn) state.profile.childName = cn;
+      const rt = document.getElementById('setting-reward-text')?.value.trim();
+      if (rt !== undefined) state.settings.parentRewardText = rt || '週末小驚喜 🍦';
+      const rg = Number(document.getElementById('setting-reward-target')?.value);
+      if (rg >= 5) state.settings.parentRewardTarget = rg;
       saveState();
     }
 
@@ -2803,6 +4370,15 @@
 
     function resetProgress() {
       state.stars = 0;
+      state.treats = 4;
+      state.pendingEggs = 1;
+      state.unlockedStickers = [];
+      state.pet.xp = 0;
+      state.pet.accessory = 'none';
+      state.pet.unlockedAccessories = ['none'];
+      state.daily = structuredClone(DEFAULT_STATE.daily);
+      state.streak = structuredClone(DEFAULT_STATE.streak);
+      state.stickerScene.placed = [];
       state.stats = structuredClone(DEFAULT_STATE.stats);
       saveState();
       openParentModal();
