@@ -1,0 +1,2647 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小一面試大冒險 · Evangel College 播道超級題庫版</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #fff9f2;
+      --card: #ffffff;
+      --border: #eadfce;
+      --foreground: #231f20;
+      --muted-foreground: #6b635b;
+      --primary: #6d28d9;
+      --primary-foreground: #ffffff;
+      --secondary: #f5effe;
+      --secondary-foreground: #3b1d70;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #14121b;
+        --card: #1e1b29;
+        --border: #322d44;
+        --foreground: #f8f7fc;
+        --muted-foreground: #b4acc9;
+        --primary: #8b5cf6;
+        --primary-foreground: #ffffff;
+        --secondary: #2a243d;
+        --secondary-foreground: #e8e1ff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+    body {
+      font-family: "PingFang HK", "Hiragino Sans TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.86); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes starBurst {
+      0% { transform: scale(0.5) rotate(-12deg); opacity: 0; }
+      60% { transform: scale(1.14) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .anim-pop { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-shake { animation: gentleShake 0.4s ease-in-out both; }
+    .anim-float { animation: floatSlow 3s ease-in-out infinite; }
+    .anim-burst { animation: starBurst 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-pulse-tile { animation: pulseRing 0.45s ease-in-out both; }
+
+    .choice-btn {
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
+    }
+    .choice-btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .choice-btn:active:not(:disabled) { transform: scale(0.97); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div id="confetti-layer" class="pointer-events-none fixed inset-0 z-50 overflow-hidden"></div>
+
+  <div class="max-w-4xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-2xl shrink-0 shadow-sm">
+          👑
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight truncate">小一面試大冒險 · 播道超級題庫版</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Evangel College P1 Prep · 800+ 題庫・慢速清晰 Phonics・全英文數學</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="openStickerModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+          <span>⭐</span>
+          <span id="total-stars-display" class="tabular-nums">0</span>
+          <span class="hidden sm:inline text-[var(--muted-foreground)]">| 貼紙簿</span>
+        </button>
+        <button id="btn-sound-toggle" onclick="toggleSound()" title="開關音效與語音" class="px-2.5 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-sm hover:opacity-90 transition cursor-pointer">
+          🔊
+        </button>
+        <button onclick="openParentModal()" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-medium hover:opacity-90 transition cursor-pointer">
+          ⚙️ 家長與語速
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Navigation Tabs -->
+    <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="學習模式">
+      <button onclick="selectMode('home')" id="tab-home" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
+        🏠 主頁
+      </button>
+      <button onclick="selectMode('phonicsLab')" id="tab-phonicsLab" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
+        🎵 Phonics 慢讀課堂
+      </button>
+      <button onclick="selectMode('english')" id="tab-english" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
+        📖 English 閱讀
+      </button>
+      <button onclick="selectMode('math')" id="tab-math" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
+        🔢 Math (EN)
+      </button>
+      <button onclick="selectMode('chinese')" id="tab-chinese" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
+        🀄 中文與常識
+      </button>
+      <button onclick="selectMode('interview')" id="tab-interview" class="mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">
+        👑 播道模擬面試
+      </button>
+    </nav>
+
+    <!-- Main App Container -->
+    <main id="app-main" class="space-y-4"></main>
+  </div>
+
+  <!-- Sticker Collection Modal -->
+  <div id="modal-stickers" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-xl anim-pop max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold">🎀 我的貼紙收集冊</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">每獲得 5 顆星星，就解鎖一張新貼紙（共 24 張）！</p>
+        </div>
+        <button onclick="closeStickerModal()" class="w-8 h-8 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3 flex items-center justify-between text-xs sm:text-sm">
+        <span>已收集星星：<strong id="modal-star-count" class="text-[var(--primary)]">0</strong> ⭐</span>
+        <span id="next-sticker-hint" class="text-[var(--muted-foreground)]"></span>
+      </div>
+      <div id="sticker-grid" class="grid grid-cols-4 gap-2.5"></div>
+      <div class="flex justify-end">
+        <button onclick="closeStickerModal()" class="px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold cursor-pointer">繼續挑戰！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parent Settings & Voice Tuning Modal -->
+  <div id="modal-parent" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl max-w-xl w-full p-5 sm:p-6 space-y-5 shadow-xl anim-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold">⚙️ 家長設定與語音調校</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">調整 Phonics 慢速發音、中文聲線、回合題數及自訂字庫</p>
+        </div>
+        <button onclick="closeParentModal()" class="w-8 h-8 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Progress Stats -->
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">English & Phonics</div>
+          <div id="stat-english" class="text-lg font-bold mt-0.5 tabular-nums">0 / 0</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">Math (English)</div>
+          <div id="stat-math" class="text-lg font-bold mt-0.5 tabular-nums">0 / 0</div>
+        </div>
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">中文與常識</div>
+          <div id="stat-chinese" class="text-lg font-bold mt-0.5 tabular-nums">0 / 0</div>
+        </div>
+      </div>
+
+      <!-- Voice & Speed Section -->
+      <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-sm">
+        <div class="font-bold flex items-center gap-1.5">🗣️ 語音與 Phonics 語速設定</div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-semibold">Phonics 拼讀發音速度</div>
+            <div class="text-xs text-[var(--muted-foreground)]">慢速更清晰，方便 5 歲小朋友聽清每個音節</div>
+          </div>
+          <select id="setting-phonics-speed" onchange="updateSettings()" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm">
+            <option value="0.52">🐢 超慢清晰 (0.52x)</option>
+            <option value="0.62">🐰 清晰慢速 (0.62x · 推薦)</option>
+            <option value="0.74">🦊 溫和標準 (0.74x)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+          <div>
+            <div class="font-semibold">中文朗讀方式</div>
+            <div class="text-xs text-[var(--muted-foreground)]">如本機中文語音較機械，建議選「家長親口讀中文」</div>
+          </div>
+          <select id="setting-zh-mode" onchange="updateSettings(); populateVoiceDropdown();" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm">
+            <option value="parent">👩🏻 家長親口讀中文（只自動讀英文）</option>
+            <option value="zh-HK">🇭🇰 系統廣東話語音</option>
+            <option value="zh-TW">🗣️ 系統國語／普通話語音</option>
+          </select>
+        </div>
+
+        <div id="zh-voice-picker-row" class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+          <div class="flex items-center justify-between gap-2">
+            <label for="setting-zh-voice" class="text-xs font-semibold text-[var(--muted-foreground)]">選擇本機中文聲線（iPad/Mac 推薦 Sinji / Siri）</label>
+            <button type="button" onclick="testChineseVoice()" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🔊 試聽中文</button>
+          </div>
+          <select id="setting-zh-voice" onchange="updateSettings()" class="w-full px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs"></select>
+        </div>
+
+        <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+          <div class="flex items-center justify-between gap-2">
+            <label for="setting-en-voice" class="text-xs font-semibold text-[var(--muted-foreground)]">選擇本機英文聲線（推薦 UK / US 自然女聲）</label>
+            <button type="button" onclick="testEnglishVoice()" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🔊 Test Phonics</button>
+          </div>
+          <select id="setting-en-voice" onchange="updateSettings()" class="w-full px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs"></select>
+        </div>
+      </div>
+
+      <!-- Difficulty & Round Settings -->
+      <div class="space-y-3 text-sm">
+        <div class="flex items-center justify-between gap-3 py-2 border-b border-[var(--border)]">
+          <div>
+            <div class="font-semibold">難度級別</div>
+            <div class="text-xs text-[var(--muted-foreground)]">「播道直資進階」涵蓋 20 以內加減、天平推理、找續與長句</div>
+          </div>
+          <select id="setting-difficulty" onchange="updateSettings()" class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">
+            <option value="evangel">播道直資進階（推薦）</option>
+            <option value="standard">基礎熱身（K3 輕鬆）</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 py-2 border-b border-[var(--border)]">
+          <div>
+            <div class="font-semibold">每回合題數</div>
+            <div class="text-xs text-[var(--muted-foreground)]">題庫已擴充 10 倍，可選 10–20 題盡情練習</div>
+          </div>
+          <select id="setting-round-size" onchange="updateSettings()" class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">
+            <option value="8">8 題</option>
+            <option value="10">10 題</option>
+            <option value="15">15 題（推薦）</option>
+            <option value="20">20 題（播道馬拉松）</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 py-2 border-b border-[var(--border)]">
+          <div>
+            <div class="font-semibold">自動讀出題目</div>
+            <div class="text-xs text-[var(--muted-foreground)]">切換新題目時自動朗讀（中文受上方模式控制）</div>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="setting-autoread" type="checkbox" onchange="updateSettings()" class="w-4 h-4 accent-[var(--primary)]" />
+            <span class="text-xs">開啟</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Custom Word Adder -->
+      <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5">
+        <div class="font-semibold text-sm">➕ 新增自訂詞彙（加入中英認字題庫）</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="custom-emoji" type="text" placeholder="圖案 (例: 🦁)" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm" />
+          <input id="custom-zh" type="text" placeholder="中文 (例: 獅子)" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm" />
+          <input id="custom-en" type="text" placeholder="English (例: Lion)" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span id="custom-word-msg" class="text-xs text-[var(--muted-foreground)]">可自行加入女兒容易混淆的字詞</span>
+          <button onclick="addCustomWord()" class="px-3.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">加入字庫</button>
+        </div>
+        <div id="custom-words-list" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <button onclick="resetProgress()" class="px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs text-[var(--error)] hover:opacity-80 cursor-pointer">重置進度</button>
+        <button onclick="closeParentModal()" class="px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold cursor-pointer">完成並儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== SVG GENERATORS (HK COINS & ANALOG CLOCK) ====================
+    function renderHKCoinSVG(val, size = 70) {
+      if (val === 0.5) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" class="inline-block shrink-0" aria-label="50 cents Hong Kong coin">
+          <circle cx="50" cy="50" r="44" fill="#d4a259" stroke="#9e6f2b" stroke-width="4"/>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#f3d6a0" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="50" y="45" text-anchor="middle" font-size="22" font-weight="800" fill="#4a2e08">50¢</text>
+          <text x="50" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#4a2e08">五毫</text>
+        </svg>`;
+      }
+      if (val === 1) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" class="inline-block shrink-0" aria-label="1 dollar Hong Kong coin">
+          <circle cx="50" cy="50" r="44" fill="#dfe4ea" stroke="#8c96a4" stroke-width="4"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="50" y="46" text-anchor="middle" font-size="24" font-weight="800" fill="#222a35">$1</text>
+          <text x="50" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#3b4554">一元</text>
+        </svg>`;
+      }
+      if (val === 2) {
+        const pts = [];
+        const waves = 12;
+        for (let i = 0; i < waves * 6; i++) {
+          const a = (i / (waves * 6)) * Math.PI * 2;
+          const r = 42 + 4.2 * Math.sin(a * waves);
+          pts.push(`${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`);
+        }
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" class="inline-block shrink-0" aria-label="2 dollar Hong Kong coin">
+          <polygon points="${pts.join(' ')}" fill="#d6dde6" stroke="#7d8999" stroke-width="3.5"/>
+          <circle cx="50" cy="50" r="33" fill="none" stroke="#f5f8fc" stroke-width="1.5"/>
+          <text x="50" y="46" text-anchor="middle" font-size="24" font-weight="800" fill="#1e293b">$2</text>
+          <text x="50" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">二元</text>
+        </svg>`;
+      }
+      if (val === 5) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" class="inline-block shrink-0" aria-label="5 dollar Hong Kong coin">
+          <circle cx="50" cy="50" r="46" fill="#cfd8e3" stroke="#64748b" stroke-width="5"/>
+          <circle cx="50" cy="50" r="36" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <text x="50" y="46" text-anchor="middle" font-size="25" font-weight="800" fill="#1e293b">$5</text>
+          <text x="50" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">五元</text>
+        </svg>`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" class="inline-block shrink-0" aria-label="10 dollar Hong Kong coin">
+        <circle cx="50" cy="50" r="46" fill="#d8dfe8" stroke="#6b7280" stroke-width="4"/>
+        <circle cx="50" cy="50" r="31" fill="#eab308" stroke="#a16207" stroke-width="2.5"/>
+        <text x="50" y="47" text-anchor="middle" font-size="22" font-weight="900" fill="#422006">$10</text>
+        <text x="50" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#422006">十元</text>
+      </svg>`;
+    }
+
+    function renderCoinsRow(vals, size = 68) {
+      return `<div class="flex flex-wrap items-center justify-center gap-2 py-2">${vals.map(v => renderHKCoinSVG(v, size)).join('')}</div>`;
+    }
+
+    function renderClockSVG(hour, minute, size = 148) {
+      const hourAngle = ((hour % 12) + minute / 60) * 30;
+      const minAngle = minute * 6;
+      const ticks = [];
+      for (let i = 0; i < 60; i++) {
+        const angle = (i * 6 - 90) * (Math.PI / 180);
+        const isHour = i % 5 === 0;
+        const r1 = isHour ? 74 : 79;
+        const r2 = 84;
+        ticks.push(`<line x1="${(100 + r1 * Math.cos(angle)).toFixed(1)}" y1="${(100 + r1 * Math.sin(angle)).toFixed(1)}" x2="${(100 + r2 * Math.cos(angle)).toFixed(1)}" y2="${(100 + r2 * Math.sin(angle)).toFixed(1)}" stroke="${isHour ? '#334155' : '#94a3b8'}" stroke-width="${isHour ? 3 : 1.3}" stroke-linecap="round"/>`);
+      }
+      const nums = [];
+      for (let n = 1; n <= 12; n++) {
+        const a = (n * 30 - 90) * (Math.PI / 180);
+        const x = 100 + 61 * Math.cos(a);
+        const y = 100 + 61 * Math.sin(a) + 5;
+        nums.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">${n}</text>`);
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 200 200" class="inline-block shrink-0" aria-label="Clock ${hour}:${minute < 10 ? '0' + minute : minute}">
+        <circle cx="100" cy="100" r="92" fill="#ffffff" stroke="#3b82f6" stroke-width="7"/>
+        <circle cx="100" cy="100" r="85" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+        ${ticks.join('')}
+        ${nums.join('')}
+        <g transform="rotate(${hourAngle} 100 100)">
+          <line x1="100" y1="106" x2="100" y2="56" stroke="#ef4444" stroke-width="7.5" stroke-linecap="round"/>
+        </g>
+        <g transform="rotate(${minAngle} 100 100)">
+          <line x1="100" y1="110" x2="100" y2="33" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <circle cx="100" cy="100" r="7" fill="#1e293b"/>
+        <circle cx="100" cy="100" r="3" fill="#ffffff"/>
+      </svg>`;
+    }
+
+    // ==================== EXPANDED PHONICS BANK (16 WORD FAMILIES · 80+ WORDS!) ====================
+    const PHONEME_GUIDE = {
+      a: { speak: 'aah', ipa: '/æ/', tip: '張大口短促「阿」' },
+      b: { speak: 'buh', ipa: '/b/', tip: '雙唇輕爆「啵」' },
+      c: { speak: 'kuh', ipa: '/k/', tip: '清音短促「克」' },
+      d: { speak: 'duh', ipa: '/d/', tip: '舌尖輕彈「得」' },
+      e: { speak: 'eh', ipa: '/e/', tip: '嘴微張「哎」' },
+      f: { speak: 'fff', ipa: '/f/', tip: '上齒輕咬下唇吹氣' },
+      g: { speak: 'guh', ipa: '/g/', tip: '喉嚨輕震「格」' },
+      h: { speak: 'huh', ipa: '/h/', tip: '輕輕呵氣「呵」' },
+      i: { speak: 'ih', ipa: '/ɪ/', tip: '短促微笑「衣」' },
+      j: { speak: 'juh', ipa: '/dʒ/', tip: '輕念「知」' },
+      k: { speak: 'kuh', ipa: '/k/', tip: '清音短促「克」' },
+      l: { speak: 'lll', ipa: '/l/', tip: '舌尖頂上顎「勒」' },
+      m: { speak: 'mmm', ipa: '/m/', tip: '合唇鼻音「嗯」' },
+      n: { speak: 'nnn', ipa: '/n/', tip: '舌尖鼻音「恩」' },
+      o: { speak: 'aww', ipa: '/ɒ/', tip: '圓口短促「奧」' },
+      p: { speak: 'puh', ipa: '/p/', tip: '雙唇送氣「潑」' },
+      r: { speak: 'rrr', ipa: '/r/', tip: '捲舌輕震「弱」' },
+      s: { speak: 'sss', ipa: '/s/', tip: '小蛇嘶嘶「絲」' },
+      t: { speak: 'tuh', ipa: '/t/', tip: '舌尖輕點「特」' },
+      u: { speak: 'uh', ipa: '/ʌ/', tip: '放鬆短音「呃」' },
+      v: { speak: 'vvv', ipa: '/v/', tip: '上齒震動下唇' },
+      w: { speak: 'wuh', ipa: '/w/', tip: '圓唇滑出「烏」' },
+      x: { speak: 'ks', ipa: '/ks/', tip: '克＋絲連讀' },
+      y: { speak: 'yuh', ipa: '/j/', tip: '輕念「耶」' },
+      z: { speak: 'zzz', ipa: '/z/', tip: '蜜蜂嗡嗡「滋」' },
+      sh: { speak: 'shhh', ipa: '/ʃ/', tip: '安靜噓聲「詩」' },
+      ch: { speak: 'chuh', ipa: '/tʃ/', tip: '小火車「車」' },
+      th: { speak: 'thhh', ipa: '/θ/', tip: '舌尖輕放齒間吹氣' },
+      ck: { speak: 'kuh', ipa: '/k/', tip: '兩字母合發「克」' }
+    };
+
+    const PHONICS_FAMILIES = [
+      { family: '-at', vowel: 'Short a', words: [
+        { word: 'cat', chunks: ['c', 'a', 't'], emoji: '🐱', zh: '貓咪', sentence: 'The fat cat sits on the red mat.' },
+        { word: 'hat', chunks: ['h', 'a', 't'], emoji: '🎩', zh: '帽子', sentence: 'Pat wears a big red hat.' },
+        { word: 'bat', chunks: ['b', 'a', 't'], emoji: '🦇', zh: '蝙蝠', sentence: 'A black bat flies at night.' },
+        { word: 'mat', chunks: ['m', 'a', 't'], emoji: '🧶', zh: '地墊', sentence: 'Please sit quietly on the mat.' },
+        { word: 'rat', chunks: ['r', 'a', 't'], emoji: '🐀', zh: '老鼠', sentence: 'The little rat ran very fast.' }
+      ]},
+      { family: '-an', vowel: 'Short a', words: [
+        { word: 'fan', chunks: ['f', 'a', 'n'], emoji: '🌀', zh: '風扇', sentence: 'Turn on the fan, it is hot today.' },
+        { word: 'pan', chunks: ['p', 'a', 'n'], emoji: '🍳', zh: '平底鍋', sentence: 'Mum fries an egg in a hot pan.' },
+        { word: 'van', chunks: ['v', 'a', 'n'], emoji: '🚐', zh: '客貨車', sentence: 'Dad parks his blue van near school.' },
+        { word: 'man', chunks: ['m', 'a', 'n'], emoji: '👨', zh: '男士', sentence: 'A kind man helps carry the bag.' },
+        { word: 'can', chunks: ['c', 'a', 'n'], emoji: '🥫', zh: '罐頭／能夠', sentence: 'I can read this book all by myself.' }
+      ]},
+      { family: '-ap', vowel: 'Short a', words: [
+        { word: 'cap', chunks: ['c', 'a', 'p'], emoji: '🧢', zh: '鴨舌帽', sentence: 'Sam puts on his blue cap in the sun.' },
+        { word: 'map', chunks: ['m', 'a', 'p'], emoji: '🗺️', zh: '地圖', sentence: 'We look at a map of Hong Kong.' },
+        { word: 'tap', chunks: ['t', 'a', 'p'], emoji: '🚰', zh: '水龍頭', sentence: 'Turn off the tap after washing hands.' },
+        { word: 'nap', chunks: ['n', 'a', 'p'], emoji: '😴', zh: '午睡', sentence: 'The baby takes a short nap at noon.' },
+        { word: 'bag', chunks: ['b', 'a', 'g'], emoji: '🎒', zh: '書包', sentence: 'My school bag is neat and tidy.' }
+      ]},
+      { family: '-en', vowel: 'Short e', words: [
+        { word: 'hen', chunks: ['h', 'e', 'n'], emoji: '🐔', zh: '母雞', sentence: 'The red hen lays three white eggs.' },
+        { word: 'pen', chunks: ['p', 'e', 'n'], emoji: '🖊️', zh: '原子筆', sentence: 'Ben writes his name with a pen.' },
+        { word: 'ten', chunks: ['t', 'e', 'n'], emoji: '🔟', zh: '十', sentence: 'I have ten fingers on my two hands.' },
+        { word: 'men', chunks: ['m', 'e', 'n'], emoji: '👬', zh: '男士們', sentence: 'Two men walk their dogs in the park.' },
+        { word: 'den', chunks: ['d', 'e', 'n'], emoji: '🦁', zh: '獸穴', sentence: 'The sleepy lion rests in its den.' }
+      ]},
+      { family: '-et / -ed', vowel: 'Short e', words: [
+        { word: 'bed', chunks: ['b', 'e', 'd'], emoji: '🛏️', zh: '睡床', sentence: 'I make my bed every morning.' },
+        { word: 'red', chunks: ['r', 'e', 'd'], emoji: '🔴', zh: '紅色', sentence: 'Strawberries and apples are red.' },
+        { word: 'pet', chunks: ['p', 'e', 't'], emoji: '🐶', zh: '寵物', sentence: 'I feed my pet puppy every day.' },
+        { word: 'net', chunks: ['n', 'e', 't'], emoji: '🥅', zh: '網', sentence: 'The ball flies right into the net.' },
+        { word: 'wet', chunks: ['w', 'e', 't'], emoji: '💦', zh: '濕的', sentence: 'My shoes got wet in the rain.' },
+        { word: 'jet', chunks: ['j', 'e', 't'], emoji: '✈️', zh: '噴射機', sentence: 'A fast jet zooms across the sky.' }
+      ]},
+      { family: '-ig', vowel: 'Short i', words: [
+        { word: 'pig', chunks: ['p', 'i', 'g'], emoji: '🐷', zh: '小豬', sentence: 'The pink pig rolls in the mud.' },
+        { word: 'big', chunks: ['b', 'i', 'g'], emoji: '🐘', zh: '大的', sentence: 'An elephant is very big and strong.' },
+        { word: 'wig', chunks: ['w', 'i', 'g'], emoji: '👩‍🎤', zh: '假髮', sentence: 'The clown wears a curly wig.' },
+        { word: 'dig', chunks: ['d', 'i', 'g'], emoji: '⛏️', zh: '挖掘', sentence: 'We dig a deep hole in the sand.' },
+        { word: 'fig', chunks: ['f', 'i', 'g'], emoji: '🫐', zh: '無花果', sentence: 'This sweet purple fig tastes yummy.' }
+      ]},
+      { family: '-in / -ip', vowel: 'Short i', words: [
+        { word: 'bin', chunks: ['b', 'i', 'n'], emoji: '🗑️', zh: '垃圾桶', sentence: 'Put the paper into the rubbish bin.' },
+        { word: 'pin', chunks: ['p', 'i', 'n'], emoji: '📌', zh: '大頭針', sentence: 'Do not touch the sharp pin.' },
+        { word: 'fin', chunks: ['f', 'i', 'n'], emoji: '🦈', zh: '魚鰭', sentence: 'A shark swims with its big fin.' },
+        { word: 'win', chunks: ['w', 'i', 'n'], emoji: '🏆', zh: '贏得', sentence: 'Try your best and you can win!' },
+        { word: 'zip', chunks: ['z', 'i', 'p'], emoji: '🤐', zh: '拉鏈', sentence: 'Please zip up your school jacket.' },
+        { word: 'lip', chunks: ['l', 'i', 'p'], emoji: '👄', zh: '嘴唇', sentence: 'Put lip balm when your lip is dry.' }
+      ]},
+      { family: '-it', vowel: 'Short i', words: [
+        { word: 'sit', chunks: ['s', 'i', 't'], emoji: '🪑', zh: '坐下', sentence: 'Sit up straight and listen carefully.' },
+        { word: 'hit', chunks: ['h', 'i', 't'], emoji: '⚾', zh: '擊打', sentence: 'Watch him hit the tennis ball.' },
+        { word: 'kit', chunks: ['k', 'i', 't'], emoji: '🧰', zh: '工具箱', sentence: 'Mum keeps plasters in the first-aid kit.' },
+        { word: 'six', chunks: ['s', 'i', 'x'], emoji: '6️⃣', zh: '六', sentence: 'An insect has six little legs.' },
+        { word: 'mix', chunks: ['m', 'i', 'x'], emoji: '🥣', zh: '混合', sentence: 'Mix red and yellow to make orange.' }
+      ]},
+      { family: '-op', vowel: 'Short o', words: [
+        { word: 'hop', chunks: ['h', 'o', 'p'], emoji: '🐰', zh: '跳躍', sentence: 'A little rabbit can hop very high.' },
+        { word: 'mop', chunks: ['m', 'o', 'p'], emoji: '🧹', zh: '拖把', sentence: 'We clean the wet floor with a mop.' },
+        { word: 'top', chunks: ['t', 'o', 'p'], emoji: '🪀', zh: '頂部／陀螺', sentence: 'The bird sits on top of the tree.' },
+        { word: 'pop', chunks: ['p', 'o', 'p'], emoji: '🎈', zh: '爆破聲', sentence: 'Watch the soap bubbles go pop!' }
+      ]},
+      { family: '-ot / -og', vowel: 'Short o', words: [
+        { word: 'pot', chunks: ['p', 'o', 't'], emoji: '🍲', zh: '煮鍋', sentence: 'The vegetable soup in the pot is hot.' },
+        { word: 'hot', chunks: ['h', 'o', 't'], emoji: '🔥', zh: '熱的', sentence: 'Be careful, the kettle is very hot!' },
+        { word: 'dot', chunks: ['d', 'o', 't'], emoji: '🐞', zh: '圓點', sentence: 'The ladybug has black dots on its back.' },
+        { word: 'dog', chunks: ['d', 'o', 'g'], emoji: '🐶', zh: '小狗', sentence: 'The friendly dog wags its tail.' },
+        { word: 'log', chunks: ['l', 'o', 'g'], emoji: '🪵', zh: '木頭', sentence: 'A green frog sits on a brown log.' },
+        { word: 'box', chunks: ['b', 'o', 'x'], emoji: '📦', zh: '盒子', sentence: 'Put your toys back into the box.' },
+        { word: 'fox', chunks: ['f', 'o', 'x'], emoji: '🦊', zh: '狐狸', sentence: 'The clever fox has a bushy tail.' }
+      ]},
+      { family: '-ug', vowel: 'Short u', words: [
+        { word: 'bug', chunks: ['b', 'u', 'g'], emoji: '🐞', zh: '小昆蟲', sentence: 'A tiny bug crawls on the green leaf.' },
+        { word: 'hug', chunks: ['h', 'u', 'g'], emoji: '🤗', zh: '擁抱', sentence: 'I give Mum a warm hug every night.' },
+        { word: 'mug', chunks: ['m', 'u', 'g'], emoji: '☕', zh: '馬克杯', sentence: 'Warm milk is inside my favourite mug.' },
+        { word: 'rug', chunks: ['r', 'u', 'g'], emoji: '🧶', zh: '地毯', sentence: 'The kitten sleeps on the soft rug.' },
+        { word: 'jug', chunks: ['j', 'u', 'g'], emoji: '🫗', zh: '水壺', sentence: 'Pour cold water from the glass jug.' }
+      ]},
+      { family: '-un / -ut / -up', vowel: 'Short u', words: [
+        { word: 'sun', chunks: ['s', 'u', 'n'], emoji: '☀️', zh: '太陽', sentence: 'The bright sun shines in the morning.' },
+        { word: 'run', chunks: ['r', 'u', 'n'], emoji: '🏃‍♀️', zh: '跑步', sentence: 'We run and play in the playground.' },
+        { word: 'bun', chunks: ['b', 'u', 'n'], emoji: '🥐', zh: '餐包', sentence: 'I eat a pineapple bun for breakfast.' },
+        { word: 'bus', chunks: ['b', 'u', 's'], emoji: '🚌', zh: '巴士', sentence: 'Wait in line to get on the school bus.' },
+        { word: 'cup', chunks: ['c', 'u', 'p'], emoji: '🥤', zh: '杯子', sentence: 'Hold the cup carefully with two hands.' },
+        { word: 'pup', chunks: ['p', 'u', 'p'], emoji: '🐶', zh: '小狗崽', sentence: 'The cute pup likes to chase a ball.' },
+        { word: 'nut', chunks: ['n', 'u', 't'], emoji: '🥜', zh: '堅果', sentence: 'The squirrel hides a nut for winter.' },
+        { word: 'cut', chunks: ['c', 'u', 't'], emoji: '✂️', zh: '剪開', sentence: 'Use safety scissors to cut the paper.' }
+      ]},
+      { family: 'sh- / -sh', vowel: 'Digraph 進階', words: [
+        { word: 'ship', chunks: ['sh', 'i', 'p'], emoji: '🚢', zh: '輪船', sentence: 'A big ship sails across Victoria Harbour.' },
+        { word: 'shop', chunks: ['sh', 'o', 'p'], emoji: '🏪', zh: '商店', sentence: 'We buy fresh fruit at the shop.' },
+        { word: 'fish', chunks: ['f', 'i', 'sh'], emoji: '🐟', zh: '魚', sentence: 'Three orange fish swim in the tank.' },
+        { word: 'dish', chunks: ['d', 'i', 'sh'], emoji: '🍽️', zh: '碟子', sentence: 'Please help put the dish on the table.' },
+        { word: 'wish', chunks: ['w', 'i', 'sh'], emoji: '🌠', zh: '許願', sentence: 'Close your eyes and make a birthday wish!' }
+      ]},
+      { family: 'ch- / th- / -ck', vowel: 'Digraph 進階', words: [
+        { word: 'chip', chunks: ['ch', 'i', 'p'], emoji: '🍟', zh: '薯條', sentence: 'Share your crispy chips with friends.' },
+        { word: 'chin', chunks: ['ch', 'i', 'n'], emoji: '👧', zh: '下巴', sentence: 'Touch your nose and then your chin.' },
+        { word: 'chat', chunks: ['ch', 'a', 't'], emoji: '💬', zh: '聊天', sentence: 'I like to chat with my classmates.' },
+        { word: 'bath', chunks: ['b', 'a', 'th'], emoji: '🛁', zh: '洗澡', sentence: 'I take a warm bath before dinner.' },
+        { word: 'duck', chunks: ['d', 'u', 'ck'], emoji: '🦆', zh: '鴨子', sentence: 'The yellow duck swims in the pond.' },
+        { word: 'sock', chunks: ['s', 'o', 'ck'], emoji: '🧦', zh: '襪子', sentence: 'Put on your clean white socks.' },
+        { word: 'lock', chunks: ['l', 'o', 'ck'], emoji: '🔒', zh: '鎖', sentence: 'Remember to lock the front door.' }
+      ]}
+    ];
+
+    const ALL_PHONICS_WORDS = PHONICS_FAMILIES.flatMap(f => f.words.map(w => ({ ...w, family: f.family })));
+    const PURE_CVC_WORDS = ALL_PHONICS_WORDS.filter(w => w.chunks.length === 3 && w.chunks.every(c => c.length === 1) && ['a','e','i','o','u'].includes(w.chunks[1]));
+
+    // ==================== 100 BILINGUAL VOCABULARY WORDS ====================
+    const BASE_VOCAB = [
+      // Fruit & Food (20)
+      { emoji: '🍎', zh: '蘋果', en: 'Apple', cat: 'fruit' },
+      { emoji: '🍌', zh: '香蕉', en: 'Banana', cat: 'fruit' },
+      { emoji: '🍓', zh: '士多啤梨', en: 'Strawberry', cat: 'fruit' },
+      { emoji: '🍉', zh: '西瓜', en: 'Watermelon', cat: 'fruit' },
+      { emoji: '🍇', zh: '提子', en: 'Grapes', cat: 'fruit' },
+      { emoji: '🍊', zh: '橙', en: 'Orange', cat: 'fruit' },
+      { emoji: '🍍', zh: '菠蘿', en: 'Pineapple', cat: 'fruit' },
+      { emoji: '🍑', zh: '桃子', en: 'Peach', cat: 'fruit' },
+      { emoji: '🥭', zh: '芒果', en: 'Mango', cat: 'fruit' },
+      { emoji: '🍒', zh: '車厘子', en: 'Cherry', cat: 'fruit' },
+      { emoji: '🥦', zh: '西蘭花', en: 'Broccoli', cat: 'veg' },
+      { emoji: '🥕', zh: '紅蘿蔔', en: 'Carrot', cat: 'veg' },
+      { emoji: '🌽', zh: '粟米', en: 'Corn', cat: 'veg' },
+      { emoji: '🍅', zh: '番茄', en: 'Tomato', cat: 'veg' },
+      { emoji: '🥪', zh: '三文治', en: 'Sandwich', cat: 'food' },
+      { emoji: '🍞', zh: '麵包', en: 'Bread', cat: 'food' },
+      { emoji: '🥚', zh: '雞蛋', en: 'Egg', cat: 'food' },
+      { emoji: '🥛', zh: '牛奶', en: 'Milk', cat: 'food' },
+      { emoji: '🍜', zh: '麵條', en: 'Noodles', cat: 'food' },
+      { emoji: '🎂', zh: '生日蛋糕', en: 'Birthday Cake', cat: 'food' },
+      // Animals (22)
+      { emoji: '🐱', zh: '貓咪', en: 'Cat', cat: 'animal' },
+      { emoji: '🐶', zh: '小狗', en: 'Dog', cat: 'animal' },
+      { emoji: '🐰', zh: '兔子', en: 'Rabbit', cat: 'animal' },
+      { emoji: '🐘', zh: '大象', en: 'Elephant', cat: 'animal' },
+      { emoji: '🦒', zh: '長頸鹿', en: 'Giraffe', cat: 'animal' },
+      { emoji: '🦁', zh: '獅子', en: 'Lion', cat: 'animal' },
+      { emoji: '🐯', zh: '老虎', en: 'Tiger', cat: 'animal' },
+      { emoji: '🐼', zh: '熊貓', en: 'Panda', cat: 'animal' },
+      { emoji: '🐨', zh: '樹熊', en: 'Koala', cat: 'animal' },
+      { emoji: '🐵', zh: '猴子', en: 'Monkey', cat: 'animal' },
+      { emoji: '🦓', zh: '斑馬', en: 'Zebra', cat: 'animal' },
+      { emoji: '🦘', zh: '袋鼠', en: 'Kangaroo', cat: 'animal' },
+      { emoji: '🐬', zh: '海豚', en: 'Dolphin', cat: 'animal' },
+      { emoji: '🐳', zh: '鯨魚', en: 'Whale', cat: 'animal' },
+      { emoji: '🐙', zh: '八爪魚', en: 'Octopus', cat: 'animal' },
+      { emoji: '🐧', zh: '企鵝', en: 'Penguin', cat: 'animal' },
+      { emoji: '🐢', zh: '烏龜', en: 'Turtle', cat: 'animal' },
+      { emoji: '🐸', zh: '青蛙', en: 'Frog', cat: 'animal' },
+      { emoji: '🦋', zh: '蝴蝶', en: 'Butterfly', cat: 'animal' },
+      { emoji: '🐝', zh: '蜜蜂', en: 'Bee', cat: 'animal' },
+      { emoji: '🦉', zh: '貓頭鷹', en: 'Owl', cat: 'animal' },
+      { emoji: '🦕', zh: '恐龍', en: 'Dinosaur', cat: 'animal' },
+      // School & Stationery (14)
+      { emoji: '🎒', zh: '書包', en: 'Schoolbag', cat: 'school' },
+      { emoji: '✏️', zh: '鉛筆', en: 'Pencil', cat: 'school' },
+      { emoji: '📏', zh: '間尺', en: 'Ruler', cat: 'school' },
+      { emoji: '✂️', zh: '剪刀', en: 'Scissors', cat: 'school' },
+      { emoji: '📖', zh: '故事書', en: 'Storybook', cat: 'school' },
+      { emoji: '📚', zh: '圖書館', en: 'Library', cat: 'school' },
+      { emoji: '🖍️', zh: '蠟筆', en: 'Crayon', cat: 'school' },
+      { emoji: '🖌️', zh: '畫筆', en: 'Paintbrush', cat: 'school' },
+      { emoji: '🏫', zh: '學校', en: 'School', cat: 'school' },
+      { emoji: '🪑', zh: '椅子', en: 'Chair', cat: 'school' },
+      { emoji: '🗓️', zh: '日曆', en: 'Calendar', cat: 'school' },
+      { emoji: '🔔', zh: '鐘聲', en: 'Bell', cat: 'school' },
+      { emoji: '🌍', zh: '地球儀', en: 'Globe', cat: 'school' },
+      { emoji: '🎹', zh: '鋼琴', en: 'Piano', cat: 'school' },
+      // Transport (12)
+      { emoji: '🚌', zh: '巴士', en: 'Bus', cat: 'transport' },
+      { emoji: '🚇', zh: '港鐵', en: 'MTR Train', cat: 'transport' },
+      { emoji: '🚕', zh: '的士', en: 'Taxi', cat: 'transport' },
+      { emoji: '🚋', zh: '電車', en: 'Tram', cat: 'transport' },
+      { emoji: '⛴️', zh: '渡輪', en: 'Ferry', cat: 'transport' },
+      { emoji: '🚒', zh: '消防車', en: 'Fire Truck', cat: 'transport' },
+      { emoji: '🚑', zh: '救護車', en: 'Ambulance', cat: 'transport' },
+      { emoji: '🚓', zh: '警車', en: 'Police Car', cat: 'transport' },
+      { emoji: '✈️', zh: '飛機', en: 'Airplane', cat: 'transport' },
+      { emoji: '🚁', zh: '直升機', en: 'Helicopter', cat: 'transport' },
+      { emoji: '🚲', zh: '單車', en: 'Bicycle', cat: 'transport' },
+      { emoji: '🚀', zh: '火箭', en: 'Rocket', cat: 'transport' },
+      // Jobs & Places (12)
+      { emoji: '👩‍⚕️', zh: '醫生', en: 'Doctor', cat: 'job' },
+      { emoji: '👩‍🏫', zh: '老師', en: 'Teacher', cat: 'job' },
+      { emoji: '👨‍🚒', zh: '消防員', en: 'Firefighter', cat: 'job' },
+      { emoji: '👮', zh: '警察', en: 'Police Officer', cat: 'job' },
+      { emoji: '👨‍🍳', zh: '廚師', en: 'Chef', cat: 'job' },
+      { emoji: '👩‍✈️', zh: '機師', en: 'Pilot', cat: 'job' },
+      { emoji: '🧑‍🌾', zh: '農夫', en: 'Farmer', cat: 'job' },
+      { emoji: '🧑‍🎨', zh: '畫家', en: 'Artist', cat: 'job' },
+      { emoji: '🏥', zh: '醫院', en: 'Hospital', cat: 'place' },
+      { emoji: '📮', zh: '郵局', en: 'Post Office', cat: 'place' },
+      { emoji: '🛒', zh: '超級市場', en: 'Supermarket', cat: 'place' },
+      { emoji: '🏞️', zh: '公園', en: 'Park', cat: 'place' },
+      // Nature, Clothes & Daily Life (20)
+      { emoji: '☀️', zh: '太陽', en: 'Sun', cat: 'nature' },
+      { emoji: '🌙', zh: '月亮', en: 'Moon', cat: 'nature' },
+      { emoji: '⭐', zh: '星星', en: 'Star', cat: 'nature' },
+      { emoji: '🌈', zh: '彩虹', en: 'Rainbow', cat: 'nature' },
+      { emoji: '☁️', zh: '白雲', en: 'Cloud', cat: 'nature' },
+      { emoji: '🌧️', zh: '下雨', en: 'Rain', cat: 'nature' },
+      { emoji: '❄️', zh: '雪花', en: 'Snowflake', cat: 'nature' },
+      { emoji: '🌸', zh: '花朵', en: 'Flower', cat: 'nature' },
+      { emoji: '🌳', zh: '大樹', en: 'Tree', cat: 'nature' },
+      { emoji: '⛰️', zh: '高山', en: 'Mountain', cat: 'nature' },
+      { emoji: '☂️', zh: '雨傘', en: 'Umbrella', cat: 'daily' },
+      { emoji: '🧥', zh: '外套', en: 'Jacket', cat: 'clothes' },
+      { emoji: '👟', zh: '運動鞋', en: 'Sneakers', cat: 'clothes' },
+      { emoji: '🧤', zh: '手套', en: 'Gloves', cat: 'clothes' },
+      { emoji: '🧣', zh: '頸巾', en: 'Scarf', cat: 'clothes' },
+      { emoji: '🕶️', zh: '太陽眼鏡', en: 'Sunglasses', cat: 'clothes' },
+      { emoji: '🦷', zh: '牙齒', en: 'Teeth', cat: 'body' },
+      { emoji: '🪥', zh: '牙刷', en: 'Toothbrush', cat: 'daily' },
+      { emoji: '🧼', zh: '肥皂', en: 'Soap', cat: 'daily' },
+      { emoji: '⏰', zh: '鬧鐘', en: 'Alarm Clock', cat: 'daily' }
+    ];
+
+    // ==================== 45 ENGLISH SENTENCE READING & COMPREHENSION ====================
+    const EN_SENTENCES = [
+      { emoji: '🐱🧶', s: 'The fat cat sits on the red mat.', q: 'Where does the cat sit?', a: 'On the red mat', o: ['On the red mat', 'In a blue van', 'On a hot pot', 'Under the bed'], e: 'It says "sits on the red mat".' },
+      { emoji: '🌧️☂️', s: 'It is rainy today. Amy takes her pink umbrella to school.', q: 'Why does Amy take an umbrella?', a: 'Because it is rainy', o: ['Because it is rainy', 'Because it is snowy', 'Because she is hungry', 'Because it is night'], e: 'It is rainy today!' },
+      { emoji: '🐶🏞️', s: 'Sam has a happy dog. They run in the park every Sunday.', q: 'When do they go to the park?', a: 'Every Sunday', o: ['Every Sunday', 'Every Monday', 'At midnight', 'Only in winter'], e: 'They go every Sunday!' },
+      { emoji: '🐔🥚', s: 'A little red hen lives on a farm. She lays three white eggs.', q: 'How many eggs does the hen lay?', a: 'Three eggs', o: ['Three eggs', 'Ten eggs', 'One egg', 'Six eggs'], e: 'She lays three white eggs!' },
+      { emoji: '🚌🎒', s: 'Emma wakes up at seven o\'clock. She puts on her uniform and waits for the school bus.', q: 'How does Emma go to school?', a: 'By school bus', o: ['By school bus', 'By airplane', 'By ferry', 'By bicycle'], e: 'Emma waits for the school bus!' },
+      { emoji: '🍓🎂', s: 'Mum bakes a sweet strawberry cake for Lily\'s fifth birthday.', q: 'How old is Lily on her birthday?', a: '5 years old', o: ['5 years old', '2 years old', '8 years old', '10 years old'], e: '"Fifth birthday" means 5 years old!' },
+      { emoji: '📚🤫', s: 'We keep quiet and read storybooks nicely in the ______.', q: 'Choose the best word to complete the sentence:', a: 'library', o: ['library', 'swimming pool', 'kitchen', 'car park'], e: 'We keep quiet and read in the library!' },
+      { emoji: '🪥🦷', s: 'Before I go to bed, I brush my ______ to keep them clean.', q: 'Choose the best word:', a: 'teeth', o: ['teeth', 'shoes', 'pencils', 'books'], e: 'We brush our teeth before bedtime!' },
+      { emoji: '🚒🔥', s: 'The brave firefighter drives a big red ______ to put out the fire.', q: 'Choose the best word:', a: 'fire truck', o: ['fire truck', 'bicycle', 'school bus', 'sailboat'], e: 'Firefighters drive a fire truck!' },
+      { emoji: '🩺🏥', s: 'When Tom has a fever, Mum takes him to see a ______.', q: 'Choose the best word:', a: 'doctor', o: ['doctor', 'chef', 'singer', 'farmer'], e: 'Doctors help us when we are sick!' },
+      { emoji: '🌻💧', s: 'Plants need sunlight and ______ every day to grow tall.', q: 'Choose the best word:', a: 'water', o: ['water', 'candy', 'stones', 'toys'], e: 'Plants need sunlight and water!' },
+      { emoji: '❄️🧣', s: 'In winter, the wind is cold, so Chloe wears a warm coat and a ______.', q: 'Choose the best word:', a: 'scarf', o: ['scarf', 'swimsuit', 'sunglasses', 'sandals'], e: 'A scarf keeps our neck warm in winter!' },
+      { emoji: '🐸🪵', s: 'Two green frogs sit on a brown log near the pond. One jumps into the water.', q: 'How many frogs stay on the log?', a: 'One frog', o: ['One frog', 'Two frogs', 'Four frogs', 'Zero frogs'], e: '2 minus 1 leaves 1 frog on the log!' },
+      { emoji: '🦆💧', s: 'The yellow duck can swim in the pond, and it says "Quack, quack!"', q: 'Where can the duck swim?', a: 'In the pond', o: ['In the pond', 'In the tree', 'On the roof', 'In the desert'], e: 'The duck swims in the pond!' },
+      { emoji: '🚢🌊', s: 'We take the Star Ferry across the sea from Kowloon to Hong Kong Island.', q: 'What transport do we take across the sea?', a: 'The Star Ferry', o: ['The Star Ferry', 'A helicopter', 'A tram', 'A bicycle'], e: 'The Star Ferry sails across the harbour!' },
+      { emoji: '🥕🐰', s: 'Ben gives two crunchy orange carrots to his white pet rabbit.', q: 'What colour are the carrots?', a: 'Orange', o: ['Orange', 'Blue', 'Purple', 'Black'], e: 'Carrots are orange!' },
+      { emoji: '🎨🖌️', s: 'Mia mixes blue paint and yellow paint together. Wow, it turns green!', q: 'What colour does Mia make?', a: 'Green', o: ['Green', 'Red', 'Pink', 'Brown'], e: 'Blue + yellow = green!' },
+      { emoji: '🎨🔴', s: 'Leo mixes red paint and yellow paint in a cup. Now he has orange paint!', q: 'Which two colours make orange?', a: 'Red and yellow', o: ['Red and yellow', 'Blue and black', 'Green and white', 'Purple and grey'], e: 'Red and yellow make orange!' },
+      { emoji: '🐞🍃', s: 'Look closely! A tiny red bug with six black dots is crawling on a green leaf.', q: 'Where is the red bug?', a: 'On a green leaf', o: ['On a green leaf', 'Inside a mug', 'Under a rug', 'On a hat'], e: 'It is crawling on a green leaf!' },
+      { emoji: '🍳👨', s: 'Dad cooks scrambled eggs and toast in a pan for our Sunday breakfast.', q: 'Which meal is Dad cooking?', a: 'Breakfast', o: ['Breakfast', 'Dinner', 'Midnight snack', 'Afternoon tea'], e: 'He is cooking Sunday breakfast!' },
+      { emoji: '🦒🌿', s: 'The tall giraffe uses its long neck to eat leaves at the top of the tree.', q: 'What does the giraffe eat?', a: 'Leaves', o: ['Leaves', 'Fish', 'Ice cream', 'Stones'], e: 'Giraffes eat leaves from tall trees!' },
+      { emoji: '🐧❄️', s: 'Penguins are birds that cannot fly, but they are amazing swimmers in icy water.', q: 'What are penguins very good at?', a: 'Swimming', o: ['Swimming', 'Flying high', 'Driving cars', 'Climbing trees'], e: 'Penguins are amazing swimmers!' },
+      { emoji: '🧼👐', s: 'Before we eat our lunch, we wash our hands with ______ and water.', q: 'Choose the best word:', a: 'soap', o: ['soap', 'glue', 'sand', 'chalk'], e: 'Soap and water wash away germs!' },
+      { emoji: '🚦🚶‍♀️', s: 'When the traffic light is red, all the cars must ______.', q: 'Choose the best word:', a: 'stop', o: ['stop', 'fly', 'jump', 'sleep'], e: 'Red light means stop!' },
+      { emoji: '🌙🦉', s: 'Owls sleep during the daytime and wake up at ______ to hunt.', q: 'Choose the best word:', a: 'night', o: ['night', 'noon', 'breakfast', 'recess'], e: 'Owls are awake at night!' },
+      { emoji: '🧸🤝', s: 'Grace shares her new storybook with her classmate. Her teacher gives her a big smile.', q: 'Why does the teacher smile?', a: 'Because Grace is kind and shares', o: ['Because Grace is kind and shares', 'Because Grace shouts loudly', 'Because Grace runs in class', 'Because Grace forgets her bag'], e: 'Sharing shows kindness!' },
+      { emoji: '🛒🍎', s: 'Mum goes to the supermarket to buy milk, bread, and six red apples.', q: 'How many apples does Mum buy?', a: 'Six apples', o: ['Six apples', 'Two apples', 'Ten apples', 'One apple'], e: 'She buys six red apples!' },
+      { emoji: '📬✉️', s: 'Grandma writes a birthday card and drops it into the red postbox.', q: 'Who wrote the birthday card?', a: 'Grandma', o: ['Grandma', 'The postman', 'The puppy', 'The doctor'], e: 'Grandma wrote the birthday card!' },
+      { emoji: '🐝🍯', s: 'Busy little bees fly from flower to flower to make sweet golden ______.', q: 'Choose the best word:', a: 'honey', o: ['honey', 'soup', 'noodles', 'cheese'], e: 'Bees make sweet honey!' },
+      { emoji: '🦋🐛', s: 'First it is a tiny egg, then a hungry caterpillar, and finally a beautiful ______!', q: 'Choose the best word:', a: 'butterfly', o: ['butterfly', 'elephant', 'dolphin', 'penguin'], e: 'A caterpillar turns into a butterfly!' },
+      { emoji: '⏰🏫', s: 'School starts at eight o\'clock. Jack arrives at half past seven, so he is very early.', q: 'Is Jack early or late for school?', a: 'He is early', o: ['He is early', 'He is late', 'He is asleep', 'He is at home'], e: '7:30 is earlier than 8:00!' },
+      { emoji: '🎒✏️', s: 'Every evening, Chloe checks her timetable and packs her ______ all by herself.', q: 'Choose the best word:', a: 'schoolbag', o: ['schoolbag', 'fridge', 'bathtub', 'sofa'], e: 'Packing your own schoolbag shows independence!' },
+      { emoji: '🏖️☀️', s: 'In summer, the sun is bright and hot. Many families go to the beach to swim.', q: 'Which season is hot and great for the beach?', a: 'Summer', o: ['Summer', 'Winter', 'Autumn', 'Snowy season'], e: 'Summer is hot and sunny!' },
+      { emoji: '🍂💨', s: 'In autumn, the weather becomes cool and dry, and leaves fall from the trees.', q: 'What happens to the leaves in autumn?', a: 'They fall from the trees', o: ['They fall from the trees', 'They turn into ice', 'They swim in the sea', 'They sing songs'], e: 'Leaves fall in autumn!' },
+      { emoji: '🎹🎶', s: 'Sophie practises playing the piano for twenty minutes every afternoon.', q: 'Which musical instrument does Sophie play?', a: 'The piano', o: ['The piano', 'The drum', 'The trumpet', 'The flute'], e: 'She plays the piano!' },
+      { emoji: '🥪🥛', s: 'During recess, Ben eats a cheese sandwich and drinks a small box of milk.', q: 'What does Ben drink during recess?', a: 'A box of milk', o: ['A box of milk', 'Hot coffee', 'Salty soup', 'Lemon tea'], e: 'He drinks a small box of milk!' }
+    ];
+
+    // ==================== 35 EVANGEL COLLEGE ENGLISH INTERVIEW Q&A ====================
+    const EN_INTERVIEW_QA = [
+      { emoji: '🤝✏️', q: 'Your classmate drops all her pencils on the floor. What should you do?', a: 'Help her pick them up', o: ['Help her pick them up', 'Laugh at her', 'Walk away quickly', 'Hide her pencils'], e: 'Helping classmates shows kindness!' },
+      { emoji: '🗑️🌳', q: 'You finish eating a banana in the park. Where should you put the peel?', a: 'In the rubbish bin', o: ['In the rubbish bin', 'On the grass', 'Under a bench', 'In the pond'], e: 'Keep Hong Kong clean by using the bin!' },
+      { emoji: '🚦🚶‍♀️', q: 'The green man at the zebra crossing is flashing. What should you do?', a: 'Wait on the pavement for the next green man', o: ['Wait on the pavement for the next green man', 'Run fast across the road', 'Close your eyes and walk', 'Play ball on the road'], e: 'Safety first! Never start crossing on a flashing green man.' },
+      { emoji: '🗓️', q: 'Today is Tuesday. What day will tomorrow be?', a: 'Wednesday', o: ['Wednesday', 'Monday', 'Friday', 'Sunday'], e: 'Monday, Tuesday, Wednesday!' },
+      { emoji: '🗓️', q: 'Today is Saturday. What day was YESTERDAY?', a: 'Friday', o: ['Friday', 'Sunday', 'Monday', 'Thursday'], e: 'Friday comes right before Saturday!' },
+      { emoji: '🗓️', q: 'How many days are there in one week?', a: '7 days', o: ['7 days', '5 days', '10 days', '12 days'], e: 'There are 7 days in a week!' },
+      { emoji: '🗓️', q: 'How many months are there in one year?', a: '12 months', o: ['12 months', '7 months', '10 months', '24 months'], e: 'There are 12 months in a year!' },
+      { emoji: '❄️☀️🌸🍂', q: 'Which season is the coldest when we wear thick coats?', a: 'Winter', o: ['Winter', 'Summer', 'Spring', 'Autumn'], e: 'Winter is the coldest season!' },
+      { emoji: '🌸🌱', q: 'In which season do flowers bloom and trees grow new green leaves?', a: 'Spring', o: ['Spring', 'Winter', 'Midnight', 'December'], e: 'Flowers bloom in spring!' },
+      { emoji: '🎁🙏', q: 'When a teacher hands you a storybook, what polite words should you say?', a: 'Thank you, teacher!', o: ['Thank you, teacher!', 'Give me more!', 'I do not want it.', 'Say nothing'], e: 'Always say "Thank you" with a warm smile!' },
+      { emoji: '🚪✋', q: 'Before entering the teacher\'s room, what should you do first?', a: 'Knock gently on the door', o: ['Knock gently on the door', 'Kick the door open', 'Shout very loudly', 'Run straight in'], e: 'Knocking politely shows great manners!' },
+      { emoji: '🚌👵', q: 'An elderly grandma gets on a crowded MTR train. What should you do?', a: 'Offer your seat to her', o: ['Offer your seat to her', 'Pretend to sleep', 'Put your bag on the seat', 'Turn away'], e: 'Offering seats to the elderly shows love and respect!' },
+      { emoji: '💧🚰', q: 'How can we save water at home?', a: 'Turn off the tap while brushing teeth', o: ['Turn off the tap while brushing teeth', 'Leave the tap running all day', 'Play water fights in the kitchen', 'Take a 2-hour shower'], e: 'Turning off the tap saves precious water!' },
+      { emoji: '💡🌍', q: 'You are the last person to leave a room. What should you do?', a: 'Switch off the lights and fan', o: ['Switch off the lights and fan', 'Leave everything turned on', 'Throw paper on the floor', 'Leave the fridge open'], e: 'Switching off lights saves energy and helps Earth!' },
+      { emoji: '🔥☎️', q: 'In Hong Kong, what emergency number do we call for Police, Fire, or Ambulance?', a: '999', o: ['999', '123', '555', '888'], e: '999 is Hong Kong\'s emergency hotline!' },
+      { emoji: '🦷🍭', q: 'Which snack is healthiest for your body and teeth?', a: 'Fresh apple slices', o: ['Fresh apple slices', 'Ten lollipops', 'Salty potato chips only', 'Sugary soda every hour'], e: 'Fresh fruits give us vitamins and keep us healthy!' },
+      { emoji: '👀👂', q: 'Which part of our body do we use to smell flowers?', a: 'Our nose', o: ['Our nose', 'Our ears', 'Our knees', 'Our elbows'], e: 'We smell with our nose!' },
+      { emoji: '👁️📖', q: 'Which sense do we use to listen to music?', a: 'Hearing (ears)', o: ['Hearing (ears)', 'Taste (tongue)', 'Smell (nose)', 'Touch (feet)'], e: 'We hear music with our ears!' },
+      { emoji: '🗣️🙋‍♀️', q: 'In class, you want to answer the teacher\'s question. What should you do?', a: 'Raise your hand quietly and wait', o: ['Raise your hand quietly and wait', 'Stand on the desk and shout', 'Interrupt your friend', 'Throw your pencil'], e: 'Raising your hand shows respect in class!' },
+      { emoji: '🧸😢', q: 'You accidentally bump into a friend and she falls down. What do you say first?', a: 'I am sorry! Are you okay?', o: ['I am sorry! Are you okay?', 'It is your fault!', 'Run away fast', 'Laugh loudly'], e: 'Saying sorry and checking on your friend is caring and brave!' },
+      { emoji: '🌈🎨', q: 'How many colours are there in a rainbow?', a: '7 colours', o: ['7 colours', '3 colours', '12 colours', '2 colours'], e: 'Red, orange, yellow, green, blue, indigo, violet — 7 colours!' },
+      { emoji: '🌕🏮', q: 'During which Chinese festival do families eat mooncakes and carry lanterns?', a: 'Mid-Autumn Festival', o: ['Mid-Autumn Festival', 'Dragon Boat Festival', 'Christmas', 'Easter'], e: 'We eat mooncakes and play with lanterns at Mid-Autumn Festival!' },
+      { emoji: '🚣‍♂️🍙', q: 'During which festival do people watch dragon boat races and eat rice dumplings?', a: 'Dragon Boat Festival', o: ['Dragon Boat Festival', 'Chinese New Year', 'Halloween', 'Mid-Autumn Festival'], e: 'Dragon Boat Festival has races and rice dumplings (糭)!' },
+      { emoji: '🧧🍊', q: 'During Chinese New Year, what do children receive from elders for good luck?', a: 'Red packets (Lai See)', o: ['Red packets (Lai See)', 'Mooncakes', 'Christmas trees', 'Easter eggs'], e: 'Elders give red packets (利是) with blessings!' },
+      { emoji: '🐾🦁', q: 'Which animal is called the "King of the Jungle"?', a: 'Lion 🦁', o: ['Lion 🦁', 'Rabbit 🐰', 'Duck 🦆', 'Turtle 🐢'], e: 'The lion is known as the King of the Jungle!' },
+      { emoji: '🕷️🐜', q: 'How many legs does a spider have?', a: '8 legs', o: ['8 legs', '4 legs', '2 legs', '6 legs'], e: 'Spiders have 8 legs (insects have 6)!' },
+      { emoji: '🧊☀️', q: 'What happens when you leave an ice cube in the warm sun?', a: 'It melts into water', o: ['It melts into water', 'It turns into a rock', 'It grows into a tree', 'It flies away'], e: 'Heat melts solid ice into liquid water!' },
+      { emoji: '🧲📎', q: 'Which object will stick to a magnet?', a: 'A metal paperclip', o: ['A metal paperclip', 'A wooden ruler', 'A rubber eraser', 'A tissue paper'], e: 'Magnets attract metal objects like iron/steel paperclips!' },
+      { emoji: '⚓🪶', q: 'If you drop a heavy stone and a light leaf into water, which one floats?', a: 'The light leaf floats', o: ['The light leaf floats', 'The heavy stone floats', 'Both sink right away', 'Neither touches water'], e: 'A leaf floats on water while a stone sinks!' },
+      { emoji: '📚❓', q: 'During an interview, what if you don\'t hear the teacher\'s question clearly?', a: 'Politely say: "Pardon me, could you repeat please?"', o: ['Politely say: "Pardon me, could you repeat please?"', 'Start crying immediately', 'Stay silent and look at the floor', 'Leave the room'], e: 'Asking politely to repeat shows confidence and great communication!' }
+    ];
+
+    // ==================== 24 ODD-ONE-OUT LOGIC QUESTIONS (EN) ====================
+    const EN_ODD_ONE_OUT = [
+      { items: ['🍎 Apple', '🍌 Banana', '✏️ Pencil', '🍇 Grapes'], a: '✏️ Pencil', e: 'Pencil is stationery; the others are fruits!' },
+      { items: ['🚌 Bus', '🚇 MTR', '⛴️ Ferry', '🐘 Elephant'], a: '🐘 Elephant', e: 'Elephant is an animal; the others are transport!' },
+      { items: ['🐱 Cat', '🐶 Dog', '🐰 Rabbit', '🚗 Car'], a: '🚗 Car', e: 'Car is a vehicle; the others are animals!' },
+      { items: ['👩‍⚕️ Doctor', '👩‍🏫 Teacher', '👨‍🚒 Firefighter', '🏥 Hospital'], a: '🏥 Hospital', e: 'Hospital is a place; the others are people/jobs!' },
+      { items: ['🧥 Jacket', '🧣 Scarf', '🧤 Gloves', '🍉 Watermelon'], a: '🍉 Watermelon', e: 'Watermelon is food; the others are winter clothes!' },
+      { items: ['🔴 Red', '🔵 Blue', '🟡 Yellow', '🔺 Triangle'], a: '🔺 Triangle', e: 'Triangle is a shape; the others are colours!' },
+      { items: ['⭕ Circle', '🟦 Square', '🔺 Triangle', '🐴 Horse'], a: '🐴 Horse', e: 'Horse is an animal; the others are shapes!' },
+      { items: ['☀️ Sun', '🌙 Moon', '⭐ Star', '🪑 Chair'], a: '🪑 Chair', e: 'Chair is furniture; the others are in the sky!' },
+      { items: ['🐟 Fish', '🐬 Dolphin', '🐙 Octopus', '🦅 Eagle'], a: '🦅 Eagle', e: 'Eagle flies in the sky; the others live in the sea!' },
+      { items: ['✏️ Pencil', '📏 Ruler', '✂️ Scissors', '🍔 Burger'], a: '🍔 Burger', e: 'Burger is food; the others are stationery!' },
+      { items: ['🥦 Broccoli', '🥕 Carrot', '🌽 Corn', '👟 Sneakers'], a: '👟 Sneakers', e: 'Sneakers are shoes; the others are vegetables!' },
+      { items: ['🎹 Piano', '🎸 Guitar', '🥁 Drum', '☂️ Umbrella'], a: '☂️ Umbrella', e: 'Umbrella is for rain; the others are musical instruments!' },
+      { items: ['Monday', 'Wednesday', 'Friday', 'January'], a: 'January', e: 'January is a month; the others are days of the week!' },
+      { items: ['Spring', 'Summer', 'Winter', 'Tuesday'], a: 'Tuesday', e: 'Tuesday is a day; the others are seasons!' },
+      { items: ['👀 Eyes', '👂 Ears', '👃 Nose', '🎒 Schoolbag'], a: '🎒 Schoolbag', e: 'Schoolbag is an object; the others are body parts!' },
+      { items: ['🍼 Milk', '🧃 Juice', '💧 Water', '🍞 Bread'], a: '🍞 Bread', e: 'We eat bread; we drink the others!' },
+      { items: ['✈️ Airplane', '🚁 Helicopter', '🚀 Rocket', '🚢 Ship'], a: '🚢 Ship', e: 'A ship sails on water; the others fly in the sky!' },
+      { items: ['🦋 Butterfly', '🐝 Bee', '🐞 Ladybug', '🐳 Whale'], a: '🐳 Whale', e: 'Whale is a giant sea animal; the others are small insects!' }
+    ];
+
+    // ==================== 40 ENGLISH MATH WORD PROBLEMS & LOGIC ====================
+    const EN_MATH_WORD_PROBLEMS = [
+      { emoji: '🍬👧👦', q: 'Mia has 8 candies. She shares them equally with her brother. How many candies does each child get?', a: 4, e: 'Half of 8 is 4!' },
+      { emoji: '🍪👧👦', q: '12 cookies are shared equally between 2 friends. How many cookies does each friend get?', a: 6, e: '6 + 6 = 12, so each friend gets 6!' },
+      { emoji: '👧🧒👦👧', q: '6 children stand in a line. Chloe is 4th from the front. How many children are in front of her?', a: 3, e: '1st, 2nd, and 3rd are in front of her — 3 children!' },
+      { emoji: '👦👧🧒👦', q: '7 children stand in a line. Ben is 3rd from the front. How many children are BEHIND him?', a: 4, e: '7 − 3 = 4 children behind Ben!' },
+      { emoji: '🐥🐥🐥', q: 'Each chick has 2 legs. How many legs do 3 chicks have altogether?', a: 6, e: '2 + 2 + 2 = 6 legs!' },
+      { emoji: '🦆🦆🦆🦆', q: 'Each duck has 2 legs. How many legs do 4 ducks have altogether?', a: 8, e: '2 + 2 + 2 + 2 = 8 legs!' },
+      { emoji: '🐱🐱', q: 'Each cat has 4 paws. How many paws do 2 cats have altogether?', a: 8, e: '4 + 4 = 8 paws!' },
+      { emoji: '🐶🐶🐶', q: 'Each dog has 4 legs. How many legs do 3 dogs have altogether?', a: 12, e: '4 + 4 + 4 = 12 legs!' },
+      { emoji: '🚲🚲🚲', q: 'Each bicycle has 2 wheels. How many wheels do 5 bicycles have altogether?', a: 10, e: '2 + 2 + 2 + 2 + 2 = 10 wheels!' },
+      { emoji: '🚗🚗', q: 'Each car has 4 wheels. How many wheels do 3 cars have altogether?', a: 12, e: '4 + 4 + 4 = 12 wheels!' },
+      { emoji: '🚌👧👦', q: 'There are 9 children on a school bus. 3 get off and 2 get on. How many children are on the bus now?', a: 8, e: '9 − 3 = 6, then 6 + 2 = 8!' },
+      { emoji: '🚌🧒👧', q: 'There are 11 children on a bus. 4 get off at the park and 1 gets on. How many are on the bus now?', a: 8, e: '11 − 4 = 7, then 7 + 1 = 8!' },
+      { emoji: '🍓🧁', q: 'Mum puts 3 strawberries on each cupcake. How many strawberries are on 4 cupcakes?', a: 12, e: '3 + 3 + 3 + 3 = 12!' },
+      { emoji: '🎈🔴🔵', q: 'Leo has 6 red balloons, 4 blue balloons, and 3 yellow balloons. How many balloons in total?', a: 13, e: '6 + 4 + 3 = 13 balloons!' },
+      { emoji: '🍎🍏', q: 'There are 15 apples in a basket. We eat 6 apples. How many apples are left?', a: 9, e: '15 − 6 = 9 apples left!' },
+      { emoji: '📖👧', q: 'Amy reads 4 pages on Monday and 5 pages on Tuesday. How many pages did she read altogether?', a: 9, e: '4 + 5 = 9 pages!' },
+      { emoji: '🎂👧👦', q: 'Lily is 5 years old now. How old will she be in 3 years?', a: 8, e: '5 + 3 = 8 years old!' },
+      { emoji: '🎂👧👦', q: 'Tom is 8 years old and his sister is 3 years younger. How old is his sister?', a: 5, e: '8 − 3 = 5 years old!' },
+      { emoji: '⚖️🍎🍓', q: 'Balance Puzzle: 1 apple weighs the same as 2 strawberries. How many strawberries weigh the same as 3 apples?', a: 6, e: '2 + 2 + 2 = 6 strawberries!' },
+      { emoji: '⚖️🍐🍌', q: 'Balance Puzzle: 1 pear weighs the same as 3 bananas. How many bananas weigh the same as 2 pears?', a: 6, e: '3 + 3 = 6 bananas!' },
+      { emoji: '⚖️🍉🍎', q: 'Balance Puzzle: 1 melon equals 5 apples. How many apples equal 2 melons?', a: 10, e: '5 + 5 = 10 apples!' },
+      { emoji: '✋✋✋', q: 'Each hand has 5 fingers. How many fingers are on 3 hands?', a: 15, e: '5 + 5 + 5 = 15 fingers!' },
+      { emoji: '🥚📦', q: 'An egg carton holds 6 eggs. Mum buys 2 full cartons. How many eggs does she have?', a: 12, e: '6 + 6 = 12 eggs!' },
+      { emoji: '🍕👧', q: 'A pizza is cut into 8 slices. Dad eats 3 slices and Mum eats 2 slices. How many slices are left?', a: 3, e: '8 − 3 − 2 = 3 slices left!' },
+      { emoji: '🌸🦋', q: 'There are 7 butterflies on the pink flower and 6 on the yellow flower. How many butterflies in total?', a: 13, e: '7 + 6 = 13 butterflies!' },
+      { emoji: '🖍️📦', q: 'Emma has 14 crayons. She lends 5 crayons to her friend. How many crayons does Emma have left?', a: 9, e: '14 − 5 = 9 crayons!' },
+      { emoji: '👟👟👟', q: 'There are 4 pairs of shoes at the door. How many single shoes are there altogether?', a: 8, e: '2 + 2 + 2 + 2 = 8 shoes!' },
+      { emoji: '🐦🌳', q: '10 birds sit in a tree. 4 fly away, and later 5 more birds fly in. How many birds are in the tree now?', a: 11, e: '10 − 4 = 6, then 6 + 5 = 11 birds!' },
+      { emoji: '⭐🎁', q: 'Chloe needs 15 stars to get a trophy. She already has 9 stars. How many MORE stars does she need?', a: 6, e: '9 + 6 = 15, so she needs 6 more stars!' },
+      { emoji: '🔺🔺🔺', q: 'A triangle has 3 sides. How many sides do 3 triangles have altogether?', a: 9, e: '3 + 3 + 3 = 9 sides!' },
+      { emoji: '🟦🟦', q: 'A square has 4 corners. How many corners do 3 squares have altogether?', a: 12, e: '4 + 4 + 4 = 12 corners!' },
+      { emoji: '🐰🥕', q: 'There are 3 rabbits. Each rabbit gets 2 carrots. How many carrots do we need in total?', a: 6, e: '2 + 2 + 2 = 6 carrots!' }
+    ];
+
+    // ==================== EXPANDED CHINESE BANKS (35 OPPOSITES, 30 MEASURES, 30 FILL-INS, 20 SEQUENCES, 30 SCENARIOS) ====================
+    const ZH_OPPOSITES = [
+      { e: '🐘 ↔️ 🐭', w: '大', a: '小', o: ['小', '高', '快', '新'] },
+      { e: '🦒 ↔️ 🐢', w: '高', a: '矮', o: ['矮', '長', '輕', '甜'] },
+      { e: '🐍 ↔️ 🐛', w: '長', a: '短', o: ['短', '少', '重', '暗'] },
+      { e: '🐆 ↔️ 🐌', w: '快', a: '慢', o: ['慢', '重', '冷', '舊'] },
+      { e: '🪶 ↔️ 🪨', w: '輕', a: '重', o: ['重', '短', '少', '舊'] },
+      { e: '🔥 ↔️ 🧊', w: '熱', a: '冷', o: ['冷', '甜', '亮', '遠'] },
+      { e: '✨ ↔️ 🧼', w: '乾淨', a: '骯髒', o: ['骯髒', '整齊', '美麗', '安靜'] },
+      { e: '😊 ↔️ 😢', w: '開心', a: '傷心', o: ['傷心', '勇敢', '誠實', '禮貌'] },
+      { e: '🔊 ↔️ 🤫', w: '嘈吵', a: '安靜', o: ['安靜', '熱鬧', '明亮', '溫暖'] },
+      { e: '🚪 ↔️ 🔒', w: '打開', a: '關閉', o: ['關閉', '進去', '出來', '開始'] },
+      { e: '🏆 ↔️ 💪', w: '成功', a: '失敗', o: ['失敗', '努力', '勝利', '進步'] },
+      { e: '🦁 ↔️ 🐭', w: '勇敢', a: '膽小', o: ['膽小', '堅強', '聰明', '快樂'] },
+      { e: '🐝 ↔️ 🦥', w: '勤力', a: '懶惰', o: ['懶惰', '認真', '用心', '開心'] },
+      { e: '🪨 ↔️ ☁️', w: '堅硬', a: '柔軟', o: ['柔軟', '冰冷', '沉重', '尖銳'] },
+      { e: '🛣️ ↔️ 🚶', w: '寬闊', a: '狹窄', o: ['狹窄', '高大', '筆直', '明亮'] },
+      { e: '📏 ↔️ 〰️', w: '筆直', a: '彎曲', o: ['彎曲', '光滑', '整齊', '堅硬'] },
+      { e: '⏰ ↔️ 🏃', w: '提早', a: '遲到', o: ['遲到', '準時', '出發', '結束'] },
+      { e: '😇 ↔️ 🤥', w: '誠實', a: '說謊', o: ['說謊', '乖巧', '善良', '有禮'] },
+      { e: '☀️ ↔️ ❄️', w: '溫暖', a: '寒冷', o: ['寒冷', '炎熱', '乾燥', '清爽'] },
+      { e: '📚 ↔️ 🌀', w: '整齊', a: '凌亂', o: ['凌亂', '乾淨', '美麗', '簡單'] },
+      { e: '⚠️ ↔️ 🛡️', w: '危險', a: '安全', o: ['安全', '緊張', '害怕', '小心'] },
+      { e: '🧩 ↔️ 🤓', w: '容易', a: '困難', o: ['困難', '有趣', '快速', '輕鬆'] },
+      { e: '🌈 ↔️ 💨', w: '出現', a: '消失', o: ['消失', '出來', '成長', '發亮'] },
+      { e: '🏁 ↔️ 🎬', w: '開始', a: '結束', o: ['結束', '進行', '出發', '準備'] },
+      { e: '💧 ↔️ 🚰', w: '節約', a: '浪費', o: ['浪費', '愛惜', '保護', '整理'] },
+      { e: '⬆️ ↔️ ⬇️', w: '上升', a: '下降', o: ['下降', '前進', '轉彎', '停下'] },
+      { e: '🙇 ↔️ 🦚', w: '謙虛', a: '驕傲', o: ['驕傲', '禮貌', '乖巧', '善良'] },
+      { e: '🔍 ↔️ 😵', w: '仔細', a: '粗心', o: ['粗心', '認真', '專心', '聰明'] },
+      { e: '🌱 ↔️ 🪓', w: '保護', a: '破壞', o: ['破壞', '愛護', '照顧', '幫助'] },
+      { e: '❤️ ↔️ 🙅', w: '喜歡', a: '討厭', o: ['討厭', '愛惜', '開心', '高興'] },
+      { e: '☀️ ↔️ 🌙', w: '白天', a: '夜晚', o: ['夜晚', '春天', '上面', '裡面'] },
+      { e: '🍬 ↔️ 🍋', w: '甜', a: '苦', o: ['苦', '香', '熱', '軟'] },
+      { e: '⬆️ ↔️ ⬇️', w: '前面', a: '後面', o: ['後面', '左邊', '裡面', '中間'] },
+      { e: '📦 ↔️ 🎈', w: '滿', a: '空', o: ['空', '重', '圓', '大'] },
+      { e: '🆕 ↔️ 🏚️', w: '新', a: '舊', o: ['舊', '多', '亮', '高'] }
+    ];
+
+    const ZH_MEASURES = [
+      { e: '📖', n: '故事書', a: '本', o: ['本', '隻', '條', '把'] },
+      { e: '☂️', n: '雨傘', a: '把', o: ['把', '本', '架', '朵'] },
+      { e: '🚌', n: '校巴', a: '架', o: ['架', '條', '張', '棵'] },
+      { e: '🐟', n: '金魚', a: '條', o: ['條', '本', '把', '粒'] },
+      { e: '🌸', n: '鮮花', a: '朵', o: ['朵', '隻', '架', '張'] },
+      { e: '🌳', n: '大樹', a: '棵', o: ['棵', '本', '條', '雙'] },
+      { e: '👟', n: '波鞋', a: '雙', o: ['雙', '張', '架', '朵'] },
+      { e: '📄', n: '畫紙', a: '張', o: ['張', '隻', '棵', '把'] },
+      { e: '⭐', n: '星星', a: '顆', o: ['顆', '架', '本', '雙'] },
+      { e: '🍬', n: '糖果', a: '粒', o: ['粒', '條', '把', '座'] },
+      { e: '🥛', n: '牛奶', a: '杯', o: ['杯', '張', '朵', '匹'] },
+      { e: '🍪', n: '餅乾', a: '塊', o: ['塊', '隻', '架', '棵'] },
+      { e: '🍚', n: '白飯', a: '碗', o: ['碗', '本', '把', '幅'] },
+      { e: '🐱', n: '小貓', a: '隻', o: ['隻', '張', '棵', '首'] },
+      { e: '🐘', n: '大象', a: '頭', o: ['頭', '條', '把', '幅'] },
+      { e: '🐴', n: '駿馬', a: '匹', o: ['匹', '朵', '張', '本'] },
+      { e: '🚢', n: '輪船', a: '艘', o: ['艘', '棵', '雙', '粒'] },
+      { e: '⛰️', n: '高山', a: '座', o: ['座', '條', '把', '顆'] },
+      { e: '🖼️', n: '圖畫', a: '幅', o: ['幅', '隻', '碗', '架'] },
+      { e: '🎵', n: '兒歌', a: '首', o: ['首', '本', '雙', '粒'] },
+      { e: '✏️', n: '鉛筆', a: '支', o: ['支', '座', '碗', '艘'] },
+      { e: '👒', n: '帽子', a: '頂', o: ['頂', '條', '本', '棵'] },
+      { e: '🧣', n: '頸巾', a: '條', o: ['條', '架', '座', '碗'] },
+      { e: '✂️', n: '剪刀', a: '把', o: ['把', '顆', '幅', '首'] },
+      { e: '🚇', n: '港鐵列車', a: '列', o: ['列', '朵', '頂', '碗'] },
+      { e: '🍃', n: '樹葉', a: '片', o: ['片', '座', '匹', '艘'] },
+      { e: '🧤', n: '手套', a: '雙', o: ['雙', '本', '棵', '首'] },
+      { e: '🪑', n: '椅子', a: '張', o: ['張', '條', '顆', '匹'] },
+      { e: '✉️', n: '信', a: '封', o: ['封', '雙', '架', '座'] },
+      { e: '🌈', n: '彩虹', a: '道', o: ['道', '粒', '碗', '雙'] }
+    ];
+
+    const ZH_SENTENCE_FILL = [
+      { e: '📚🤫', s: '在圖書館看書時，我們要保持（　　），不要大聲說話。', a: '安靜', o: ['安靜', '跑步', '嘈吵', '睡覺'], x: '在圖書館要保持「安靜」！' },
+      { e: '🦷🪥', s: '每天早上起床和晚上睡覺前，我們都要刷牙和（　　）。', a: '洗面', o: ['洗面', '吃糖', '打機', '放學'], x: '刷牙和「洗面」是清潔好習慣！' },
+      { e: '👵🚌', s: '搭巴士時見到婆婆上車沒有座位，我會主動（　　）給她。', a: '讓座', o: ['讓座', '推開', '扮睡覺', '下車'], x: '主動「讓座」給長輩非常有愛心！' },
+      { e: '🌧️🌈', s: '大雨停了，太陽出來了，天空出現了一道美麗的（　　）。', a: '彩虹', o: ['彩虹', '白雪', '月亮', '星星'], x: '雨過天晴常會看到「彩虹」！' },
+      { e: '🌱💧☀️', s: '小種子需要陽光和（　　），才能快高長大。', a: '水分', o: ['水分', '糖果', '石頭', '玩具'], x: '植物生長需要陽光和「水分」！' },
+      { e: '🚒🔥', s: '發生火警的時候，勇敢的（　　）會馬上趕來救火。', a: '消防員', o: ['消防員', '郵差', '廚師', '農夫'], x: '「消防員」負責救火救援！' },
+      { e: '🎒✨', s: '放學回家後，我會先做功課，然後自己（　　）書包。', a: '收拾', o: ['收拾', '丟掉', '弄亂', '忘記'], x: '自己「收拾」書包是獨立的好習慣！' },
+      { e: '🚦👀', s: '過馬路前要看清楚交通燈，綠燈亮起才（　　）走過去。', a: '安全', o: ['安全', '閉眼', '亂跑', '坐下'], x: '遵守交通燈才能「安全」過馬路！' },
+      { e: '🎁🙏', s: '收到別人的禮物或幫助時，我們要面帶微笑說聲（　　）。', a: '多謝', o: ['多謝', '不要', '走開', '對不起'], x: '說聲「多謝」是有禮貌的表現！' },
+      { e: '🤝🧸', s: '好朋友之間應該互相（　　），一起快樂玩耍。', a: '分享', o: ['分享', '搶奪', '爭吵', '推撞'], x: '互相「分享」能交到更多好朋友！' },
+      { e: '💧🚰', s: '洗完手後，記得把水龍頭（　　），珍惜每一滴水。', a: '關緊', o: ['關緊', '打開', '弄壞', '忘記'], x: '把水龍頭「關緊」可以節約用水！' },
+      { e: '🥗🍎', s: '多吃蔬菜和（　　），少吃煎炸食物，身體才會健康。', a: '水果', o: ['水果', '糖果', '汽水', '薯片'], x: '蔬菜和「水果」富含維他命！' },
+      { e: '🌸🦋', s: '春天到了，公園裡的百花齊放，引來許多（　　）飛舞。', a: '蝴蝶', o: ['蝴蝶', '企鵝', '北極熊', '鯨魚'], x: '花朵會吸引「蝴蝶」和蜜蜂！' },
+      { e: '❄️🧣', s: '冬天天氣寒冷，出門前媽媽幫我戴上溫暖的（　　）。', a: '頸巾', o: ['頸巾', '泳衣', '短褲', '太陽眼鏡'], x: '冬天戴「頸巾」可以保暖！' },
+      { e: '🌙🥮', s: '中秋節晚上，我們一家人一起吃（　　）和賞月。', a: '月餅', o: ['月餅', '糭子', '年糕', '湯圓'], x: '中秋節的傳統食物是「月餅」！' },
+      { e: '🚣🍙', s: '端午節那天，海面上有熱鬧的（　　）比賽。', a: '龍舟', o: ['龍舟', '滑雪', '放風箏', '賞櫻'], x: '端午節會看「龍舟」比賽和吃糭！' },
+      { e: '👩‍🏫👂', s: '上課的時候，我們要坐端正，並（　　）聽老師講課。', a: '專心', o: ['專心', '發呆', '聊天', '睡覺'], x: '上課要「專心」聽講！' },
+      { e: '🎨👏', s: '妹妹非常努力畫畫，最後畫出了一幅（　　）的作品。', a: '精彩', o: ['精彩', '骯髒', '危險', '寒冷'], x: '努力創作就能完成「精彩」的作品！' },
+      { e: '🏥👩‍⚕️', s: '如果發燒不舒服，爸爸媽媽會帶我去看（　　）。', a: '醫生', o: ['醫生', '機師', '畫家', '農夫'], x: '生病時要看「醫生」檢查！' },
+      { e: '🌳♻️', s: '把用完的膠樽放進（　　）箱，一起愛護地球。', a: '回收', o: ['回收', '冰箱', '書包', '鞋櫃'], x: '分類放進「回收」箱最環保！' },
+      { e: '⏰🌅', s: '早睡早起身體好，明天上學才不會（　　）。', a: '遲到', o: ['遲到', '準時', '開心', '聰明'], x: '早睡早起就不會「遲到」！' },
+      { e: '🧹🏠', s: '週末的時候，我會幫忙把地上的玩具（　　）回箱子裡。', a: '放回', o: ['放回', '踢走', '藏起', '踩壞'], x: '玩完玩具要自己「放回」原位！' },
+      { e: '☁️☔', s: '天上佈滿烏雲，看來很快就要（　　）了，記得帶雨傘！', a: '下雨', o: ['下雨', '出太陽', '下雪', '打球'], x: '烏雲密佈代表快要「下雨」了！' },
+      { e: '🐶🦴', s: '小狗看到主人回家，開心地搖著（　　）跑過來迎接。', a: '尾巴', o: ['尾巴', '翅膀', '魚鰭', '樹枝'], x: '小狗開心時會搖「尾巴」！' }
+    ];
+
+    // 20 Complete 4-Step Story Sequences (Evangel College Interview Signature Task!)
+    const ZH_SEQUENCING = [
+      { t: '種花小故事：哪一步是「第一步（最先做）」？', s: ['🌱 放種子進泥土', '💧 每天澆水曬太陽', '🌿 長出綠色的芽', '🌻 開出美麗的花'], idx: 0, x: '種花要先「放種子進泥土」！' },
+      { t: '刷牙好習慣：擠好牙膏後，「下一步」要做什麼？', s: ['🪥 擠牙膏在牙刷上', '😁 上下左右刷乾淨牙齒', '💧 用清水漱口吐出來', '✨ 擦乾嘴巴微笑'], idx: 1, x: '擠好牙膏後要「上下左右刷乾淨牙齒」！' },
+      { t: '準備上學：以下四件事，哪一件應該「最後」做？', s: ['⏰ 早上起床刷牙洗面', '👗 換上整齊的校服', '🥛 吃營養早餐', '🎒 背起書包出門上學'], idx: 3, x: '最後才「背起書包出門上學」！' },
+      { t: '洗手步驟：雙手搓完肥皂泡泡後，接下來要做什麼？', s: ['💧 先用水弄濕雙手', '🧼 搽梘液搓出泡泡', '🚿 用清水沖乾淨泡泡', '🧻 用毛巾擦乾雙手'], idx: 2, x: '搓完泡泡後要「用清水沖乾淨泡泡」！' },
+      { t: '做三文治：夾好芝士和火腿後，最後一步是？', s: ['🧼 先洗乾淨雙手', '🍞 放一片麵包在碟上', '🧀 夾入芝士和火腿', '🥪 蓋上另一片麵包享用'], idx: 3, x: '最後「蓋上另一片麵包享用」！' },
+      { t: '蝴蝶的成長：毛毛蟲長大後，變成蝴蝶前會先變成什麼？', s: ['🥚 葉子上的小小蟲卵', '🐛 孵化出愛吃葉的毛毛蟲', '🟤 結成繭變成蛹', '🦋 破繭飛出美麗蝴蝶'], idx: 2, x: '毛毛蟲要先「結成繭變成蛹」，再變成蝴蝶！' },
+      { t: '去圖書館借書：挑好喜歡的書後，下一步是？', s: ['🤫 輕步走進圖書館', '📚 在書架挑選故事書', '💳 到櫃枱拍圖書證借書', '🎒 把書放進書包帶回家'], idx: 2, x: '挑好書後要「到櫃枱拍圖書證借書」！' },
+      { t: '過馬路安全：走到斑馬線前，第一步應該做什麼？', s: ['🛑 先在行人路邊停步', '🚦 看交通燈等綠公仔亮起', '👀 左右看清沒有車駛近', '🚶‍♀️ 牽著大人手快步過馬路'], idx: 0, x: '第一步要「先在行人路邊停步」！' },
+      { t: '乘搭港鐵：拍完八達通入閘後，下一步是？', s: ['💳 準備好八達通卡', '🚪 拍卡通過入閘機', '🟡 在黃線後排隊候車', '🚇 先讓乘客落車再上車'], idx: 2, x: '入閘後要「在黃線後排隊候車」！' },
+      { t: '慶祝生日：點燃蠟燭後，接下來應該做什麼？', s: ['🎂 把生日蛋糕放上枱', '🕯️ 插好並點燃蠟燭', '🎶 唱生日歌並許願吹蠟燭', '🍰 切蛋糕與大家一起分享'], idx: 2, x: '點燃蠟燭後要「唱生日歌並許願吹蠟燭」！' },
+      { t: '下雨天出門：出門看到天空下大雨，應該先做什麼？', s: ['🌧️ 望出窗外見到大雨', '🧥 穿好雨衣拿好雨傘', '☂️ 走到戶外打開雨傘', '🏫 到校後把雨傘放進傘架'], idx: 1, x: '看到下雨要「穿好雨衣拿好雨傘」！' },
+      { t: '收拾書包：做完功課後，最後一步是？', s: ['✏️ 專心完成所有功課', '📋 對照時間表檢查書本', '📚 把課本鉛筆盒放進書包', '🤐 拉好拉鏈放整齊'], idx: 3, x: '最後要「拉好拉鏈放整齊」！' },
+      { t: '超級市場購物：把水果放進購物車後，離開前必須做什麼？', s: ['🛒 推著購物車進超市', '🍎 挑選新鮮蘋果放進車', '💵 到收銀處排隊付款', '🛍️ 用環保袋提著食物回家'], idx: 2, x: '離開超市前必須「到收銀處排隊付款」！' },
+      { t: '洗蘋果吃：從雪櫃拿出蘋果後，吃之前一定要做什麼？', s: ['❄️ 從雪櫃取出蘋果', '💧 用流動清水徹底洗淨', '🔪 請大人幫忙切開蘋果', '😋 開心品嚐香甜蘋果'], idx: 1, x: '吃水果前一定要「用流動清水徹底洗淨」！' },
+      { t: '跌倒受傷了：在公園不小心擦傷膝蓋，洗淨傷口後要做什麼？', s: ['😢 不小心跌倒擦傷了', '💧 先用清水洗淨傷口', '🩹 消毒並貼上膠布保護', '😊 休息一會再小心玩耍'], idx: 2, x: '洗淨傷口後要「消毒並貼上膠布保護」！' },
+      { t: '寄一封信：寫好信放進信封後，投進郵筒前還需要貼什麼？', s: ['✉️ 用心寫好一張問候卡', '📩 放進信封寫上地址', '📮 貼上郵票放進郵筒', '📬 郵差叔叔派送到朋友家'], idx: 2, x: '寄信前要「貼上郵票放進郵筒」！' },
+      { t: '烤曲奇餅：把麵團壓成星星形狀後，下一步是？', s: ['🥣 混合麵粉牛油和雞蛋', '⭐ 用模具壓出星星形狀', '🔥 放進焗爐烤熟曲奇', '🍪 放涼後香噴噴享用'], idx: 2, x: '壓好形狀後要「放進焗爐烤熟曲奇」！' },
+      { t: '睡前好習慣：洗完溫暖的澡後，上床前通常會做什麼？', s: ['🛁 洗一個舒服的熱水澡', '👕 換上乾淨的睡衣', '📖 聽爸爸媽媽講睡前故事', '🌙 關燈蓋好被子安睡'], idx: 2, x: '換好睡衣後「聽爸爸媽媽講睡前故事」，再開開心心睡覺！' },
+      { t: '借玩具玩：想借同學的積木玩，第一步應該做什麼？', s: ['🙋‍♀️ 禮貌詢問「可以借我玩嗎？」', '🤝 得到同意後開心地玩', '🧹 玩完後把積木收拾整齊', '🙏 歸還同學並說聲多謝'], idx: 0, x: '借別人東西要先「禮貌詢問」！' },
+      { t: '生病看醫生：醫生檢查完開了藥，回家後要做什麼？', s: ['🤒 覺得頭痛發燒告訴媽媽', '🏥 去診所請醫生檢查', '💊 按時吃藥並多喝溫水', '💪 多休息很快恢復健康'], idx: 2, x: '看醫生拿藥後要「按時吃藥並多喝溫水」！' }
+    ];
+
+    // 26 Evangel College Character, Manners & HK Common Sense Scenarios
+    const ZH_SCENARIOS = [
+      { e: '🧸👧👦', t: '品德情景：小息時你和好朋友都想玩同一隻熊仔，應該怎麼辦？', a: '大家輪流玩，或者一起分享玩', o: ['大家輪流玩，或者一起分享玩', '用力搶過來自己玩', '大哭大叫發脾氣', '把玩具丟在地上'], x: '學會分享與輪流玩，才是懂事的好朋友！' },
+      { e: '🛍️😢', t: '安全常識：在商場和爸爸媽媽走散了，應該找誰幫忙？', a: '留在原地找穿制服的保安或店員幫忙', o: ['留在原地找穿制服的保安或店員幫忙', '跟隨陌生人離開商場', '自己跑到馬路上找', '躲起來不說話'], x: '走散時要留在安全地方，找穿制服的職員聯絡父母！' },
+      { e: '🤒🤧', t: '衛生禮儀：打噴嚏或咳嗽時，有禮貌又衛生的做法是？', a: '用紙巾掩蓋口鼻，之後洗手', o: ['用紙巾掩蓋口鼻，之後洗手', '對著同學打噴嚏', '擦在衣服上', '什麼都不做'], x: '用紙巾掩蓋口鼻並洗手最衛生！' },
+      { e: '🎨💦', t: '誠實承擔：不小心打翻水杯弄濕同學的畫紙，應該怎樣做？', a: '馬上說對不起，並一起用紙巾抹乾', o: ['馬上說對不起，並一起用紙巾抹乾', '靜靜走開假裝不知道', '怪責同學放得不好', '笑著跑掉'], x: '勇於承認錯誤並主動幫忙，老師一定讚賞你！' },
+      { e: '🚪🍭', t: '防騙安全：陌生人在公園拿糖果叫你跟他去看小狗，應該怎樣做？', a: '堅決拒絕並馬上回到爸爸媽媽身邊', o: ['堅決拒絕並馬上回到爸爸媽媽身邊', '接過糖果跟他走', '上他的私家車', '不告訴父母自己去'], x: '絕不可收陌生人的食物或跟陌生人離開！' },
+      { e: '🔥🏢', t: '防火安全：如果家裡聞到燒焦味並響起火警鐘，應該怎樣逃生？', a: '跟大人走樓梯離開，不可搭升降機', o: ['跟大人走樓梯離開，不可搭升降機', '馬上乘搭升降機', '躲在床底下不動', '先收拾所有玩具'], x: '發生火警時絕對不可乘搭升降機，要走樓梯！' },
+      { e: '🔌💦', t: '家居安全：剛洗完手雙手濕漉漉，可以去摸電掣插頭嗎？', a: '不可以，要先抹乾雙手免得觸電', o: ['不可以，要先抹乾雙手免得觸電', '可以，沒關係', '用水潑向電掣', '拿鐵叉插進去'], x: '濕手摸電掣非常危險，會觸電！' },
+      { e: '🚇🎒', t: '港鐵禮儀：乘搭港鐵時車廂很擠迫，背著大書包應該怎樣做？', a: '把書包除下來手提，避免撞到別人', o: ['把書包除下來手提，避免撞到別人', '在車廂裡跑來跑去', '大聲播放手機影片', '踩在座位上'], x: '手提書包能體貼身邊乘客，非常有公德心！' },
+      { e: '🍽️🍚', t: '餐桌禮儀：吃飯時有很多自己不愛吃的青菜，應該怎樣做？', a: '嘗試吃一點，不偏食也不浪費食物', o: ['嘗試吃一點，不偏食也不浪費食物', '把菜全倒在地上', '大發脾氣不吃飯', '偷偷丟進垃圾桶'], x: '珍惜食物、均衡飲食才會健康長大！' },
+      { e: '🧩😤', t: '抗逆力面試題：砌一幅很難的拼圖一直失敗，你會怎樣做？', a: '深呼吸冷靜再試，或請教老師提示', o: ['深呼吸冷靜再試，或請教老師提示', '把拼圖全部撕爛', '大哭放棄永遠不玩', '發脾氣推倒桌子'], x: '播道非常重視堅持與解難能力，遇到困難不輕言放棄！' },
+      { e: '💰🔍', t: '誠實美德：在學校走廊撿到一個不屬於自己的 5 元硬幣，應該？', a: '交給老師或校務處找失主', o: ['交給老師或校務處找失主', '放進自己口袋買糖', '丟進草叢裡', '假裝是自己的'], x: '拾金不昧、交給老師是最誠實的好孩子！' },
+      { e: '🗣️👵', t: '家庭關愛：媽媽下班回到家看起來很累，你可以怎樣關心她？', a: '倒一杯溫水給媽媽並給她一個擁抱', o: ['倒一杯溫水給媽媽並給她一個擁抱', '吵著要她馬上帶你去買玩具', '把客廳弄得更亂', '不理會她'], x: '懂得體貼父母的孩子最有愛心！' },
+      { e: '🇭🇰🌸', t: '香港常識：香港特別行政區的區旗上有什麼花？', a: '洋紫荊花', o: ['洋紫荊花', '太陽花', '玫瑰花', '鬱金香'], x: '香港區旗上的白色五瓣花是「洋紫荊」！' },
+      { e: '🇭🇰🚇', t: '香港生活常識：搭巴士和港鐵時，香港人最常用哪張卡付車費？', a: '八達通卡', o: ['八達通卡', '圖書證', '生日卡', '貼紙卡'], x: '香港搭公共交通工具最常用「八達通」！' },
+      { e: '🌳♻️', t: '環保常識：香港路邊的三色回收箱，黃色箱是回收什麼的？', a: '金屬鋁罐', o: ['金屬鋁罐', '廢紙', '塑膠樽', '廚餘'], x: '藍廢紙、黃鋁罐、啡膠樽！' },
+      { e: '📄♻️', t: '環保常識：三色回收箱中，藍色箱是用來回收什麼的？', a: '廢紙', o: ['廢紙', '塑膠樽', '金屬罐', '玻璃樽'], x: '口訣：藍廢紙、黃鋁罐、啡膠樽！' },
+      { e: '🧴♻️', t: '環保常識：喝完的膠水樽沖洗乾淨後，應放進哪種顏色的回收箱？', a: '啡色膠樽回收箱', o: ['啡色膠樽回收箱', '藍色廢紙箱', '黃色鋁罐箱', '紅色郵筒'], x: '膠樽要放進「啡色」回收箱！' },
+      { e: '🌧️⛈️', t: '香港天氣常識：天文台發出「黑色暴雨警告」時，小朋友還需要上學嗎？', a: '不需要，要留在安全地方停課', o: ['不需要，要留在安全地方停課', '照常去海灘游泳', '去公園放風箏', '跑出馬路玩水'], x: '紅雨及黑雨時幼稚園和小學都會停課，安全最重要！' },
+      { e: '🦷🍬', t: '健康常識：怎樣才能保護牙齒不蛀牙？', a: '早晚刷牙、少吃甜食並定期檢查', o: ['早晚刷牙、少吃甜食並定期檢查', '睡前吃很多糖果不刷牙', '一星期才刷一次牙', '只喝汽水不喝白開水'], x: '早晚正確刷牙能預防蛀牙！' },
+      { e: '📚🤝', t: '面試小組合作：老師叫 3 位小朋友一起用積木搭城堡，最棒的做法是？', a: '一起商量分工合作，互相幫忙', o: ['一起商量分工合作，互相幫忙', '搶走全部積木自己搭', '推倒別人的積木', '坐在一旁完全不參與'], x: '小組面試最看重合作精神與溝通禮貌！' }
+    ];
+
+    const STICKERS = [
+      { emoji: '🦄', name: '獨角獸小馬' }, { emoji: '👑', name: '聰明小公主' }, { emoji: '🦋', name: '彩虹蝴蝶' }, { emoji: '🌈', name: '幸運彩虹' },
+      { emoji: '🧁', name: '草莓蛋糕' }, { emoji: '🐬', name: '快樂海豚' }, { emoji: '🐼', name: '乖巧熊貓' }, { emoji: '🎀', name: '粉紅蝴蝶結' },
+      { emoji: '🌸', name: '櫻花仙子' }, { emoji: '🧸', name: '抱抱小熊' }, { emoji: '🚀', name: '太空探險家' }, { emoji: '🎨', name: '小小畫家' },
+      { emoji: '🎻', name: '音樂小天才' }, { emoji: '🦉', name: '智慧貓頭鷹' }, { emoji: '🦊', name: '機靈小狐狸' }, { emoji: '🐰', name: '跳跳小兔' },
+      { emoji: '🌻', name: '陽光向日葵' }, { emoji: '🍓', name: '甜蜜士多啤梨' }, { emoji: '🏰', name: '夢幻城堡' }, { emoji: '⭐', name: '閃亮金星' },
+      { emoji: '📖', name: '閱讀小博士' }, { emoji: '🏅', name: '數學小金牌' }, { emoji: '🎓', name: '播道準小一' }, { emoji: '🏆', name: '面試大冠軍' }
+    ];
+
+    // ==================== STATE ====================
+    const STORAGE_KEY = 'hk_p1_evangel_mega_v3';
+    const DEFAULT_STATE = {
+      stars: 0,
+      soundOn: true,
+      settings: {
+        phonicsSpeed: 0.62,
+        zhMode: 'parent',
+        zhVoiceName: 'auto',
+        enVoiceName: 'auto',
+        difficulty: 'evangel',
+        roundSize: 15,
+        autoRead: true
+      },
+      stats: {
+        english: { correct: 0, total: 0 },
+        math: { correct: 0, total: 0 },
+        chinese: { correct: 0, total: 0 }
+      },
+      customWords: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const p = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...p,
+          settings: { ...DEFAULT_STATE.settings, ...(p.settings || {}) },
+          stats: {
+            english: { ...DEFAULT_STATE.stats.english, ...(p.stats?.english || {}) },
+            math: { ...DEFAULT_STATE.stats.math, ...(p.stats?.math || {}) },
+            chinese: { ...DEFAULT_STATE.stats.chinese, ...(p.stats?.chinese || {}) }
+          },
+          customWords: Array.isArray(p.customWords) ? p.customWords : []
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      updateHeaderUI();
+    }
+
+    let state = loadState();
+    let currentMode = 'home';
+    let session = null;
+    let phonicsFamilyIdx = 0;
+    let phonicsWordIdx = 0;
+    let recentKeys = new Set(); // Avoid repeats across rounds!
+    let speechSeqToken = 0;     // Cancels any pending slow-blend speech queue cleanly
+
+    function getAllVocab() { return [...BASE_VOCAB, ...state.customWords]; }
+
+    // ==================== AUDIO & CLEAR SLOW PHONICS SPEECH ENGINE ====================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freqs, duration = 0.14, type = 'triangle', volume = 0.11) {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f, now + idx * 0.085);
+        gain.gain.setValueAtTime(volume, now + idx * 0.085);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.085 + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.085);
+        osc.stop(now + idx * 0.085 + duration + 0.02);
+      });
+    }
+
+    function playCorrectSound() { playTone([523.25, 659.25, 783.99], 0.18, 'triangle', 0.12); }
+    function playWrongSound() { playTone([270, 225], 0.13, 'sine', 0.09); }
+    function playTapSound() { playTone([620], 0.06, 'sine', 0.06); }
+    function playFanfare() { playTone([523.25, 659.25, 783.99, 1046.5], 0.24, 'triangle', 0.13); }
+
+    function scoreVoiceNaturalness(voice, targetLang) {
+      const name = (voice.name || '').toLowerCase();
+      const lang = (voice.lang || '').toLowerCase();
+      let score = 0;
+      if (lang === targetLang.toLowerCase()) score += 45;
+      else if (lang.startsWith(targetLang.slice(0, 2).toLowerCase())) score += 18;
+      else return -100;
+      if (/natural|neural|online|enhanced|premium|siri/i.test(name)) score += 60;
+      if (/sinji|sin-ji|hiugaai|hiumaan|tingting|meijia|xiaoxiao|google|samantha|serena|martha|karen|daniel|jenny|aria|libby|sonia/i.test(name)) score += 35;
+      if (/espeak|compact|festival|mbrola|eloquence|reed|sandy|grandma|grandpa|albert|fred/i.test(name)) score -= 85;
+      return score;
+    }
+
+    function pickBestVoice(langType) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      if (langType === 'en') {
+        if (state.settings.enVoiceName && state.settings.enVoiceName !== 'auto') {
+          const exact = voices.find(v => v.name === state.settings.enVoiceName);
+          if (exact) return exact;
+        }
+        const sorted = [...voices].sort((a, b) => scoreVoiceNaturalness(b, 'en-GB') - scoreVoiceNaturalness(a, 'en-GB'));
+        return scoreVoiceNaturalness(sorted[0], 'en-GB') > 0 ? sorted[0] : null;
+      }
+      const targetLang = state.settings.zhMode === 'zh-TW' ? 'zh-TW' : 'zh-HK';
+      if (state.settings.zhVoiceName && state.settings.zhVoiceName !== 'auto') {
+        const exact = voices.find(v => v.name === state.settings.zhVoiceName);
+        if (exact) return exact;
+      }
+      const sorted = [...voices].sort((a, b) => scoreVoiceNaturalness(b, targetLang) - scoreVoiceNaturalness(a, targetLang));
+      return scoreVoiceNaturalness(sorted[0], targetLang) > 0 ? sorted[0] : null;
+    }
+
+    function stopAllSpeech() {
+      speechSeqToken++;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function speakText(text, langType = 'en', forceSpeak = false, customRate = null) {
+      if (!state.soundOn || !('speechSynthesis' in window) || !text) return;
+      if (langType === 'zh' && state.settings.zhMode === 'parent' && !forceSpeak) return;
+      stopAllSpeech();
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        const voice = pickBestVoice(langType);
+        if (voice) { utter.voice = voice; utter.lang = voice.lang; }
+        else utter.lang = langType === 'en' ? 'en-GB' : (state.settings.zhMode === 'zh-TW' ? 'zh-TW' : 'zh-HK');
+        utter.pitch = 1.0;
+        const pSpeed = Number(state.settings.phonicsSpeed) || 0.62;
+        utter.rate = customRate !== null ? customRate : (langType === 'en' ? Math.min(0.78, pSpeed + 0.1) : 0.92);
+        window.speechSynthesis.speak(utter);
+      } catch {}
+    }
+
+    // Sequential, non-overlapping slow Phonics queue: speaks each step cleanly with clear pauses!
+    function speakSequenceEN(steps) {
+      if (!state.soundOn || !('speechSynthesis' in window) || !steps.length) return;
+      stopAllSpeech();
+      const myToken = speechSeqToken;
+      const voice = pickBestVoice('en');
+      const pSpeed = Number(state.settings.phonicsSpeed) || 0.62;
+
+      function runStep(i) {
+        if (myToken !== speechSeqToken || i >= steps.length) return;
+        const step = steps[i];
+        if (typeof step.onStart === 'function') step.onStart();
+        const utter = new SpeechSynthesisUtterance(step.text);
+        if (voice) { utter.voice = voice; utter.lang = voice.lang; }
+        else utter.lang = 'en-GB';
+        utter.pitch = 1.0;
+        utter.rate = step.rate || pSpeed;
+        let finished = false;
+        const next = () => {
+          if (finished || myToken !== speechSeqToken) return;
+          finished = true;
+          setTimeout(() => runStep(i + 1), step.pauseMs ?? 380);
+        };
+        utter.onend = next;
+        utter.onerror = next;
+        // Fallback safety timer in case a browser doesn't fire onend
+        setTimeout(next, 2600);
+        window.speechSynthesis.speak(utter);
+      }
+      runStep(0);
+    }
+
+    function speakPhoneme(chunk) {
+      playTapSound();
+      const info = PHONEME_GUIDE[chunk.toLowerCase()];
+      const text = info ? info.speak : chunk;
+      const pSpeed = Number(state.settings.phonicsSpeed) || 0.62;
+      speakText(text, 'en', true, Math.max(0.48, pSpeed - 0.04));
+    }
+
+    function setPhonicsSpeed(val) {
+      state.settings.phonicsSpeed = Number(val);
+      saveState();
+      if (currentMode === 'phonicsLab') renderPhonicsLab();
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      if (!state.soundOn) stopAllSpeech();
+      saveState();
+    }
+
+    // ==================== UTILITIES ====================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function pickRandom(arr, n) { return shuffle(arr).slice(0, n); }
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+    function launchConfetti(count = 18) {
+      const layer = document.getElementById('confetti-layer');
+      const emojis = ['⭐', '🌟', '🎉', '💖', '✨', '🌸', '🎈'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.position = 'absolute';
+        el.style.left = Math.random() * 100 + '%';
+        el.style.top = '-24px';
+        el.style.fontSize = (18 + Math.random() * 14) + 'px';
+        el.style.transition = `transform ${1.0 + Math.random() * 1.0}s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 1.5s ease`;
+        layer.appendChild(el);
+        requestAnimationFrame(() => {
+          el.style.transform = `translate(${(Math.random() - 0.5) * 140}px, ${window.innerHeight * (0.6 + Math.random() * 0.45)}px) rotate(${(Math.random() - 0.5) * 520}deg)`;
+          el.style.opacity = '0';
+        });
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    function makeNumericOptions(ans, min = 0, max = 25, prefix = '', suffix = '') {
+      const set = new Set([ans]);
+      const offsets = [-4, -3, -2, -1, 1, 2, 3, 4, 5];
+      let guard = 0;
+      while (set.size < 4 && guard < 60) {
+        guard++;
+        const cand = ans + offsets[Math.floor(Math.random() * offsets.length)];
+        if (cand >= min && cand <= max) set.add(cand);
+      }
+      while (set.size < 4) set.add(randInt(min, max));
+      return shuffle([...set]).map(n => ({ label: `${prefix}${n}${suffix}`, value: String(n) }));
+    }
+
+    // ==================== ENGLISH QUESTION GENERATORS ====================
+    function makeEnglishQuestion(subType) {
+      const isAdv = state.settings.difficulty === 'evangel';
+      const types = subType === 'mix'
+        ? (isAdv ? ['cvcBlend', 'cvcVowel', 'cvcEnd', 'rhyme', 'sentence', 'oddOneOut', 'interviewQA', 'vocab'] : ['cvcBlend', 'cvcVowel', 'vocab', 'sentence', 'interviewQA'])
+        : [subType];
+      const t = types[Math.floor(Math.random() * types.length)];
+
+      if (t === 'cvcBlend') {
+        const pool = isAdv ? ALL_PHONICS_WORDS : PURE_CVC_WORDS;
+        const picks = pickRandom(pool, 4);
+        const target = picks[0];
+        const steps = [
+          ...target.chunks.map(c => ({ text: (PHONEME_GUIDE[c] || { speak: c }).speak, pauseMs: 420 })),
+          { text: target.word, pauseMs: 200 }
+        ];
+        return {
+          subject: 'english',
+          badge: 'Phonics · Slow Blending',
+          promptTitle: 'Listen slowly to the sounds and pick the matching word!',
+          subHint: 'Tap each box below to hear each phonics sound slowly 🐢',
+          visualHtml: `
+            <div class="text-7xl py-1 select-none anim-float">${target.emoji}</div>
+            <div class="flex items-center justify-center gap-2.5 pt-2">
+              ${target.chunks.map(c => `<button type="button" onclick="speakPhoneme('${c}')" class="min-w-[48px] h-12 px-3 rounded-xl bg-[var(--background)] border-2 border-[var(--primary)] font-extrabold text-xl cursor-pointer hover:scale-105 transition">🔊</button>`).join('')}
+            </div>
+          `,
+          options: shuffle(picks).map(p => ({ label: p.word, value: p.word })),
+          answer: target.word,
+          speechSeq: steps,
+          speechText: target.word,
+          speechLang: 'en',
+          explain: `${target.chunks.join(' - ')} blends slowly into "${target.word}" ${target.emoji}!`
+        };
+      }
+
+      if (t === 'cvcVowel') {
+        const target = PURE_CVC_WORDS[Math.floor(Math.random() * PURE_CVC_WORDS.length)];
+        const vowel = target.chunks[1];
+        const opts = shuffle([vowel, ...pickRandom(['a', 'e', 'i', 'o', 'u'].filter(v => v !== vowel), 3)]);
+        return {
+          subject: 'english',
+          badge: 'Phonics · Middle Vowel',
+          promptTitle: `Listen slowly! Which middle vowel is in "${target.word}"?`,
+          visualHtml: `
+            <div class="text-7xl py-1 select-none anim-float">${target.emoji}</div>
+            <div class="inline-flex items-center gap-2 mt-2 text-3xl sm:text-4xl font-extrabold tracking-widest">
+              <span class="px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">${target.chunks[0]}</span>
+              <span class="px-3.5 py-2 rounded-xl border-2 border-dashed border-[var(--primary)] text-[var(--primary)]">_</span>
+              <span class="px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">${target.chunks[2]}</span>
+            </div>
+          `,
+          options: opts.map(v => ({ label: `${v}  (${PHONEME_GUIDE[v].ipa})`, value: v })),
+          answer: vowel,
+          speechSeq: [
+            { text: target.word, pauseMs: 450 },
+            { text: PHONEME_GUIDE[target.chunks[0]].speak, pauseMs: 360 },
+            { text: PHONEME_GUIDE[vowel].speak, pauseMs: 360 },
+            { text: PHONEME_GUIDE[target.chunks[2]].speak, pauseMs: 400 },
+            { text: target.word, pauseMs: 200 }
+          ],
+          speechText: target.word,
+          speechLang: 'en',
+          explain: `${target.chunks.join(' - ')} spells "${target.word}" ${target.emoji}!`
+        };
+      }
+
+      if (t === 'cvcEnd') {
+        const target = ALL_PHONICS_WORDS[Math.floor(Math.random() * ALL_PHONICS_WORDS.length)];
+        const askFirst = Math.random() > 0.5;
+        const missing = askFirst ? target.chunks[0] : target.chunks[target.chunks.length - 1];
+        const poolLetters = missing.length > 1 ? ['sh', 'ch', 'th', 'ck'] : ['b', 'c', 'd', 'f', 'g', 'h', 'l', 'm', 'n', 'p', 'r', 's', 't', 'w', 'x'];
+        const distractors = pickRandom(poolLetters.filter(x => x !== missing), 3);
+        const opts = shuffle([missing, ...distractors]);
+        return {
+          subject: 'english',
+          badge: askFirst ? 'Phonics · Beginning Sound' : 'Phonics · Ending Sound',
+          promptTitle: askFirst ? 'Listen carefully! Which sound does this word START with?' : 'Listen carefully! Which sound does this word END with?',
+          visualHtml: `
+            <div class="text-7xl py-1 select-none anim-float">${target.emoji}</div>
+            <div class="inline-flex items-center gap-2 mt-2 text-3xl sm:text-4xl font-extrabold">
+              ${target.chunks.map((c, idx) => {
+                const hide = (askFirst && idx === 0) || (!askFirst && idx === target.chunks.length - 1);
+                return hide
+                  ? `<span class="px-3.5 py-2 rounded-xl border-2 border-dashed border-[var(--primary)] text-[var(--primary)]">?</span>`
+                  : `<span class="px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">${c}</span>`;
+              }).join('')}
+            </div>
+          `,
+          options: opts.map(x => ({ label: x, value: x })),
+          answer: missing,
+          speechSeq: [{ text: target.word, pauseMs: 420 }, { text: target.word, pauseMs: 200 }],
+          speechText: target.word,
+          speechLang: 'en',
+          explain: `${target.chunks.join(' - ')} spells "${target.word}" ${target.emoji}!`
+        };
+      }
+
+      if (t === 'rhyme') {
+        // Dynamically pick any rhyme pair from our 14 word families -> 50+ rhyme pairs!
+        const validFams = PHONICS_FAMILIES.filter(f => !f.family.includes('/') && f.words.length >= 2);
+        const fam = validFams[Math.floor(Math.random() * validFams.length)];
+        const [base, match] = pickRandom(fam.words, 2);
+        const others = pickRandom(ALL_PHONICS_WORDS.filter(w => w.family !== fam.family), 3);
+        const opts = shuffle([match, ...others]).map(w => ({ label: `${w.word} ${w.emoji}`, value: w.word }));
+        return {
+          subject: 'english',
+          badge: 'Phonics · Rhyming Words',
+          promptTitle: `Which word rhymes with "${base.word}"?`,
+          subHint: `Rhyming words share the same ending sound (${fam.family})!`,
+          visualHtml: `<div class="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-[var(--background)] border-2 border-[var(--primary)] text-3xl font-extrabold">${base.emoji} ${base.word}</div>`,
+          options: opts,
+          answer: match.word,
+          speechSeq: [{ text: `Which word rhymes with`, pauseMs: 180 }, { text: base.word, pauseMs: 200 }],
+          speechText: `Which word rhymes with ${base.word}?`,
+          speechLang: 'en',
+          explain: `"${base.word}" and "${match.word}" both belong to the ${fam.family} family!`
+        };
+      }
+
+      if (t === 'oddOneOut') {
+        const item = EN_ODD_ONE_OUT[Math.floor(Math.random() * EN_ODD_ONE_OUT.length)];
+        return {
+          subject: 'english',
+          badge: 'Evangel Logic · Odd One Out',
+          promptTitle: 'Which one does NOT belong with the others?',
+          visualHtml: `<div class="text-5xl py-1 select-none">🔎🤔</div>`,
+          options: shuffle(item.items).map(x => ({ label: x, value: x, compactText: true })),
+          answer: item.a,
+          speechText: 'Look carefully at all four choices. Which one does not belong?',
+          speechLang: 'en',
+          explain: item.e
+        };
+      }
+
+      if (t === 'sentence') {
+        const s = EN_SENTENCES[Math.floor(Math.random() * EN_SENTENCES.length)];
+        return {
+          subject: 'english',
+          badge: 'English Sentence Reading',
+          promptTitle: s.q,
+          visualHtml: `
+            <div class="text-5xl py-1 select-none">${s.emoji}</div>
+            <div class="mt-2 px-4 py-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-base sm:text-xl font-bold leading-relaxed max-w-xl mx-auto">
+              “${s.s}”
+            </div>
+          `,
+          options: shuffle(s.o).map(o => ({ label: o, value: o, compactText: true })),
+          answer: s.a,
+          speechText: `${s.s} ${s.q}`,
+          speechLang: 'en',
+          explain: s.e
+        };
+      }
+
+      if (t === 'interviewQA') {
+        const qa = EN_INTERVIEW_QA[Math.floor(Math.random() * EN_INTERVIEW_QA.length)];
+        return {
+          subject: 'english',
+          badge: 'Evangel Interview Q&A',
+          promptTitle: qa.q,
+          visualHtml: `<div class="text-6xl py-1 select-none">${qa.emoji}</div>`,
+          options: shuffle(qa.o).map(o => ({ label: o, value: o, compactText: true })),
+          answer: qa.a,
+          speechText: qa.q,
+          speechLang: 'en',
+          explain: qa.e
+        };
+      }
+
+      // 100-word vocabulary bank!
+      const picks = pickRandom(getAllVocab(), 4);
+      const target = picks[0];
+      return {
+        subject: 'english',
+        badge: 'English Vocabulary',
+        promptTitle: 'What is this in English?',
+        visualHtml: `<div class="text-7xl py-2 select-none anim-float">${target.emoji}</div>`,
+        options: shuffle(picks).map(p => ({ label: p.en, value: p.en })),
+        answer: target.en,
+        speechText: `What is this?`,
+        speechLang: 'en',
+        explain: `${target.emoji} is "${target.en}" (${target.zh})!`
+      };
+    }
+
+    // ==================== 100% ENGLISH MATH GENERATORS (MASSIVE DYNAMIC + CURATED BANK!) ====================
+    function formatEnTime(h, m) {
+      const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+      if (m === 0) return `${h}:00 (${words[h]} o'clock)`;
+      if (m === 30) return `${h}:30 (half past ${words[h]})`;
+      return `${h}:15 (quarter past ${words[h]})`;
+    }
+
+    function makeMathQuestion(subType) {
+      const isAdv = state.settings.difficulty === 'evangel';
+      const types = subType === 'mix'
+        ? (isAdv ? ['addSub', 'threeNum', 'hkCoin', 'clock', 'clockVisualPick', 'pattern', 'wordProblem', 'missing', 'skipCount'] : ['addSub', 'hkCoin', 'clock', 'pattern', 'wordProblem'])
+        : [subType];
+      const t = types[Math.floor(Math.random() * types.length)];
+
+      if (t === 'hkCoin') {
+        const mode = randInt(0, isAdv ? 3 : 2);
+        if (mode === 0) {
+          const coins = [
+            { val: 0.5, label: '50 cents (50¢)' },
+            { val: 1, label: '$1 (One dollar)' },
+            { val: 2, label: '$2 (Two dollars)' },
+            { val: 5, label: '$5 (Five dollars)' },
+            { val: 10, label: '$10 (Ten dollars)' }
+          ];
+          const picks = pickRandom(coins, 4);
+          const target = picks[0];
+          return {
+            subject: 'math',
+            badge: 'Math · HK Coins',
+            promptTitle: 'Which Hong Kong coin is this?',
+            visualHtml: `<div class="py-2">${renderHKCoinSVG(target.val, 108)}</div>`,
+            options: shuffle(picks).map(c => ({ label: c.label, value: c.label, compactText: true })),
+            answer: target.label,
+            speechText: 'Which Hong Kong coin is this?',
+            speechLang: 'en',
+            explain: `This is the Hong Kong ${target.label} coin!`
+          };
+        }
+        if (mode === 1) {
+          // Dynamically generate 2-4 coin combinations (dozens of unique sums!)
+          const combos = [
+            [1, 1, 2], [2, 2, 1], [5, 1, 1], [5, 2], [5, 2, 1], [5, 2, 2], [5, 5], [5, 5, 1], [5, 5, 2],
+            [10, 1], [10, 2], [10, 2, 1], [10, 2, 2], [10, 5], [10, 5, 1], [10, 5, 2], [10, 5, 5],
+            [2, 2, 2, 1], [2, 2, 2, 2], [0.5, 0.5, 1], [0.5, 0.5, 2], [0.5, 0.5, 5], [0.5, 0.5, 10], [0.5, 0.5, 0.5, 0.5, 2]
+          ];
+          const coins = combos[Math.floor(Math.random() * combos.length)];
+          const total = Math.round(coins.reduce((a, b) => a + b, 0));
+          return {
+            subject: 'math',
+            badge: 'Math · Count HK Money',
+            promptTitle: 'Count the Hong Kong coins. How much money altogether?',
+            visualHtml: `${renderCoinsRow(coins, 72)}`,
+            options: makeNumericOptions(total, 1, 22, '$'),
+            answer: String(total),
+            speechText: 'Count the Hong Kong coins. How much money is there altogether?',
+            speechLang: 'en',
+            explain: `All the coins add up to $${total}!`
+          };
+        }
+        if (mode === 2) {
+          // Coin Exchange / Equivalence (Evangel College favorite!)
+          const ex = [
+            { q: 'How many $1 coins make one $5 coin?', coin: 1, target: 5, ans: 5, exp: 'Five $1 coins equal $5!' },
+            { q: 'How many $2 coins make one $10 coin?', coin: 2, target: 10, ans: 5, exp: '2 + 2 + 2 + 2 + 2 = $10, so five $2 coins!' },
+            { q: 'How many $5 coins make $10?', coin: 5, target: 10, ans: 2, exp: '$5 + $5 = $10, so two $5 coins!' },
+            { q: 'How many 50¢ coins make $1?', coin: 0.5, target: 1, ans: 2, exp: 'Two 50¢ coins make $1!' },
+            { q: 'How many 50¢ coins make $2?', coin: 0.5, target: 2, ans: 4, exp: 'Four 50¢ coins make $2!' },
+            { q: 'How many $2 coins make $6?', coin: 2, target: 6, ans: 3, exp: '$2 + $2 + $2 = $6, so three $2 coins!' },
+            { q: 'How many $2 coins make $8?', coin: 2, target: 8, ans: 4, exp: 'Four $2 coins equal $8!' },
+            { q: 'How many $5 coins make $15?', coin: 5, target: 15, ans: 3, exp: '$5 + $5 + $5 = $15, so three $5 coins!' }
+          ];
+          const item = ex[Math.floor(Math.random() * ex.length)];
+          return {
+            subject: 'math',
+            badge: 'Math · Coin Exchange',
+            promptTitle: item.q,
+            visualHtml: `<div class="flex items-center justify-center gap-4 py-2">${renderHKCoinSVG(item.coin, 74)}<span class="text-2xl font-extrabold">× ? =</span><span class="text-3xl font-extrabold text-[var(--primary)]">$${item.target}</span></div>`,
+            options: makeNumericOptions(item.ans, 1, 10, '', ' coins'),
+            answer: String(item.ans),
+            speechText: item.q,
+            speechLang: 'en',
+            explain: item.exp
+          };
+        }
+        // Shopping & Change (16 items!)
+        const shops = [
+          { item: '🍎 Apple', cost: 4, pay: 10 }, { item: '🧁 Cupcake', cost: 7, pay: 10 },
+          { item: '✏️ Pencil', cost: 3, pay: 5 }, { item: '🥛 Milk', cost: 6, pay: 10 },
+          { item: '🎈 Balloon', cost: 2, pay: 5 }, { item: '🥪 Sandwich', cost: 8, pay: 10 },
+          { item: '🍓 Berry pack', cost: 9, pay: 10 }, { item: '📏 Ruler', cost: 4, pay: 5 },
+          { item: '📖 Storybook', cost: 12, pay: 15 }, { item: '🖍️ Crayons', cost: 11, pay: 15 },
+          { item: '🍦 Ice Cream', cost: 7, pay: 10 }, { item: '🍌 Banana', cost: 3, pay: 10 },
+          { item: '🧸 Mini Bear', cost: 14, pay: 20 }, { item: '🎨 Paint Set', cost: 13, pay: 20 }
+        ];
+        const s = shops[Math.floor(Math.random() * shops.length)];
+        const change = s.pay - s.cost;
+        const payCoins = s.pay === 15 ? [10, 5] : (s.pay === 20 ? [10, 10] : [s.pay]);
+        return {
+          subject: 'math',
+          badge: 'Math · Shopping & Change',
+          promptTitle: `${s.item} costs $${s.cost}. You pay $${s.pay}. How much change do you get?`,
+          visualHtml: `
+            <div class="flex flex-wrap items-center justify-center gap-4 py-2">
+              <div class="px-4 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-lg font-bold">${s.item} = $${s.cost}</div>
+              <div class="flex items-center gap-1.5"><span class="text-xs font-semibold text-[var(--muted-foreground)]">Pay:</span>${payCoins.map(c => renderHKCoinSVG(c, 62)).join('')}</div>
+            </div>
+          `,
+          options: makeNumericOptions(change, 1, 12, '$'),
+          answer: String(change),
+          speechText: `${s.item.replace(/^[^\w]+/, '')} costs ${s.cost} dollars. You pay ${s.pay} dollars. How much change do you get?`,
+          speechLang: 'en',
+          explain: `$${s.pay} − $${s.cost} = $${change} change!`
+        };
+      }
+
+      if (t === 'clockVisualPick') {
+        const h = randInt(1, 12);
+        const m = Math.random() > 0.45 ? 30 : 0;
+        const targetKey = `${h}:${m}`;
+        const label = formatEnTime(h, m);
+        const clocks = [{ h, m, key: targetKey }];
+        while (clocks.length < 4) {
+          const rh = randInt(1, 12);
+          const rm = Math.random() > 0.5 ? 30 : 0;
+          const k = `${rh}:${rm}`;
+          if (!clocks.some(c => c.key === k)) clocks.push({ h: rh, m: rm, key: k });
+        }
+        return {
+          subject: 'math',
+          badge: 'Math · Find the Clock',
+          promptTitle: `Which clock shows ${label}?`,
+          visualHtml: `<div class="inline-flex px-5 py-2.5 rounded-2xl bg-[var(--background)] border-2 border-[var(--primary)] text-2xl font-extrabold">${label}</div>`,
+          options: shuffle(clocks).map(c => ({ label: renderClockSVG(c.h, c.m, 102), value: c.key, isVisual: true })),
+          answer: targetKey,
+          speechText: `Which clock shows ${m === 0 ? h + ' o\'clock' : 'half past ' + h}?`,
+          speechLang: 'en',
+          explain: `That clock shows ${label}!`
+        };
+      }
+
+      if (t === 'clock') {
+        const h = randInt(1, 12);
+        const roll = Math.random();
+        const m = isAdv ? (roll < 0.45 ? 0 : (roll < 0.85 ? 30 : 15)) : (roll < 0.55 ? 0 : 30);
+        const askElapsed = isAdv && m === 0 && Math.random() > 0.58;
+
+        if (askElapsed) {
+          const isLater = Math.random() > 0.3;
+          const delta = randInt(1, 2);
+          const newH = isLater ? (((h - 1 + delta) % 12) + 1) : (((h - 1 - delta + 12) % 12) + 1);
+          const ansStr = formatEnTime(newH, 0);
+          const dHours = shuffle([1,2,3,4,5,6,7,8,9,10,11,12].filter(x => x !== newH)).slice(0, 3);
+          return {
+            subject: 'math',
+            badge: 'Math · Elapsed Time',
+            promptTitle: `It is ${h}:00 now. What time ${isLater ? `will it be ${delta} hour${delta > 1 ? 's' : ''} LATER` : `was it ${delta} hour${delta > 1 ? 's' : ''} EARLIER`}?`,
+            visualHtml: `<div class="py-1">${renderClockSVG(h, 0, 148)}</div>`,
+            options: shuffle([newH, ...dHours]).map(x => ({ label: formatEnTime(x, 0), value: formatEnTime(x, 0), compactText: true })),
+            answer: ansStr,
+            speechText: `Look at the clock. It is ${h} o'clock now. What time ${isLater ? `will it be ${delta} hour${delta > 1 ? 's' : ''} later` : `was it ${delta} hour${delta > 1 ? 's' : ''} earlier`}?`,
+            speechLang: 'en',
+            explain: `${h}:00 ${isLater ? '+' : '−'} ${delta} hour${delta > 1 ? 's' : ''} = ${ansStr}!`
+          };
+        }
+
+        const ansStr = formatEnTime(h, m);
+        const set = new Set([ansStr]);
+        while (set.size < 4) {
+          const rh = randInt(1, 12);
+          const rm = m === 15 ? [0, 15, 30][randInt(0, 2)] : (Math.random() > 0.5 ? 30 : 0);
+          set.add(formatEnTime(rh, rm));
+        }
+        return {
+          subject: 'math',
+          badge: 'Math · Telling Time',
+          promptTitle: 'What time does the clock show?',
+          subHint: 'Short Red Hand = Hour · Long Blue Hand = Minute',
+          visualHtml: `<div class="py-1">${renderClockSVG(h, m, 152)}</div>`,
+          options: shuffle([...set]).map(x => ({ label: x, value: x, compactText: true })),
+          answer: ansStr,
+          speechText: 'Look carefully at the hands. What time does the clock show?',
+          speechLang: 'en',
+          explain: `The clock shows ${ansStr}!`
+        };
+      }
+
+      if (t === 'threeNum') {
+        const a = randInt(3, 9);
+        const b = randInt(2, 7);
+        const isMixed = Math.random() > 0.5;
+        const c = isMixed ? randInt(1, Math.min(6, a + b - 2)) : randInt(2, 6);
+        const ans = isMixed ? a + b - c : a + b + c;
+        const expr = isMixed ? `${a} + ${b} − ${c}` : `${a} + ${b} + ${c}`;
+        return {
+          subject: 'math',
+          badge: 'Math · 2-Step Calculation',
+          promptTitle: `Calculate carefully: ${expr} = ?`,
+          visualHtml: `<div class="inline-flex px-6 py-4 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-3xl sm:text-4xl font-extrabold tabular-nums">${expr} = ?</div>`,
+          options: makeNumericOptions(ans, 1, 24),
+          answer: String(ans),
+          speechText: isMixed ? `What is ${a} plus ${b}, minus ${c}?` : `What is ${a} plus ${b}, plus ${c}?`,
+          speechLang: 'en',
+          explain: `${a} + ${b} = ${a + b}, then ${isMixed ? `− ${c}` : `+ ${c}`} = ${ans}!`
+        };
+      }
+
+      if (t === 'addSub') {
+        const isAdd = Math.random() > 0.45;
+        const icons = ['🍎', '⭐', '🍓', '🧁', '🦋', '🎈'];
+        const icon = icons[Math.floor(Math.random() * icons.length)];
+        if (isAdd) {
+          const a = randInt(isAdv ? 4 : 2, isAdv ? 12 : 7);
+          const b = randInt(2, isAdv ? 9 : 6);
+          const ans = a + b;
+          return {
+            subject: 'math',
+            badge: 'Math · Addition',
+            promptTitle: `What is ${a} + ${b}?`,
+            visualHtml: `
+              <div class="flex flex-wrap items-center justify-center gap-3 py-2">
+                <div class="px-3 py-2 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xl max-w-[200px] leading-relaxed">${icon.repeat(a)}</div>
+                <span class="text-3xl font-extrabold text-[var(--primary)]">+</span>
+                <div class="px-3 py-2 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xl max-w-[200px] leading-relaxed">${icon.repeat(b)}</div>
+              </div>
+              <div class="text-2xl font-extrabold mt-1 tabular-nums">${a} + ${b} = ?</div>
+            `,
+            options: makeNumericOptions(ans, 2, 24),
+            answer: String(ans),
+            speechText: `What is ${a} plus ${b}?`,
+            speechLang: 'en',
+            explain: `${a} + ${b} = ${ans}!`
+          };
+        }
+        const a = randInt(isAdv ? 10 : 6, isAdv ? 20 : 12);
+        const b = randInt(2, a - 2);
+        const ans = a - b;
+        return {
+          subject: 'math',
+          badge: 'Math · Subtraction',
+          promptTitle: `What is ${a} − ${b}?`,
+          visualHtml: `
+            <div class="px-4 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xl leading-relaxed max-w-md mx-auto">
+              ${Array.from({ length: a }, (_, i) => i >= ans ? `<span class="opacity-30 line-through">${icon}</span>` : `<span>${icon}</span>`).join(' ')}
+            </div>
+            <div class="text-2xl font-extrabold mt-2 tabular-nums">${a} − ${b} = ?</div>
+          `,
+          options: makeNumericOptions(ans, 0, 20),
+          answer: String(ans),
+          speechText: `What is ${a} minus ${b}?`,
+          speechLang: 'en',
+          explain: `${a} − ${b} = ${ans}!`
+        };
+      }
+
+      if (t === 'missing') {
+        const isSub = isAdv && Math.random() > 0.5;
+        if (isSub) {
+          const start = randInt(9, 18);
+          const ans = randInt(2, start - 3);
+          const res = start - ans;
+          return {
+            subject: 'math',
+            badge: 'Math · Missing Number',
+            promptTitle: 'Find the missing number!',
+            visualHtml: `
+              <div class="flex items-center justify-center gap-3 py-4 text-3xl sm:text-4xl font-extrabold tabular-nums">
+                <span class="px-4 py-2 rounded-2xl bg-[var(--background)] border border-[var(--border)]">${start}</span>
+                <span class="text-[var(--primary)]">−</span>
+                <span class="px-4 py-2 rounded-2xl border-2 border-dashed border-[var(--primary)] text-[var(--primary)]">?</span>
+                <span>=</span>
+                <span class="px-4 py-2 rounded-2xl bg-[var(--background)] border border-[var(--border)]">${res}</span>
+              </div>
+            `,
+            options: makeNumericOptions(ans, 1, 16),
+            answer: String(ans),
+            speechText: `${start} minus what number equals ${res}?`,
+            speechLang: 'en',
+            explain: `${start} − ${ans} = ${res}!`
+          };
+        }
+        const total = randInt(8, 18);
+        const left = randInt(2, total - 2);
+        const ans = total - left;
+        return {
+          subject: 'math',
+          badge: 'Math · Number Bonds',
+          promptTitle: 'Find the missing number!',
+          visualHtml: `
+            <div class="flex items-center justify-center gap-3 py-4 text-3xl sm:text-4xl font-extrabold tabular-nums">
+              <span class="px-4 py-2 rounded-2xl bg-[var(--background)] border border-[var(--border)]">${left}</span>
+              <span class="text-[var(--primary)]">+</span>
+              <span class="px-4 py-2 rounded-2xl border-2 border-dashed border-[var(--primary)] text-[var(--primary)]">?</span>
+              <span>=</span>
+              <span class="px-4 py-2 rounded-2xl bg-[var(--background)] border border-[var(--border)]">${total}</span>
+            </div>
+          `,
+          options: makeNumericOptions(ans, 1, 16),
+          answer: String(ans),
+          speechText: `${left} plus what number equals ${total}?`,
+          speechLang: 'en',
+          explain: `${left} + ${ans} = ${total}!`
+        };
+      }
+
+      if (t === 'skipCount') {
+        const seqs = [
+          { arr: [2, 4, 6, 8], ans: 10, hint: 'Counting up by 2s!' },
+          { arr: [4, 6, 8, 10], ans: 12, hint: 'Counting up by 2s!' },
+          { arr: [1, 3, 5, 7], ans: 9, hint: 'Odd numbers (+2 each time)!' },
+          { arr: [3, 6, 9, 12], ans: 15, hint: 'Counting up by 3s!' },
+          { arr: [5, 10, 15], ans: 20, hint: 'Counting up by 5s!' },
+          { arr: [10, 20, 30], ans: 40, hint: 'Counting up by 10s!' },
+          { arr: [12, 10, 8, 6], ans: 4, hint: 'Counting backwards by 2s!' },
+          { arr: [20, 15, 10], ans: 5, hint: 'Counting backwards by 5s!' },
+          { arr: [1, 2, 4, 7], ans: 11, hint: 'Add 1, then +2, then +3, then +4!' },
+          { arr: [2, 5, 8, 11], ans: 14, hint: 'Add 3 each time!' }
+        ];
+        const s = seqs[Math.floor(Math.random() * seqs.length)];
+        return {
+          subject: 'math',
+          badge: 'Math · Number Pattern',
+          promptTitle: 'Find the number pattern! What comes next?',
+          visualHtml: `
+            <div class="flex flex-wrap items-center justify-center gap-2 py-3 text-2xl sm:text-3xl font-extrabold tabular-nums">
+              ${s.arr.map(n => `<span class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[var(--background)] border border-[var(--border)] inline-flex items-center justify-center">${n}</span>`).join('')}
+              <span class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 border-dashed border-[var(--primary)] text-[var(--primary)] inline-flex items-center justify-center">?</span>
+            </div>
+          `,
+          options: makeNumericOptions(s.ans, 0, Math.max(24, s.ans + 6)),
+          answer: String(s.ans),
+          speechText: `Find the pattern. ${s.arr.join(', ')}. What number comes next?`,
+          speechLang: 'en',
+          explain: `${s.hint} The next number is ${s.ans}!`
+        };
+      }
+
+      if (t === 'pattern') {
+        const pools = [['🍎', '🍌', '🍇', '🍓'], ['⭐', '🌙', '☀️', '🌈'], ['🔺', '🔵', '🟨', '🟩'], ['🐱', '🐶', '🐰', '🐼'], ['🌸', '🦋', '🍀', '🐝']];
+        const [A, B, C, D] = shuffle(pools[Math.floor(Math.random() * pools.length)]);
+        const templates = [
+          { seq: [A, B, A, B, A], ans: B },
+          { seq: [A, B, C, A, B], ans: C },
+          { seq: [A, A, B, A, A], ans: B },
+          { seq: [A, B, B, A, B], ans: B },
+          { seq: [A, B, A, C, A, B, A], ans: C },
+          { seq: [A, A, B, B, A, A], ans: B }
+        ];
+        const p = templates[Math.floor(Math.random() * templates.length)];
+        return {
+          subject: 'math',
+          badge: 'Math · Visual Logic',
+          promptTitle: 'Look at the pattern. Which picture comes next?',
+          visualHtml: `
+            <div class="flex flex-wrap items-center justify-center gap-2 py-3">
+              ${p.seq.map(x => `<span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--background)] border border-[var(--border)] inline-flex items-center justify-center text-2xl">${x}</span>`).join('')}
+              <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl border-2 border-dashed border-[var(--primary)] text-[var(--primary)] inline-flex items-center justify-center text-2xl font-bold">?</span>
+            </div>
+          `,
+          options: shuffle([A, B, C, D]).map(x => ({ label: x, value: x, isEmoji: true })),
+          answer: p.ans,
+          speechText: 'Look carefully at the pattern. Which picture comes next?',
+          speechLang: 'en',
+          explain: `Following the pattern, the next one is ${p.ans}!`
+        };
+      }
+
+      // 32 Evangel Word Problems & Balance Logic!
+      const wp = EN_MATH_WORD_PROBLEMS[Math.floor(Math.random() * EN_MATH_WORD_PROBLEMS.length)];
+      return {
+        subject: 'math',
+        badge: 'Math · Problem Solving',
+        promptTitle: wp.q,
+        visualHtml: `<div class="text-6xl py-1 select-none">${wp.emoji}</div>`,
+        options: makeNumericOptions(wp.a, 1, Math.max(16, wp.a + 4)),
+        answer: String(wp.a),
+        speechText: wp.q,
+        speechLang: 'en',
+        explain: wp.e
+      };
+    }
+
+    // ==================== CHINESE & INTERVIEW COMMON SENSE GENERATORS ====================
+    function formatZhTime(h, m) {
+      const zhNums = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+      return m === 0 ? `${zhNums[h]}時正 (${h}:00)` : `${zhNums[h]}時半 (${h}:30)`;
+    }
+
+    function makeChineseQuestion(subType) {
+      const isAdv = state.settings.difficulty === 'evangel';
+      const types = subType === 'mix'
+        ? (isAdv ? ['pic2word', 'word2pic', 'opposite', 'measure', 'sentenceFill', 'zhCoin', 'zhClock', 'sequence', 'scenario'] : ['pic2word', 'opposite', 'measure', 'zhCoin', 'zhClock', 'sequence'])
+        : [subType];
+      const t = types[Math.floor(Math.random() * types.length)];
+
+      if (t === 'zhCoin') {
+        const mode = randInt(0, 2);
+        if (mode === 0) {
+          const items = [
+            { val: 0.5, label: '五毫 (50¢)', clue: '圖中這個銅色的香港硬幣是多少錢？' },
+            { val: 1, label: '一元 ($1)', clue: '圖中這是哪一個香港硬幣？' },
+            { val: 2, label: '二元 ($2)', clue: '波浪邊形的香港硬幣是多少元？' },
+            { val: 5, label: '五元 ($5)', clue: '厚身大圓形的香港硬幣是多少元？' },
+            { val: 10, label: '十元 ($10)', clue: '外銀內金的雙色硬幣是多少元？' }
+          ];
+          const picks = pickRandom(items, 4);
+          const target = picks[0];
+          return {
+            subject: 'chinese',
+            badge: '中文 · 認識香港硬幣',
+            promptTitle: target.clue,
+            visualHtml: `<div class="py-2">${renderHKCoinSVG(target.val, 108)}</div>`,
+            options: shuffle(picks).map(x => ({ label: x.label, value: x.label })),
+            answer: target.label,
+            speechText: target.clue,
+            speechLang: 'zh',
+            explain: `這是香港「${target.label}」硬幣！`
+          };
+        }
+        if (mode === 1) {
+          const cases = [
+            { coins: [5, 2, 1], q: '妹妹錢包裡有這些硬幣，一共有多少元？' },
+            { coins: [2, 2, 2], q: '三個二元硬幣，加起來一共有多少元？' },
+            { coins: [10, 2], q: '一個十元和一個二元，一共有多少元？' },
+            { coins: [10, 5], q: '一個十元和一個五元，一共有多少元？' },
+            { coins: [5, 5], q: '兩個五元硬幣，合起來等於多少元？' },
+            { coins: [5, 2, 2], q: '一個五元和兩個二元，一共有多少元？' },
+            { coins: [0.5, 0.5], q: '兩個五毫硬幣，合起來等於多少元？' },
+            { coins: [0.5, 0.5, 2], q: '兩個五毫和一個二元，一共有多少元？' },
+            { coins: [10, 2, 2, 1], q: '數一數這些香港硬幣，一共有多少元？' },
+            { coins: [5, 5, 2], q: '兩個五元和一個二元，一共有多少元？' }
+          ];
+          const c = cases[Math.floor(Math.random() * cases.length)];
+          const total = Math.round(c.coins.reduce((a, b) => a + b, 0));
+          return {
+            subject: 'chinese',
+            badge: '中文 · 香港硬幣計算',
+            promptTitle: c.q,
+            visualHtml: `${renderCoinsRow(c.coins, 72)}`,
+            options: makeNumericOptions(total, 1, 18, '', ' 元'),
+            answer: String(total),
+            speechText: c.q,
+            speechLang: 'zh',
+            explain: `這些香港硬幣合起來一共有 ${total} 元！`
+          };
+        }
+        // Shopping in Chinese!
+        const buys = [
+          { item: '🍎 一個蘋果', cost: 4, pay: 10 },
+          { item: '🥛 一盒牛奶', cost: 6, pay: 10 },
+          { item: '✏️ 一支鉛筆', cost: 3, pay: 5 },
+          { item: '🍞 一個麵包', cost: 7, pay: 10 },
+          { item: '🎈 一個氣球', cost: 2, pay: 5 },
+          { item: '📖 一本圖書', cost: 8, pay: 10 }
+        ];
+        const b = buys[Math.floor(Math.random() * buys.length)];
+        const change = b.pay - b.cost;
+        return {
+          subject: 'chinese',
+          badge: '中文 · 買東西找續',
+          promptTitle: `${b.item}賣 ${b.cost} 元，付了 ${b.pay} 元硬幣，應該找回多少元？`,
+          visualHtml: `<div class="flex flex-wrap items-center justify-center gap-4 py-2"><div class="px-4 py-2 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-lg font-bold">${b.item} = ${b.cost} 元</div><div>${renderHKCoinSVG(b.pay, 72)}</div></div>`,
+          options: makeNumericOptions(change, 1, 10, '', ' 元'),
+          answer: String(change),
+          speechText: `${b.item}賣${b.cost}元，付了${b.pay}元，應找回多少元？`,
+          speechLang: 'zh',
+          explain: `${b.pay} − ${b.cost} = ${change}，應該找回 ${change} 元！`
+        };
+      }
+
+      if (t === 'zhClock') {
+        const routines = [
+          { h: 7, m: 0, text: '早上七時正起床刷牙，時鐘顯示幾點？' },
+          { h: 7, m: 30, text: '早上七時半吃營養早餐，時鐘顯示幾點？' },
+          { h: 8, m: 0, text: '早上八時正坐校巴到學校，時鐘顯示幾點？' },
+          { h: 10, m: 30, text: '上午十時半小息吃茶點，時鐘顯示幾點？' },
+          { h: 12, m: 0, text: '中午十二時正吃午飯，時鐘顯示幾點？' },
+          { h: 12, m: 30, text: '中午十二時半午休看圖書，時鐘顯示幾點？' },
+          { h: 3, m: 0, text: '下午三時正放學回家，時鐘顯示幾點？' },
+          { h: 4, m: 30, text: '下午四時半去公園玩耍，時鐘顯示幾點？' },
+          { h: 6, m: 30, text: '傍晚六時半一家人吃晚飯，時鐘顯示幾點？' },
+          { h: 8, m: 0, text: '晚上八時正聽睡前故事，時鐘顯示幾點？' },
+          { h: 9, m: 0, text: '晚上九時正準時睡覺，時鐘顯示幾點？' },
+          { h: 9, m: 30, text: '星期六早上九時半學畫畫，時鐘顯示幾點？' }
+        ];
+        const r = routines[Math.floor(Math.random() * routines.length)];
+        const ans = formatZhTime(r.h, r.m);
+        const set = new Set([ans]);
+        while (set.size < 4) {
+          set.add(formatZhTime(randInt(1, 12), Math.random() > 0.5 ? 30 : 0));
+        }
+        return {
+          subject: 'chinese',
+          badge: '中文 · 認識時鐘與作息',
+          promptTitle: r.text,
+          subHint: '短針（紅）看小時，長針（藍）指著 12 是正點、指著 6 是半點',
+          visualHtml: `<div class="py-1">${renderClockSVG(r.h, r.m, 148)}</div>`,
+          options: shuffle([...set]).map(x => ({ label: x, value: x, compactText: true })),
+          answer: ans,
+          speechText: r.text,
+          speechLang: 'zh',
+          explain: `時鐘顯示的是「${ans}」！`
+        };
+      }
+
+      if (t === 'sequence') {
+        const seq = ZH_SEQUENCING[Math.floor(Math.random() * ZH_SEQUENCING.length)];
+        const ans = seq.s[seq.idx];
+        return {
+          subject: 'chinese',
+          badge: '面試必考 · 四格故事排序',
+          promptTitle: seq.t,
+          visualHtml: `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-xl mx-auto py-2 text-xs font-semibold">
+              ${[1, 2, 3, 4].map((num, i) => `
+                <div class="p-2.5 rounded-xl border ${i === seq.idx ? 'border-2 border-dashed border-[var(--primary)] bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--background)]'}">
+                  <div class="text-[var(--primary)] font-extrabold">第 ${num} 步</div>
+                  <div class="mt-1">${i === seq.idx ? '❓ 選這一步' : seq.s[i]}</div>
+                </div>
+              `).join('')}
+            </div>
+          `,
+          options: shuffle(seq.s).map(s => ({ label: s, value: s, compactText: true })),
+          answer: ans,
+          speechText: seq.t,
+          speechLang: 'zh',
+          explain: seq.x
+        };
+      }
+
+      if (t === 'scenario') {
+        const sc = ZH_SCENARIOS[Math.floor(Math.random() * ZH_SCENARIOS.length)];
+        return {
+          subject: 'chinese',
+          badge: '播道品德與香港常識',
+          promptTitle: sc.t,
+          visualHtml: `<div class="text-6xl py-1 select-none">${sc.e}</div>`,
+          options: shuffle(sc.o).map(o => ({ label: o, value: o, compactText: true })),
+          answer: sc.a,
+          speechText: sc.t,
+          speechLang: 'zh',
+          explain: sc.x
+        };
+      }
+
+      if (t === 'sentenceFill') {
+        const sf = ZH_SENTENCE_FILL[Math.floor(Math.random() * ZH_SENTENCE_FILL.length)];
+        return {
+          subject: 'chinese',
+          badge: '中文句子填空',
+          promptTitle: '選出最適合的詞語填在括號裡：',
+          visualHtml: `
+            <div class="text-5xl py-1 select-none">${sf.e}</div>
+            <div class="mt-2 px-4 py-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-base sm:text-xl font-bold leading-relaxed max-w-xl mx-auto">${sf.s}</div>
+          `,
+          options: shuffle(sf.o).map(o => ({ label: o, value: o })),
+          answer: sf.a,
+          speechText: sf.s.replace('（　　）', '什麼'),
+          speechLang: 'zh',
+          explain: sf.x
+        };
+      }
+
+      if (t === 'opposite') {
+        const item = ZH_OPPOSITES[Math.floor(Math.random() * ZH_OPPOSITES.length)];
+        return {
+          subject: 'chinese',
+          badge: '中文反義詞',
+          promptTitle: `「${item.w}」的相反詞是什麼？`,
+          visualHtml: `<div class="text-5xl py-2 select-none">${item.e}</div><div class="text-xl font-extrabold">「${item.w}」 ↔️ 「❓」</div>`,
+          options: shuffle(item.o).map(o => ({ label: o, value: o })),
+          answer: item.a,
+          speechText: `${item.w}的相反詞是什麼？`,
+          speechLang: 'zh',
+          explain: `「${item.w}」的相反詞是「${item.a}」！`
+        };
+      }
+
+      if (t === 'measure') {
+        const item = ZH_MEASURES[Math.floor(Math.random() * ZH_MEASURES.length)];
+        return {
+          subject: 'chinese',
+          badge: '中文量詞配對',
+          promptTitle: `請選出正確的量詞：一（　）${item.n}`,
+          visualHtml: `<div class="text-6xl py-1 select-none anim-float">${item.e}</div><div class="text-xl font-extrabold mt-1">一（❓）${item.n}</div>`,
+          options: shuffle(item.o).map(o => ({ label: o, value: o })),
+          answer: item.a,
+          speechText: `一什麼${item.n}？`,
+          speechLang: 'zh',
+          explain: `正確量詞是：一「${item.a}」${item.n}！`
+        };
+      }
+
+      if (t === 'word2pic') {
+        const picks = pickRandom(getAllVocab(), 4);
+        const target = picks[0];
+        return {
+          subject: 'chinese',
+          badge: '看中文字選圖案',
+          promptTitle: `哪一個圖案是「${target.zh}」？`,
+          visualHtml: `<div class="inline-flex px-8 py-4 rounded-2xl bg-[var(--background)] border-2 border-[var(--primary)] text-4xl font-extrabold tracking-widest">${target.zh}</div>`,
+          options: shuffle(picks).map(p => ({ label: p.emoji, value: p.zh, isEmoji: true })),
+          answer: target.zh,
+          speechText: `哪一個是${target.zh}？`,
+          speechLang: 'zh',
+          explain: `${target.emoji} 就是「${target.zh}」(${target.en})！`
+        };
+      }
+
+      const picks = pickRandom(getAllVocab(), 4);
+      const target = picks[0];
+      return {
+        subject: 'chinese',
+        badge: '看圖認中文字',
+        promptTitle: '圖中是什麼？請選出正確的中文詞語！',
+        visualHtml: `<div class="text-7xl py-2 select-none anim-float">${target.emoji}</div>`,
+        options: shuffle(picks).map(p => ({ label: p.zh, value: p.zh })),
+        answer: target.zh,
+        speechText: '圖中是什麼？請選出正確詞語',
+        speechLang: 'zh',
+        explain: `${target.emoji} 是「${target.zh}」(${target.en})！`
+      };
+    }
+
+    function buildRoundQuestions(mode, subMode = 'mix') {
+      const n = Number(state.settings.roundSize) || 15;
+      const list = [];
+      const roundKeys = new Set();
+      let attempts = 0;
+
+      if (recentKeys.size > 240) recentKeys.clear();
+
+      const evangelBlueprint = [
+        () => makeEnglishQuestion('cvcBlend'),
+        () => makeEnglishQuestion('sentence'),
+        () => makeMathQuestion('hkCoin'),
+        () => makeMathQuestion('clock'),
+        () => makeChineseQuestion('sequence'),
+        () => makeEnglishQuestion('cvcVowel'),
+        () => makeMathQuestion('wordProblem'),
+        () => makeChineseQuestion('zhCoin'),
+        () => makeChineseQuestion('zhClock'),
+        () => makeEnglishQuestion('oddOneOut'),
+        () => makeMathQuestion('skipCount'),
+        () => makeChineseQuestion('scenario'),
+        () => makeEnglishQuestion('rhyme'),
+        () => makeMathQuestion('clockVisualPick'),
+        () => makeChineseQuestion('sentenceFill'),
+        () => makeEnglishQuestion('interviewQA'),
+        () => makeMathQuestion('threeNum'),
+        () => makeChineseQuestion('opposite'),
+        () => makeChineseQuestion('measure'),
+        () => makeMathQuestion('missing')
+      ];
+
+      while (list.length < n && attempts < n * 10) {
+        attempts++;
+        let q;
+        if (mode === 'english') q = makeEnglishQuestion(subMode);
+        else if (mode === 'math') q = makeMathQuestion(subMode);
+        else if (mode === 'chinese') q = makeChineseQuestion(subMode);
+        else q = evangelBlueprint[list.length % evangelBlueprint.length]();
+
+        const key = `${q.badge}|${q.promptTitle}|${q.answer}`;
+        const fresh = !roundKeys.has(key) && (!recentKeys.has(key) || attempts > n * 4);
+        if (fresh || attempts > n * 7) {
+          roundKeys.add(key);
+          recentKeys.add(key);
+          list.push(q);
+        }
+      }
+      return list;
+    }
+
+    // ==================== RENDERING ====================
+    function updateHeaderUI() {
+      document.getElementById('total-stars-display').textContent = state.stars;
+      document.getElementById('btn-sound-toggle').textContent = state.soundOn ? '🔊' : '🔇';
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const active = btn.id === `tab-${currentMode}`;
+        btn.className = active
+          ? 'mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm'
+          : 'mode-tab shrink-0 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:opacity-90';
+      });
+    }
+
+    function selectMode(mode, subMode = 'mix') {
+      currentMode = mode;
+      stopAllSpeech();
+      if (mode === 'home') { session = null; renderHome(); }
+      else if (mode === 'phonicsLab') { session = null; renderPhonicsLab(); }
+      else startSession(mode, subMode);
+      updateHeaderUI();
+    }
+
+    function renderHome() {
+      const unlockedCount = Math.min(STICKERS.length, Math.floor(state.stars / 5));
+      const speedLabel = state.settings.phonicsSpeed <= 0.55 ? '🐢 超慢速' : (state.settings.phonicsSpeed <= 0.66 ? '🐰 清晰慢速' : '🦊 標準');
+      const zhLabel = state.settings.zhMode === 'parent' ? '👩🏻 家長親口讀中文' : (state.settings.zhMode === 'zh-HK' ? '🇭🇰 廣東話語音' : '🗣️ 普通話語音');
+
+      document.getElementById('app-main').innerHTML = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-5 sm:p-6 text-center space-y-3 shadow-sm anim-pop">
+          <div class="text-5xl anim-float">🎓🦄🌈</div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">播道書院 Evangel College 超級題庫版！</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl mx-auto leading-relaxed">
+            題庫全面擴充 <strong>10 倍以上（800+ 題目組合）</strong>！內含 14 組 Phonics 字族慢速清晰拼讀、全英文數學（香港硬幣＋時鐘＋天平邏輯）、100 雙語詞彙、20 套四格故事排序與播道品德情景題。
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
+            <span class="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">⭐ ${state.stars} 星星</span>
+            <span class="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">🎀 ${unlockedCount} / ${STICKERS.length} 貼紙</span>
+            <button onclick="openParentModal()" class="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Phonics ${speedLabel} · ${zhLabel}</button>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Phonics Teaching Lab -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-[var(--primary)] transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-4xl">🎵</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">14 字族 · 74 詞＋句子</span>
+              </div>
+              <h3 class="text-lg font-bold">Phonics 慢速清晰拼讀課堂</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">逐個字母慢速發音、發音口型提示、不重疊逐音拼讀，涵蓋所有 CVC 短母音及 sh/ch/th/ck！</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="selectMode('phonicsLab')" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">進入拼讀課堂</button>
+              <button onclick="selectMode('english','cvcBlend')" class="px-3 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">拼讀測驗</button>
+              <button onclick="selectMode('english','rhyme')" class="px-3 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">押韻</button>
+            </div>
+          </div>
+
+          <!-- English Reading & Interview -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-[var(--primary)] transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-4xl">📖</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">200+ 英文閱讀與面試題</span>
+              </div>
+              <h3 class="text-lg font-bold">English Reading & Logic</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">36 篇英文句子閱讀理解、18 題找不同類（Odd One Out）、30 題播道英文面試問答及 100 詞彙！</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="selectMode('english','mix')" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">綜合練習</button>
+              <button onclick="selectMode('english','sentence')" class="px-3 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">句子</button>
+              <button onclick="selectMode('english','oddOneOut')" class="px-3 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">找不同</button>
+            </div>
+          </div>
+
+          <!-- English Math -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-[var(--primary)] transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-4xl">🔢</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">100% English Math</span>
+              </div>
+              <h3 class="text-lg font-bold">English Math · Coins & Clock</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">20 以內兩步運算、香港硬幣數錢／換錢／找續、時鐘閱讀與對比、天平推理及 32 題英文應用題！</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="selectMode('math','mix')" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">All Math</button>
+              <button onclick="selectMode('math','hkCoin')" class="px-3 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🪙 Coins</button>
+              <button onclick="selectMode('math','clock')" class="px-3 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">🕒 Clock</button>
+              <button onclick="selectMode('math','wordProblem')" class="px-3 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">應用題</button>
+            </div>
+          </div>
+
+          <!-- Chinese & Common Sense -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-[var(--primary)] transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-4xl">🀄</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">250+ 中文與播道常識</span>
+              </div>
+              <h3 class="text-lg font-bold">中文詞彙、硬幣時鐘與常識</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">35 對反義詞、30 個量詞、24 題句子填空、20 套四格故事排序、中文硬幣找續、時鐘及香港環保品德題！</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="selectMode('chinese','mix')" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">綜合練習</button>
+              <button onclick="selectMode('chinese','sequence')" class="px-3 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">四格排序</button>
+              <button onclick="selectMode('chinese','zhCoin')" class="px-3 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">硬幣</button>
+              <button onclick="selectMode('chinese','zhClock')" class="px-3 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-semibold cursor-pointer">時鐘</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Evangel College Mock Interview Banner -->
+        <section class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+          <div class="space-y-1 text-center sm:text-left">
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">👑 播道書院全科實戰</div>
+            <h3 class="text-lg sm:text-xl font-extrabold">綜合模擬面試大闖關 (${state.settings.roundSize} 題不重複)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">全面抽題涵蓋 Phonics、英文閱讀、找不同、全英文數學、香港硬幣、時鐘、四格故事排序與播道品德情景！</p>
+          </div>
+          <button onclick="selectMode('interview','mix')" class="shrink-0 w-full sm:w-auto px-6 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm sm:text-base font-extrabold cursor-pointer hover:opacity-95 transition">
+            🚀 開始模擬面試
+          </button>
+        </section>
+      `;
+    }
+
+    // ==================== SLOW & CLEAR PHONICS TEACHING LAB ====================
+    function renderPhonicsLab() {
+      const fam = PHONICS_FAMILIES[phonicsFamilyIdx];
+      const w = fam.words[phonicsWordIdx];
+      const sp = Number(state.settings.phonicsSpeed) || 0.62;
+
+      document.getElementById('app-main').innerHTML = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 sm:p-6 space-y-4 shadow-sm anim-pop">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold">🎵 Phonics 慢速清晰拼讀課堂 (${ALL_PHONICS_WORDS.length} 個單字)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">① 逐個點字母聽慢速發音 → ② 按「慢速逐音拼讀」→ ③ 跟讀完整英文句子</p>
+            </div>
+            <!-- Instant Speed Toggle Bar -->
+            <div class="flex items-center gap-1 bg-[var(--background)] border border-[var(--border)] rounded-xl p-1 text-xs">
+              <button onclick="setPhonicsSpeed(0.52)" class="px-2.5 py-1 rounded-lg font-bold cursor-pointer ${sp <= 0.55 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">🐢 超慢</button>
+              <button onclick="setPhonicsSpeed(0.62)" class="px-2.5 py-1 rounded-lg font-bold cursor-pointer ${sp > 0.55 && sp <= 0.68 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">🐰 慢速</button>
+              <button onclick="setPhonicsSpeed(0.76)" class="px-2.5 py-1 rounded-lg font-bold cursor-pointer ${sp > 0.68 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">🦊 標準</button>
+            </div>
+          </div>
+
+          <!-- 14 Word Families Strip -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${PHONICS_FAMILIES.map((f, idx) => `
+              <button onclick="switchPhonicsFamily(${idx})" class="shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition ${idx === phonicsFamilyIdx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)]'}">
+                ${f.family} <span class="opacity-75 font-normal">(${f.vowel})</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Words inside Selected Family -->
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            ${fam.words.map((item, idx) => `
+              <button onclick="switchPhonicsWord(${idx})" class="p-2 rounded-2xl border text-center cursor-pointer transition ${idx === phonicsWordIdx ? 'border-2 border-[var(--primary)] bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--background)] hover:opacity-90'}">
+                <div class="text-2xl">${item.emoji}</div>
+                <div class="text-sm font-extrabold mt-0.5">${item.word}</div>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Interactive Slow Blending Stage -->
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-3xl p-5 sm:p-6 text-center space-y-5">
+            <div class="flex items-center justify-center gap-4">
+              <span class="text-6xl sm:text-7xl anim-float select-none">${w.emoji}</span>
+              <div class="text-left">
+                <div class="text-xs font-semibold text-[var(--muted-foreground)]">字族 ${fam.family} · ${fam.vowel}</div>
+                <div class="text-3xl sm:text-4xl font-extrabold tracking-wide">${w.word}</div>
+                <div class="text-sm text-[var(--muted-foreground)]">中文：${w.zh}</div>
+              </div>
+            </div>
+
+            <!-- Tappable Letter/Digraph Tiles with Mouth Tips -->
+            <div class="space-y-2.5">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">👇 逐個點擊字母方塊，清楚聽每個音節（附發音小提示）：</div>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                ${w.chunks.map((chunk, idx) => {
+                  const g = PHONEME_GUIDE[chunk] || { ipa: `/${chunk}/`, tip: '' };
+                  const isVowel = ['a','e','i','o','u'].includes(chunk);
+                  return `
+                    <button id="tile-${idx}" onclick="tapPhonicsTile(${idx}, '${chunk}')" class="choice-btn min-w-[82px] sm:min-w-[96px] px-3 py-2.5 rounded-2xl bg-[var(--card)] border-2 ${isVowel ? 'border-[var(--error)] text-[var(--error)]' : 'border-[var(--primary)]'} flex flex-col items-center justify-center cursor-pointer shadow-sm">
+                      <span class="text-4xl font-extrabold leading-none">${chunk}</span>
+                      <span class="text-xs font-bold text-[var(--muted-foreground)] mt-1">${g.ipa}</span>
+                      <span class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${g.tip}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <button onclick="blendCurrentCVC()" class="px-6 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm sm:text-base font-extrabold cursor-pointer shadow-sm hover:opacity-95 transition">
+                🐢 慢速逐音拼讀：${w.chunks.join(' · ')} → ${w.word}
+              </button>
+              <button onclick="speakCurrentPhonicsWord()" class="px-4 py-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-sm font-bold cursor-pointer">
+                🔁 慢讀整字
+              </button>
+              <button onclick="selectMode('english','cvcBlend')" class="px-4 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-sm font-bold cursor-pointer">
+                🎯 去測驗
+              </button>
+            </div>
+
+            <!-- Sentence Practice Box -->
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 max-w-xl mx-auto">
+              <div class="text-xs font-bold text-[var(--primary)]">📖 慢速句子跟讀 Sentence Reading</div>
+              <div class="text-lg sm:text-2xl font-extrabold leading-relaxed">
+                ${w.sentence.replace(new RegExp(`\\b(${w.word})\\b`, 'i'), '<span class="underline decoration-2 text-[var(--primary)]">$1</span>')}
+              </div>
+              <button onclick="speakCurrentPhonicsSentence()" class="px-4 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-bold cursor-pointer">
+                🐢 慢速朗讀完整句子（讓女兒跟讀一次！）
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function switchPhonicsFamily(idx) {
+      stopAllSpeech();
+      phonicsFamilyIdx = idx;
+      phonicsWordIdx = 0;
+      renderPhonicsLab();
+    }
+
+    function switchPhonicsWord(idx) {
+      stopAllSpeech();
+      phonicsWordIdx = idx;
+      renderPhonicsLab();
+      speakCurrentPhonicsWord();
+    }
+
+    function pulseTile(idx) {
+      const tile = document.getElementById(`tile-${idx}`);
+      if (!tile) return;
+      tile.classList.remove('anim-pulse-tile');
+      void tile.offsetWidth;
+      tile.classList.add('anim-pulse-tile');
+    }
+
+    function tapPhonicsTile(idx, chunk) {
+      pulseTile(idx);
+      speakPhoneme(chunk);
+    }
+
+    function speakCurrentPhonicsWord() {
+      const w = PHONICS_FAMILIES[phonicsFamilyIdx].words[phonicsWordIdx];
+      const pSpeed = Number(state.settings.phonicsSpeed) || 0.62;
+      speakText(w.word, 'en', true, pSpeed);
+    }
+
+    function speakCurrentPhonicsSentence() {
+      const w = PHONICS_FAMILIES[phonicsFamilyIdx].words[phonicsWordIdx];
+      const pSpeed = Number(state.settings.phonicsSpeed) || 0.62;
+      speakText(w.sentence, 'en', true, Math.min(0.76, pSpeed + 0.08));
+    }
+
+    function blendCurrentCVC() {
+      const w = PHONICS_FAMILIES[phonicsFamilyIdx].words[phonicsWordIdx];
+      const pSpeed = Number(state.settings.phonicsSpeed) || 0.62;
+      const steps = [
+        ...w.chunks.map((c, idx) => ({
+          text: (PHONEME_GUIDE[c] || { speak: c }).speak,
+          rate: Math.max(0.48, pSpeed - 0.04),
+          pauseMs: 440,
+          onStart: () => { playTapSound(); pulseTile(idx); }
+        })),
+        {
+          text: w.word,
+          rate: pSpeed,
+          pauseMs: 200,
+          onStart: () => { playCorrectSound(); }
+        }
+      ];
+      speakSequenceEN(steps);
+    }
+
+    // ==================== QUIZ SESSION FLOW ====================
+    function startSession(mode, subMode = 'mix') {
+      session = {
+        mode,
+        subMode,
+        questions: buildRoundQuestions(mode, subMode),
+        index: 0,
+        earnedStars: 0,
+        firstTryCorrect: 0,
+        answered: false,
+        hadWrongTry: false
+      };
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if (!session) return;
+      if (session.index >= session.questions.length) { renderRoundComplete(); return; }
+
+      const q = session.questions[session.index];
+      const total = session.questions.length;
+      const pct = Math.round((session.index / total) * 100);
+      const isParentZhMode = q.speechLang === 'zh' && state.settings.zhMode === 'parent';
+      const hasVisualOptions = q.options.some(o => o.isVisual);
+
+      document.getElementById('app-main').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">${q.badge}</span>
+              ${isParentZhMode ? `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">👩🏻 爸媽讀題模式</span>` : ''}
+            </div>
+            <span class="text-[var(--muted-foreground)] tabular-nums">第 ${session.index + 1} / ${total} 題 · 本回 ⭐ ${session.earnedStars}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+            <div class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+        </div>
+
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-5 sm:p-7 text-center space-y-4 shadow-sm anim-pop">
+          <div class="flex items-start justify-center gap-2.5">
+            <h2 class="text-base sm:text-xl font-extrabold leading-snug max-w-2xl">${q.promptTitle}</h2>
+            <button onclick="readCurrentQuestion(true)" title="慢速再聽一次" class="shrink-0 w-9 h-9 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] flex items-center justify-center text-base hover:opacity-85 transition cursor-pointer">
+              🔊
+            </button>
+          </div>
+          ${q.subHint ? `<p class="text-xs sm:text-sm text-[var(--muted-foreground)] -mt-2">${q.subHint}</p>` : ''}
+
+          <div class="py-1">${q.visualHtml}</div>
+
+          <div id="options-grid" class="grid ${hasVisualOptions ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'} gap-3 pt-2 max-w-2xl mx-auto">
+            ${q.options.map((opt, idx) => `
+              <button
+                id="opt-${idx}"
+                onclick="handleAnswer(${idx})"
+                class="choice-btn ${opt.isVisual ? 'py-3' : 'min-h-[62px] sm:min-h-[68px] py-3'} px-4 rounded-2xl bg-[var(--background)] border-2 border-[var(--border)] hover:border-[var(--primary)] font-bold ${opt.isEmoji ? 'text-4xl' : (opt.compactText ? 'text-sm sm:text-base leading-snug' : 'text-lg sm:text-2xl')} flex items-center justify-center text-center cursor-pointer shadow-sm"
+              >
+                ${opt.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="feedback-box" class="hidden rounded-2xl p-3.5 text-sm sm:text-base font-bold"></div>
+
+          <div id="next-wrap" class="hidden pt-1">
+            <button onclick="nextQuestion()" class="px-8 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-base font-extrabold shadow-sm hover:opacity-95 transition cursor-pointer">
+              ${session.index + 1 < total ? (q.speechLang === 'en' ? 'Next Question ➡️' : '下一題 ➡️') : '看成績與拿貼紙 🎉'}
+            </button>
+          </div>
+        </section>
+      `;
+
+      if (state.settings.autoRead) {
+        setTimeout(() => readCurrentQuestion(false), 180);
+      }
+    }
+
+    function readCurrentQuestion(forceSpeak = false) {
+      if (!session || session.index >= session.questions.length) return;
+      const q = session.questions[session.index];
+      if (q.speechSeq && q.speechLang === 'en') {
+        speakSequenceEN(q.speechSeq);
+      } else {
+        speakText(q.speechText, q.speechLang, forceSpeak);
+      }
+    }
+
+    function handleAnswer(idx) {
+      if (!session || session.answered) return;
+      const q = session.questions[session.index];
+      const chosen = q.options[idx];
+      const btn = document.getElementById(`opt-${idx}`);
+      const feedback = document.getElementById('feedback-box');
+
+      if (chosen.value === q.answer) {
+        session.answered = true;
+        stopAllSpeech();
+        playCorrectSound();
+        launchConfetti(14);
+
+        state.stats[q.subject].total += 1;
+        if (!session.hadWrongTry) {
+          state.stats[q.subject].correct += 1;
+          session.firstTryCorrect += 1;
+        }
+        const prevStickers = Math.floor(state.stars / 5);
+        state.stars += 1;
+        session.earnedStars += 1;
+        const newStickers = Math.floor(state.stars / 5);
+        saveState();
+
+        btn.style.borderColor = 'var(--success)';
+        btn.style.backgroundColor = 'color-mix(in srgb, var(--success) 16%, var(--card))';
+        btn.classList.add('anim-burst');
+        document.querySelectorAll('#options-grid button').forEach(b => b.disabled = true);
+
+        const praiseEn = ['Awesome!', 'Great job!', 'Brilliant!', 'You are a star!', 'Well done!'];
+        const praiseZh = ['太棒了！', '好聰明呀！', '答對了！', '做得非常好！'];
+        const praise = q.speechLang === 'en'
+          ? praiseEn[Math.floor(Math.random() * praiseEn.length)]
+          : praiseZh[Math.floor(Math.random() * praiseZh.length)];
+
+        const stickerMsg = (newStickers > prevStickers && newStickers <= STICKERS.length)
+          ? `<div class="mt-1.5 text-sm">🎁 解鎖新貼紙：${STICKERS[newStickers - 1].emoji} ${STICKERS[newStickers - 1].name}！</div>`
+          : '';
+
+        feedback.className = 'rounded-2xl p-3.5 text-sm sm:text-base font-bold anim-pop border';
+        feedback.style.borderColor = 'var(--success)';
+        feedback.style.backgroundColor = 'color-mix(in srgb, var(--success) 14%, var(--card))';
+        feedback.innerHTML = `<div>🌟 ${praise} ${q.explain}</div>${stickerMsg}`;
+        feedback.classList.remove('hidden');
+        document.getElementById('next-wrap').classList.remove('hidden');
+
+        if (state.settings.autoRead && q.speechLang === 'en') {
+          setTimeout(() => speakText(praise, 'en', false, 0.78), 160);
+        }
+      } else {
+        session.hadWrongTry = true;
+        playWrongSound();
+        btn.disabled = true;
+        btn.style.borderColor = 'var(--warning)';
+        btn.style.opacity = '0.52';
+        btn.classList.add('anim-shake');
+
+        feedback.className = 'rounded-2xl p-3 text-sm font-semibold anim-pop border';
+        feedback.style.borderColor = 'var(--warning)';
+        feedback.style.backgroundColor = 'color-mix(in srgb, var(--warning) 14%, var(--card))';
+        feedback.innerHTML = q.speechLang === 'en'
+          ? '💪 Almost there! Think carefully and try another answer!'
+          : '💪 差一點點喔！再仔細想一想，試試別的答案吧！';
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    function nextQuestion() {
+      if (!session) return;
+      stopAllSpeech();
+      session.index += 1;
+      session.answered = false;
+      session.hadWrongTry = false;
+      renderQuestion();
+    }
+
+    function renderRoundComplete() {
+      playFanfare();
+      launchConfetti(36);
+      const total = session.questions.length;
+      const unlockedCount = Math.min(STICKERS.length, Math.floor(state.stars / 5));
+      const latestSticker = unlockedCount > 0 ? STICKERS[unlockedCount - 1] : null;
+      document.getElementById('app-main').innerHTML = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-sm anim-pop">
+          <div class="text-6xl anim-burst">🏆🎓🌟</div>
+          <div class="space-y-1">
+            <h2 class="text-2xl sm:text-3xl font-extrabold">太厲害了！完成本回合挑戰！</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">題庫還有超多全新題目等你探索！</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">本回獲得星星</div>
+              <div class="text-2xl font-extrabold mt-1">⭐ +${session.earnedStars}</div>
+            </div>
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">一次答對</div>
+              <div class="text-2xl font-extrabold mt-1 tabular-nums">${session.firstTryCorrect} / ${total}</div>
+            </div>
+          </div>
+          ${latestSticker ? `
+            <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[var(--secondary)] border border-[var(--border)] text-sm">
+              <span class="text-3xl">${latestSticker.emoji}</span>
+              <div class="text-left">
+                <div class="font-bold">已收集 ${unlockedCount} / ${STICKERS.length} 張貼紙</div>
+                <div class="text-xs text-[var(--muted-foreground)]">最新貼紙：${latestSticker.name}</div>
+              </div>
+            </div>
+          ` : ''}
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <button onclick="selectMode('${session.mode}','${session.subMode}')" class="px-6 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm sm:text-base font-bold cursor-pointer">🔄 再玩全新一回合</button>
+            <button onclick="openStickerModal()" class="px-5 py-3 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-sm sm:text-base font-semibold cursor-pointer">🎀 看貼紙簿</button>
+            <button onclick="selectMode('home')" class="px-5 py-3 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-sm sm:text-base font-semibold cursor-pointer">🏠 回主頁</button>
+          </div>
+        </section>
+      `;
+    }
+
+    // ==================== MODALS & SETTINGS ====================
+    function openStickerModal() {
+      const unlockedCount = Math.min(STICKERS.length, Math.floor(state.stars / 5));
+      document.getElementById('modal-star-count').textContent = state.stars;
+      const rem = 5 - (state.stars % 5);
+      document.getElementById('next-sticker-hint').textContent =
+        unlockedCount >= STICKERS.length ? '🎉 24 張貼紙全部收集完成！' : `再拿 ${rem} 顆星星解鎖下一張`;
+      document.getElementById('sticker-grid').innerHTML = STICKERS.map((s, i) => {
+        const unlocked = i < unlockedCount;
+        return `
+          <div class="rounded-2xl border p-2.5 text-center space-y-1 ${unlocked ? 'bg-[var(--background)] border-[var(--primary)]' : 'bg-[var(--secondary)] border-[var(--border)] opacity-55'}">
+            <div class="text-3xl sm:text-4xl ${unlocked ? '' : 'grayscale'}">${unlocked ? s.emoji : '🔒'}</div>
+            <div class="text-[11px] font-semibold truncate">${unlocked ? s.name : `需 ${(i + 1) * 5} ⭐`}</div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('modal-stickers').classList.remove('hidden');
+    }
+
+    function closeStickerModal() { document.getElementById('modal-stickers').classList.add('hidden'); }
+
+    function populateVoiceDropdown() {
+      const voices = ('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : [];
+      const zhSel = document.getElementById('setting-zh-voice');
+      const enSel = document.getElementById('setting-en-voice');
+      const zhRow = document.getElementById('zh-voice-picker-row');
+      if (!zhSel || !enSel) return;
+
+      zhRow.style.display = state.settings.zhMode === 'parent' ? 'none' : 'block';
+      const zhVoices = voices.filter(v => v.lang.toLowerCase().startsWith('zh'));
+      const enVoices = voices.filter(v => v.lang.toLowerCase().startsWith('en'));
+
+      zhSel.innerHTML = `<option value="auto">自動優選最自然聲線</option>` + zhVoices.map(v =>
+        `<option value="${v.name}">${v.name} (${v.lang})</option>`
+      ).join('');
+      zhSel.value = state.settings.zhVoiceName || 'auto';
+
+      enSel.innerHTML = `<option value="auto">Auto Best Natural English Voice</option>` + enVoices.map(v =>
+        `<option value="${v.name}">${v.name} (${v.lang})</option>`
+      ).join('');
+      enSel.value = state.settings.enVoiceName || 'auto';
+    }
+
+    function testChineseVoice() {
+      speakText('你好呀！今日一齊玩播道小一面試大冒險，加油！', 'zh', true);
+    }
+
+    function testEnglishVoice() {
+      speakSequenceEN([
+        { text: 'kuh', pauseMs: 420 },
+        { text: 'aah', pauseMs: 420 },
+        { text: 'tuh', pauseMs: 450 },
+        { text: 'cat', pauseMs: 200 }
+      ]);
+    }
+
+    function openParentModal() {
+      document.getElementById('stat-english').textContent = `${state.stats.english.correct} / ${state.stats.english.total}`;
+      document.getElementById('stat-math').textContent = `${state.stats.math.correct} / ${state.stats.math.total}`;
+      document.getElementById('stat-chinese').textContent = `${state.stats.chinese.correct} / ${state.stats.chinese.total}`;
+      document.getElementById('setting-phonics-speed').value = String(state.settings.phonicsSpeed || 0.62);
+      document.getElementById('setting-zh-mode').value = state.settings.zhMode;
+      document.getElementById('setting-difficulty').value = state.settings.difficulty;
+      document.getElementById('setting-round-size').value = String(state.settings.roundSize);
+      document.getElementById('setting-autoread').checked = state.settings.autoRead;
+      populateVoiceDropdown();
+      renderCustomWordsList();
+      document.getElementById('modal-parent').classList.remove('hidden');
+    }
+
+    function closeParentModal() {
+      document.getElementById('modal-parent').classList.add('hidden');
+      if (currentMode === 'home') renderHome();
+      else if (currentMode === 'phonicsLab') renderPhonicsLab();
+    }
+
+    function updateSettings() {
+      state.settings.phonicsSpeed = Number(document.getElementById('setting-phonics-speed').value);
+      state.settings.zhMode = document.getElementById('setting-zh-mode').value;
+      state.settings.zhVoiceName = document.getElementById('setting-zh-voice').value || 'auto';
+      state.settings.enVoiceName = document.getElementById('setting-en-voice').value || 'auto';
+      state.settings.difficulty = document.getElementById('setting-difficulty').value;
+      state.settings.roundSize = Number(document.getElementById('setting-round-size').value);
+      state.settings.autoRead = document.getElementById('setting-autoread').checked;
+      saveState();
+    }
+
+    function renderCustomWordsList() {
+      document.getElementById('custom-words-list').innerHTML = state.customWords.map((w, i) => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs">
+          ${w.emoji} ${w.zh} / ${w.en}
+          <button onclick="removeCustomWord(${i})" class="text-[var(--muted-foreground)] hover:text-[var(--error)] ml-0.5 cursor-pointer">✕</button>
+        </span>
+      `).join('');
+    }
+
+    function addCustomWord() {
+      const emoji = document.getElementById('custom-emoji').value.trim() || '🌟';
+      const zh = document.getElementById('custom-zh').value.trim();
+      const en = document.getElementById('custom-en').value.trim();
+      const msg = document.getElementById('custom-word-msg');
+      if (!zh || !en) { msg.textContent = '請同時輸入中文與英文詞彙！'; return; }
+      state.customWords.push({ emoji, zh, en });
+      saveState();
+      document.getElementById('custom-emoji').value = '';
+      document.getElementById('custom-zh').value = '';
+      document.getElementById('custom-en').value = '';
+      msg.textContent = `已加入「${emoji} ${zh} / ${en}」！`;
+      renderCustomWordsList();
+    }
+
+    function removeCustomWord(idx) {
+      state.customWords.splice(idx, 1);
+      saveState();
+      renderCustomWordsList();
+    }
+
+    function resetProgress() {
+      state.stars = 0;
+      state.stats = structuredClone(DEFAULT_STATE.stats);
+      saveState();
+      openParentModal();
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        if (!document.getElementById('modal-parent').classList.contains('hidden')) populateVoiceDropdown();
+      };
+    }
+    selectMode('home');
+  </script>
+</body>
+</html>
